@@ -429,7 +429,7 @@ def atlas_region(code: str, db: Db) -> dict:
         last = rows[-1]
         if entity in HEADLINE_ENTITIES:
             headline.append(obs.full(last, regions))
-            history.append({"metric": metric, "name": last.metric.name, "unit": last.unit, "dataset": last.dataset_version.dataset.slug,
+            history.append({"metric": metric, "entity_key": entity, "entity_label": last.entity_label, "name": last.metric.name, "unit": last.unit, "dataset": last.dataset_version.dataset.slug,
                             "series": [{"period": x.period, "value": x.value, "suppression_status": x.suppression_status} for x in rows]})
         elif metric == "establishments" and entity.split(":")[1] in ("3341", "3342", "3344", "334413", "541511", "541512", "541513", "541519"):
             composition.append({"entity_key": entity, "label": last.entity_label, "period": last.period, "value": last.value,

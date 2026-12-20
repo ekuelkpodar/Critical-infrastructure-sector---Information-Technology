@@ -1,147 +1,102 @@
 # Implementation plan and status
 
-Source of truth for what is **done and tested**, **done but not fully tested**, **pending** and **blocked**. Last updated 2026-12-15.
+Source of truth for what is **done and tested**, **done but not fully tested**, **pending** and **blocked**. Last updated 2026-12-20.
 
 Legend: ✅ implemented and covered by automated tests · 🟡 implemented, checked by hand or only partly tested · ⬜ not implemented · ⛔ blocked on something external.
 
-## Verification performed (2026-12-15)
+## Scope and starting point
+
+The brief named a specification file, `Information-Technology-Atlas-Claude-Code.md`. **That file was not found**: it is not in this repository, in any of the five reference repositories, or in the connected Google Drive (searched 2026-12-20). The implementation therefore follows the user's request message and uses the Chemical Intelligence Atlas (`ekuelkpodar/Critical-infrastructure-sector---Chemical` @ `0e6da46a`) as the architectural, visual and functional blueprint. If the specification turns up, compare it against this plan; requirements it contains that are not listed here have not been implemented.
+
+## Verification performed (2026-12-20)
 
 | Check | Result |
 |---|---|
-| `uv run pytest tests/api` on SQLite | 68 passed |
-| Same suite on PostgreSQL 14 (`ATLAS_TEST_DATABASE_URL`) | 68 passed. This run found and fixed a column-width bug that SQLite does not enforce |
-| `pnpm test:web` (Vitest) | 12 passed |
-| `pnpm test:e2e` (Playwright, system Chrome) | 84 passed: 50 routes render without errors; 9 user flows; axe WCAG 2.2 AA scan of 8 pages in light and dark themes with no serious or critical violations; 8 mobile-viewport layout checks and the mobile navigation drawer |
+| `uv run pytest` (SQLite) | 103 passed |
+| `pnpm test:web` (Vitest) | 18 passed |
+| `pnpm test:e2e` (Playwright, Chromium 1243 via `ATLAS_E2E_CHROMIUM`) | 98 passed: every module and detail route renders; flows (overview provenance, service-flow stepping kept in the URL, search, contract downloads, atlas URL state, assessment, auth); axe WCAG 2.2 AA on 10 pages in light and dark; mobile overflow and navigation drawer |
 | `pnpm typecheck`, `uv run ruff check .` | clean |
-| `next build` with the API unreachable | succeeds |
-| `atlas seed` | 0 warnings (no dangling references) |
-| GitHub Actions CI on a clean Ubuntu runner | All jobs pass (API on SQLite and PostgreSQL 17, web, end-to-end with Chromium). The first run exposed a fresh-clone build failure, since fixed |
-| Manual browser review | Desktop, light and dark themes, most modules |
-| Chart palette validator (dataviz) | Passes for both themes; light theme has a contrast warning for four hues, mitigated by labels and a table view on every chart |
+| `atlas seed` | 0 warnings, 0 dangling references; knowledge graph 607 nodes, 3,973 edges |
+| Counterpart verification (`contracts/VERIFICATION.md`) | ACIP, AEGIS-T2A and Network-Dynamics-Engine: **passed** against their own code at the recorded commits. Cloud-Ontologies: **not verified** (repository contains only a README) |
+| Live source checks | CBP bulk files, BLS API v1 (CES, PPI, OEWS) and OpenAlex fetched on 2026-12-20 and committed as snapshots |
+| Manual review | Screenshots of 16 pages (`docs/screenshots/`) inspected |
 
-Not verified: Docker images and `docker compose up` (no Docker daemon in the authoring environment); Firefox and Safari; screen-reader testing with real assistive technology; the generative assistant path (no API key was configured — only the retrieval path is tested); load or performance testing.
+Not verified for this fork: the PostgreSQL test run, GitHub Actions CI, Docker images, Firefox and Safari, assistive-technology testing, the generative assistant path (no API key). The Chemical upstream verified PostgreSQL, CI and the accessibility scans on its own code; the schema and workflow code are unchanged in kind but have not been re-run here.
 
-## Phase 1 — Foundation
+Known warning: during the end-to-end admin flow (signed in as administrator) the Next.js development server logs a React hydration mismatch on `/admin`. The page is unchanged from the upstream Chemical Atlas and renders correctly; the mismatch does not appear on a direct visit. Not yet diagnosed.
 
-| Item | Status |
-|---|---|
-| Monorepo (uv + pnpm workspaces), settings, CLI | ✅ |
-| Schema: 49 tables + 4 views, Alembic migration, SQLite and PostgreSQL | ✅ |
-| Publication workflow, classifications, roles | ✅ |
-| Disclosure layer (geography limit, entity allow-list, minimum cell size, field deny-list) | ✅ |
-| Source registry (76 sources, 10 datasets) and seed loader | ✅ |
-| Design system, app shell, 7 groups / 36 modules, breadcrumbs, command palette, light/dark, guided tour | ✅ (tour: 🟡 manual only) |
-| CI workflow (GitHub Actions: lint, API tests on SQLite and PostgreSQL 17, typecheck, unit tests, build, end-to-end) | ✅ passing on pull request #1 |
-| Docker Compose, Dockerfiles | 🟡 written, **not run** |
-
-## Phase 2 — Core intelligence
+## Sector identity and platform compatibility
 
 | Item | Status |
 |---|---|
-| National overview: 18 KPIs with definition, value, unit, period, scope, source, verification date, methodology, limitations; 5 indicators shown as unavailable | ✅ |
-| Industry taxonomy (55 NAICS categories) with statistics and state data; 11 ecosystem categories with NAICS crosswalk | ✅ |
-| Chemical encyclopedia: 54 chemicals, 21 families, identifiers; PubChem properties and 3D/2D structures for 49 | ✅ (3D viewer 🟡 manual) |
-| Fertilizer module (FAOSTAT 1961–2024 by nutrient) and five other segment pages | ✅ |
-| Facility types (14, generic), organisations (69), raw materials (16) | ✅ |
-| Statistics / trade / economy explorers, CSV export with provenance | ✅ |
-| Environmental intelligence (EPA TRI state and national aggregates, 2019–2023) | ✅ |
-| Geographic atlas: state choropleth, change layer, ranking, region panel, accessible table | ✅ |
-| **Trade values (Census international trade)** | ⛔ adapter written and unit-parsed, **not run**: needs `ATLAS_CENSUS_API_KEY`. Trade page currently shows FAOSTAT fertilizer trade only and says so |
-| Firms, value added, capital expenditure (Economic Census / ASM tables) | ⬜ shown as "not available" |
-| CDR production volumes | ⬜ only cycle-level counts of chemicals reported are loaded |
-| BEA input-output tables, USGS minerals, USDA, EIA, SEC, UN Comtrade, OECD | ⬜ registered as sources where cited in content; no ingestion |
-| Atlas layers: research ecosystems, transport and trade, agricultural demand, sustainability | ⬜ listed in the UI as planned |
+| Sector `information-technology`, number 13 of 16 (alphabetical CISA order, `SECTOR_NUMBERS`), SRMA CISA | ✅ |
+| Module list as data (`sector_core/modules.py`), mirrored by `nav.ts`; every route has a page | ✅ (pytest and Vitest) |
+| Platform contracts for the unified 16-sector platform: `sector-manifest`, `observations`, `knowledge-graph` in a shared envelope (JSON Schema 2020-12, semver) | ✅ |
+| Unified platform itself (aggregating several sector atlases) | ⬜ outside this repository; the contracts are its proposed interface |
 
-## Phase 3 — Relationships
+## Modules
 
-| Item | Status |
-|---|---|
-| Knowledge graph (546 nodes, 2,625 edges) with per-edge source, evidence, confidence, review date; filters, search, neighbourhoods, guided paths, list view, JSON export | ✅ |
-| Supply chain: 32 categories, 63 links with evidence status, 8 resilience strategies, Sankey | ✅ |
-| Cross-sector explorer for all 16 sectors | ✅ |
-| Quantified flows (link widths from input-output data) | ⬜ widths are uniform and labelled as such |
-
-## Phase 4 — Security, safety and resilience
-
-| Item | Status |
-|---|---|
-| Industrial technology (29 technologies, IT/OT/safety layers), cyber threat categories (13), control library (49 controls across the six CSF 2.0 functions) | ✅ |
-| Physical security, emergency preparedness, resilience guidance (38 topics) | ✅ |
-| Process safety (15 topics; Swiss-cheese, bow-tie, protection-layer and hierarchy-of-controls diagrams) | ✅ |
-| Incident library (12 case studies, 36 lessons with evidence status) | ✅ |
-| Regulatory library (20 documents, 52 version entries, legal status + verification date; CFATS recorded as lapsed) | ✅ |
-| Private maturity self-assessment (13 domains, 52 practices, radar, roadmap, print, guest and saved modes) | ✅ |
-| PDF generation on the server | ⬜ reports use the browser's print-to-PDF with a print stylesheet |
-
-Content in this phase is original educational summary text citing public sources. It has **not** been reviewed by subject-matter experts or counsel; that review is a prerequisite for relying on it.
-
-## Phase 5 — Research, simulation and learning
-
-| Item | Status |
-|---|---|
-| Simulation lab: Monte Carlo supply interruption, system-dynamics inventory, network redundancy, discrete-event recovery; seeds, uncertainty bands, playback, scenario comparison, sensitivity, CSV/JSON export | ✅ |
-| Agent-based modelling, forecasting, optimisation | ⬜ listed as planned in the UI |
-| Research index (106 OpenAlex records in 8 themes) | ✅; 🟡 relevance — queries are topical and citation-ranked, so some results are only loosely related |
-| Learning academy: 24 courses, 57 lessons, 116 quiz questions, server-checked quizzes, browser-stored progress | ✅ |
-| Server-side sync of bookmarks and progress for signed-in users | ⬜ (tables exist, unused) |
-| Assistant: retrieval mode with citations and request screening | ✅ |
-| Assistant: generated answers via the Anthropic API | 🟡 implemented, **never exercised** (no key) |
-| Semantic (embedding) search | ⬜ TF-IDF only |
-
-## Phase 6 — Sharing, administration and hardening
-
-| Item | Status |
-|---|---|
-| Accounts, sessions, CSRF, roles, rate limiting, audit log, account deletion | ✅ |
-| Review queue and publication (CLI and `/admin`), user role management | ✅ |
-| Share links with URL state, citations, print briefs, chart SVG/PNG/CSV, public collections restricted to public routes | ✅ (chart image export 🟡 manual) |
-| Project page on GitHub Pages (`docs/index.html`): static overview and screenshots | 🟡 static page only — the application itself needs the API and a database, so there is **no hosted live demo** |
-| Open Graph metadata | 🟡 title and description only; no generated preview images |
-| Password reset, e-mail verification, MFA | ⬜ |
-| Shared rate-limit store, background job runner | ⬜ |
-| OpenAPI → TypeScript generation | ⛔ `openapi.json` is exported, but `openapi-typescript` does not run under TypeScript 7; hand-written types in `packages/types` are used |
-
-## Acceptance criteria
-
-Grouped and paraphrased from the 22 criteria in the project brief; check the brief for exact wording.
-
-| # | Criterion | Status |
+| Area | Item | Status |
 |---|---|---|
-| 1 | Runs locally from documented commands | ✅ |
-| 2 | Real frontend connected to a real API and database | ✅ |
-| 3 | Navigation covers all modules; no dead links or buttons | ✅ (unit test checks every nav entry has a route; e2e renders each) |
-| 4 | KPIs show source, period and limitations | ✅ |
-| 5 | No fabricated statistics; missing data shown as missing | ✅ |
-| 6 | Taxonomy, encyclopedia, atlas, graph, supply chain work on real or clearly synthetic data | ✅ |
-| 7 | Security and safety content is defensive and educational | ✅ by design and screening tests; expert review pending |
-| 8 | Private assessment is private | ✅ (isolation test across users, search, graph, exports, assistant, audit log) |
-| 9 | Simulations are synthetic, seeded and labelled | ✅ |
-| 10 | Assistant optional, cited, guarded | ✅ retrieval path; 🟡 generative path |
-| 11 | Disclosure controls enforced on the server | ✅ |
-| 12 | Publication workflow enforced | ✅ |
-| 13 | Accessibility (WCAG 2.2 AA) | 🟡 automated axe scan clean on 8 representative pages in both themes, keyboard-operable controls, table alternatives for charts and map; no manual assistive-technology audit |
-| 14 | Responsive | 🟡 no horizontal overflow on 8 pages at phone width and the drawer works (automated); not reviewed visually on devices |
-| 15 | Tests exist and pass | ✅ 164 automated tests |
-| 16 | Documentation set present | ✅ |
-| 17 | Docker / CI | ✅ CI passing; 🟡 Docker written, not run |
-| 18 | Extensible to other sectors | 🟡 architecture supports it; only the chemical sector exists |
+| Explore | National overview: 15 KPIs (CBP, CES, PPI, OEWS) with full provenance; 5 indicators listed as not available with reasons; CBP 2017 → 2023 comparison within one program | ✅ |
+| | Technology ecosystem (14 categories with NAICS 2022 crosswalks) | ✅ |
+| | Geographic atlas (state-level CBP layers) | ✅ |
+| | Knowledge graph with guided paths (sand to cloud, software supply chain, learning from outages, how the internet holds together) | ✅ |
+| | Cross-sector dependencies with all 15 other sectors (category level, evidence status) | ✅ |
+| Industry | NAICS taxonomy (31 codes in the 334, 513, 518, 519, 5415 families) with statistics | ✅ |
+| | Eight segments: hardware, semiconductors, cloud computing, software engineering, digital infrastructure, databases, AI infrastructure, enterprise architecture | ✅ |
+| | Technology catalog (64 components), emerging technologies (16), facility types (12, generic), organisations (22) | ✅ |
+| Intelligence | Supply chain (28 categories, 40 links, 6 strategies), critical inputs (12), statistics explorer, technology economics | ✅ |
+| | Workforce intelligence: 17 SOC occupations with OEWS employment, mean and median wage, NICE work-role mapping (editorial) | ✅ |
+| Architecture | Service blueprints: 8 fictional architectures, tiered SVG, flow stepping in the URL, accessible connection table | ✅ |
+| | Cloud ontology: 36 classes, hierarchy browser, JSON and OWL Turtle export (parsed by rdflib in verification) | ✅ |
+| Security and resilience | 16 threat categories, 48 controls by CSF 2.0 function, 14 reliability practices with concept diagrams, 18 guidance topics (resilience, emergency, physical security), 14 incident case studies with lessons and evidence status | ✅ |
+| | 29 regulations and standards with legal status and verification date | ✅ (statuses verified 2026-12-20; some dates are from secondary sources and say so) |
+| | Private maturity self-assessment (13 IT domains, 52 practices) | ✅ |
+| Research and simulation | Six seeded models of fictional systems (cascading failure and patch backlog new; supply disruption, inventory, network redundancy and recovery queue relabelled for IT), sensitivity on defensive levers | ✅ |
+| | Research index (116 OpenAlex works) | ✅; 🟡 relevance is query-based |
+| Learn | 16 courses, 53 lessons, 75 quiz questions; reports and collections; assistant (retrieval mode, IT screening rules) | ✅; 🟡 generative assistant never exercised |
+| Data and integration | Data registry, review queue, roles, audit log; `/integrations` page with working downloads | ✅ |
+
+## Data
+
+| Dataset | Status |
+|---|---|
+| Census CBP 2017, 2022, 2023, national and state, 13 IT industries (`census-cbp-it`, 6,084 observations) | ✅ All three files publish information industries on the **NAICS 2017** basis (511210 and 519130 present; 513210 and 519290 absent), so observations are labelled NAICS 2017 |
+| BLS CES employment and PPI for IT industries (`bls-it-series`, 1,189) | ✅ |
+| BLS OEWS national estimates for 17 occupations (`bls-oews-it-occupations`, 51) — new adapter | ✅ |
+| OpenAlex IT research (116 works) | ✅ |
+| Value added / revenue (Economic Census, AIES) | ⛔ Census Data API key required; shown as not available |
+| IT trade (Census international trade) | ⛔ key required; no adapter for this fork |
+| BEA digital economy satellite account | ⛔ BEA API key required |
+| Data-center counts, capacity, energy | ⬜ no consistent public national series loaded; not estimated |
+| CBP years other than 2017, 2022, 2023; CES/OEWS by state | ⬜ |
+
+## Data contracts and integrations
+
+| Item | Status |
+|---|---|
+| JSON Schemas (`contracts/schemas`), registry, README, examples, `/api/v1/contracts*`, `atlas contracts export`, validation before serving | ✅ |
+| ACIP (`Autonomous-Cyber-Defense` @ `21fe5d59`): `ci-intelligence-indicators` 0.1 document read by ACIP's own `integrations.read` — 49/49 records accepted, wrong tenant refused | ✅ verified. ACIP calls its contract *proposed, unconfirmed*; only count units are exported |
+| AEGIS-T2A (@ `65491f9a`): `it-atlas-controls-1` framework (54 controls) passes AEGIS's schema and `npm run catalog:validate` | ✅ verified |
+| Network-Dynamics-Engine (@ `1588dfdc`): 8 upload bodies parsed by `parse_edgelist` and accepted by `POST /api/networks/upload`; node and edge counts match | ✅ verified |
+| Cloud-Ontologies (@ `28b722fa`) | ⛔ upstream contains only a README; nothing to verify. The cloud-ontology contract is a proposal |
+| ACIP `cloud-ontology-resources` and `network-dynamics-measures` contracts | ⬜ deliberately not produced (tenant resource inventory; a contract between two other systems) |
+| Automated re-verification in CI | ⬜ `scripts/verify_contracts.py` needs local clones and their environments; run by hand |
 
 ## Known limitations
 
-- Statistical coverage is narrow: eight datasets. Shipments exist only for 2017 and 2022 from a published article; there is no annual production series.
-- CBP state data covers 2017, 2022 and 2023 only; other years were not ingested.
-- TRI aggregation uses each facility's primary NAICS code and a single small-cell rule; no complementary suppression.
-- Unused schema tables: `hazard_categories`, `organization_categories`, `products`, `reports`, `bookmarks`.
-- The search index is rebuilt in memory at start-up and after a review decision in that process only.
-- The data snapshots are dated 2026-12-14; nothing refreshes them automatically.
-- Regulatory statuses were verified on 2026-12-14 and will go stale; each page shows its verification date.
+- Content is original educational text checked against public sources by the authoring process, **not** reviewed by subject-matter experts or counsel. Regulatory statuses will go stale; each page shows its verification date.
+- Ontology IRIs use the placeholder namespace `https://applied-insight.example/ontology/cloud#`; they do not resolve.
+- The `/atlas/region/{code}` history now carries entity keys, but the per-state history charts removed during the frontend conversion have not been restored.
+- Unused tables inherited from the upstream schema: `organization_categories`, `reports`, `bookmarks`.
+- The snapshots are dated 2026-12-20; nothing refreshes them automatically. BLS keyless quotas are small.
 
 ## Next steps, in priority order
 
-1. Run `docker compose up --build` on a machine with Docker; fix whatever it reveals.
-2. Obtain a Census API key, run `atlas ingest trade`, review and publish; then ingest Economic Census / ASM tables for value added, capital expenditure and firms.
-3. Subject-matter and legal review of safety, security and regulatory content.
-4. Exercise and evaluate the generative assistant path with an API key, including adversarial prompts.
-5. Manual accessibility audit (screen reader, zoom, high contrast) and device testing.
-6. BEA input-output data to quantify supply-chain links; additional atlas layers.
-7. Password reset and e-mail verification; shared rate-limit store; nonce-based CSP.
+1. Locate the original specification file and reconcile it with this plan.
+2. Run the suite on PostgreSQL and in GitHub Actions; run `docker compose up --build`.
+3. Census and BEA API keys: value added, trade and digital-economy data.
+4. Subject-matter and legal review of security and regulatory content.
+5. Agree the proposed contracts with the counterpart owners (ACIP marks its side as unconfirmed; Cloud-Ontologies is empty) and add contract re-verification to CI.
+6. Diagnose the `/admin` hydration warning; restore per-state history charts.

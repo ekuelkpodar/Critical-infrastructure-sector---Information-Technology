@@ -8,28 +8,13 @@ Each observation stores one value for one metric, entity, region and reporting p
 
 | Metric | Unit | Domain | Definition | Limitations | Observations loaded |
 |---|---|---|---|---|---|
-| **Annual payroll** (`annual-payroll`) | USD | economic | Total annual wages, salaries, bonuses and other compensation paid to employees. | Nominal dollars of the reference year. May include noise infusion. | 1,716 |
-| **Change in establishments** (`establishment-growth`) | percent | economic | Percentage change in the number of establishments between two reference years of the same program. | Only valid within a single statistical program. | 2 |
-| **Change in value of shipments** (`value-of-shipments-growth`) | percent | economic | Percentage change in nominal value of shipments between two Economic Census years. | Not adjusted for price changes. | 1 |
-| **Employment** (`employment`) | employees | economic | Paid employees. In CBP this is employment during the pay period including March 12; in CES it is a monthly sample-based estimate. | CBP values may include noise infusion (see noise flag). CES values in thousands are converted to persons. | 1,835 |
-| **Establishments** (`establishments`) | establishments | economic | Number of single physical locations where business is conducted or services or industrial operations are performed. A company may operate many establishments. | Economic Census and County Business Patterns counts differ; never mix them in one trend. | 1,720 |
-| **Producer price index** (`producer-price-index`) | index | economic | Measure of average change over time in selling prices received by domestic producers. | Index base differs by series; compare changes, not levels. | 944 |
-| **Value of shipments** (`value-of-shipments`) | USD | economic | Net selling values, f.o.b. plant, of all products shipped plus miscellaneous receipts. | Nominal dollars; not adjusted for price changes. Includes duplication where one plant's output is another's input. | 4 |
-| **TRI on-site air releases** (`tri-air-releases`) | pounds | environmental | Fugitive plus stack air emissions reported to TRI. | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **TRI on-site surface water discharges** (`tri-water-releases`) | pounds | environmental | Discharges to streams or water bodies reported to TRI. | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **TRI production-related waste disposed of or released** (`tri-waste-released`) | pounds | environmental | Quantity disposed of or otherwise released (section 8.1). | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **TRI production-related waste recycled** (`tri-waste-recycled`) | pounds | environmental | Quantity recycled on- and off-site. | Production-related waste managed, not released. | 295 |
-| **TRI production-related waste treated** (`tri-waste-treated`) | pounds | environmental | Quantity treated on- and off-site. | Production-related waste managed, not released. | 295 |
-| **TRI production-related waste used for energy recovery** (`tri-waste-energy-recovery`) | pounds | environmental | Quantity combusted for energy recovery on- and off-site. | Production-related waste managed, not released. | 295 |
-| **TRI reporting facilities** (`tri-reporting-facilities`) | facilities | environmental | Number of distinct facilities with primary NAICS 325 that filed at least one TRI form for the reporting year. | Only facilities meeting TRI thresholds report. | 295 |
-| **TRI total on- and off-site releases** (`tri-total-releases`) | pounds | environmental | Total on-site and off-site disposal or other releases reported to TRI. | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **Chemicals reported to CDR** (`cdr-chemicals-reported`) | chemicals | production | Number of chemical substances reported by manufacturers and importers in a Chemical Data Reporting cycle. | Not a count of all chemicals in commerce; reflects reporting thresholds and exemptions. | 2 |
-| **Fertilizer nutrient agricultural use** (`fertilizer-agricultural-use`) | tonnes of nutrient | production | Nutrients applied in agriculture, in tonnes of nutrient. | May be estimated or imputed (see flag). | 192 |
-| **Fertilizer nutrient production** (`fertilizer-production`) | tonnes of nutrient | production | Domestic production of fertilizer expressed as tonnes of nutrient (N, P2O5 or K2O). | May be estimated or imputed (see flag). | 192 |
-| **Export value** (`trade-exports-value`) | USD | trade | Total value of U.S. exports of goods classified to the industry's products. | Nominal dollars; product-based classification. | none — shown as unavailable |
-| **Fertilizer nutrient exports** (`fertilizer-exports`) | tonnes of nutrient | trade | Export quantity of fertilizer in tonnes of nutrient. | May be estimated or imputed (see flag). | 192 |
-| **Fertilizer nutrient imports** (`fertilizer-imports`) | tonnes of nutrient | trade | Import quantity of fertilizer in tonnes of nutrient. | May be estimated or imputed (see flag). | 192 |
-| **Import value (general imports)** (`trade-imports-value`) | USD | trade | Total value of U.S. general imports of goods classified to the industry's products. | Nominal dollars; product-based classification. | none — shown as unavailable |
+| **Annual payroll** (`annual-payroll`) | USD | economic | Total annual wages, salaries, bonuses and other compensation paid to employees. | Nominal dollars of the reference year. May include noise infusion. | 2,028 |
+| **Employment** (`employment`) | employees | economic | Paid employees. In CBP this is employment during the pay period including March 12; in CES it is a monthly sample-based estimate. | CBP values may include noise infusion (see noise flag). CES values in thousands are converted to persons. | 2,741 |
+| **Establishments** (`establishments`) | establishments | economic | Number of single physical locations where business is conducted or services or industrial operations are performed. A company may operate many establishments. | Economic Census and County Business Patterns counts differ; never mix them in one trend. | 2,028 |
+| **Producer price index** (`producer-price-index`) | index | economic | Measure of average change over time in selling prices received by domestic producers. | Index base differs by series; compare changes, not levels. | 476 |
+| **Annual mean wage** (`annual-mean-wage`) | USD | workforce | Estimated total annual wages of the occupation divided by its employment. | Nominal dollars of the estimate year. Wages above the OEWS top-code are not reported exactly. | 17 |
+| **Annual median wage** (`annual-median-wage`) | USD | workforce | Annual wage at which half of workers in the occupation earn more and half earn less. | Nominal dollars of the estimate year. Wages above the OEWS top-code are not reported exactly. | 17 |
+| **Occupational employment** (`occupational-employment`) | employees | workforce | Estimated number of wage and salary workers employed in the occupation, across all industries. | Excludes the self-employed. Survey estimate with sampling error. | 17 |
 
 ## Controlled vocabularies
 
@@ -43,7 +28,7 @@ Each observation stores one value for one metric, entity, region and reporting p
 
 ### `audit_logs`
 
-_19 rows after seeding._
+_4 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -71,7 +56,7 @@ _56 rows after seeding._
 
 ### `industry_relationships`
 
-Sector- and industry-level relationships (cross-sector flows, value-chain links). Never site-level. _128 rows after seeding._
+Sector- and industry-level relationships (cross-sector flows, value-chain links). Never site-level. _101 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -93,7 +78,7 @@ Sector- and industry-level relationships (cross-sector flows, value-chain links)
 
 ### `ingestion_jobs`
 
-_6 rows after seeding._
+_3 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -111,7 +96,7 @@ _6 rows after seeding._
 
 ### `metrics`
 
-_22 rows after seeding._
+_7 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -126,7 +111,7 @@ _22 rows after seeding._
 
 ### `research_publications`
 
-_106 rows after seeding._
+_116 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -164,7 +149,7 @@ _16 rows after seeding._
 
 ### `simulation_runs`
 
-_15 rows after seeding._
+_0 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -178,7 +163,7 @@ _15 rows after seeding._
 
 ### `sources`
 
-_76 rows after seeding._
+_183 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -237,61 +222,9 @@ _0 rows after seeding._
 | title | varchar(300) | no |  |
 | created_at | datetime | no |  |
 
-### `chemical_families`
-
-_21 rows after seeding._
-
-| Column | Type | Null | Key |
-|---|---|---|---|
-| id | integer | no | PK |
-| slug | varchar(120) | no |  |
-| name | varchar(300) | no |  |
-| category | varchar(160) | yes |  |
-| summary | text | yes |  |
-| details | json | no |  |
-| extra | json | no |  |
-| source_refs | json | no |  |
-| related | json | no |  |
-| last_verified | date | yes |  |
-| sector_id | integer | yes | FK → sectors.id |
-| status | varchar(20) | no |  |
-| classification | varchar(30) | no |  |
-
-### `chemicals`
-
-_54 rows after seeding._
-
-| Column | Type | Null | Key |
-|---|---|---|---|
-| iupac_name | varchar(600) | yes |  |
-| synonyms | json | no |  |
-| cas | varchar(20) | yes |  |
-| pubchem_cid | integer | yes |  |
-| molecular_formula | varchar(120) | yes |  |
-| molecular_weight | float | yes |  |
-| inchikey | varchar(40) | yes |  |
-| families | json | no |  |
-| structure_sdf | text | yes |  |
-| structure_kind | varchar(4) | yes |  |
-| properties_source | varchar(120) | yes |  |
-| properties_retrieved | date | yes |  |
-| id | integer | no | PK |
-| slug | varchar(120) | no |  |
-| name | varchar(300) | no |  |
-| category | varchar(160) | yes |  |
-| summary | text | yes |  |
-| details | json | no |  |
-| extra | json | no |  |
-| source_refs | json | no |  |
-| related | json | no |  |
-| last_verified | date | yes |  |
-| sector_id | integer | yes | FK → sectors.id |
-| status | varchar(20) | no |  |
-| classification | varchar(30) | no |  |
-
 ### `datasets`
 
-_10 rows after seeding._
+_5 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -307,7 +240,7 @@ _10 rows after seeding._
 
 ### `facility_types`
 
-Generic, educational facility *types*. There is deliberately no table of real facilities. _14 rows after seeding._
+Generic, educational facility *types*. There is deliberately no table of real facilities. _12 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -327,7 +260,7 @@ Generic, educational facility *types*. There is deliberately no table of real fa
 
 ### `guidance_topics`
 
-_38 rows after seeding._
+_24 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -346,29 +279,9 @@ _38 rows after seeding._
 | status | varchar(20) | no |  |
 | classification | varchar(30) | no |  |
 
-### `hazard_categories`
-
-_0 rows after seeding._
-
-| Column | Type | Null | Key |
-|---|---|---|---|
-| id | integer | no | PK |
-| slug | varchar(120) | no |  |
-| name | varchar(300) | no |  |
-| category | varchar(160) | yes |  |
-| summary | text | yes |  |
-| details | json | no |  |
-| extra | json | no |  |
-| source_refs | json | no |  |
-| related | json | no |  |
-| last_verified | date | yes |  |
-| sector_id | integer | yes | FK → sectors.id |
-| status | varchar(20) | no |  |
-| classification | varchar(30) | no |  |
-
 ### `incidents`
 
-_12 rows after seeding._
+_14 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -392,7 +305,7 @@ _12 rows after seeding._
 
 ### `industries`
 
-A node of an official statistical classification (NAICS). _55 rows after seeding._
+A node of an official statistical classification (NAICS). _31 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -409,7 +322,7 @@ A node of an official statistical classification (NAICS). _55 rows after seeding
 
 ### `industry_categories`
 
-Broader ecosystem categories that are *not* NAICS 325 (storage, distribution, services...). _11 rows after seeding._
+Broader ecosystem categories that are *not* NAICS 325 (storage, distribution, services...). _14 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -427,9 +340,30 @@ Broader ecosystem categories that are *not* NAICS 325 (storage, distribution, se
 | status | varchar(20) | no |  |
 | classification | varchar(30) | no |  |
 
+### `it_components`
+
+Technology catalog entry: a generic, vendor-neutral building block of the IT stack. _64 rows after seeding._
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| domain | varchar(60) | yes |  |
+| id | integer | no | PK |
+| slug | varchar(120) | no |  |
+| name | varchar(300) | no |  |
+| category | varchar(160) | yes |  |
+| summary | text | yes |  |
+| details | json | no |  |
+| extra | json | no |  |
+| source_refs | json | no |  |
+| related | json | no |  |
+| last_verified | date | yes |  |
+| sector_id | integer | yes | FK → sectors.id |
+| status | varchar(20) | no |  |
+| classification | varchar(30) | no |  |
+
 ### `knowledge_graph_nodes`
 
-_546 rows after seeding._
+_607 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -445,7 +379,7 @@ _546 rows after seeding._
 
 ### `learning_courses`
 
-_24 rows after seeding._
+_16 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -466,10 +400,33 @@ _24 rows after seeding._
 
 ### `materials`
 
-Raw materials and feedstock categories. _16 rows after seeding._
+Critical inputs: materials, energy and resources the IT sector depends on. _12 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
+| id | integer | no | PK |
+| slug | varchar(120) | no |  |
+| name | varchar(300) | no |  |
+| category | varchar(160) | yes |  |
+| summary | text | yes |  |
+| details | json | no |  |
+| extra | json | no |  |
+| source_refs | json | no |  |
+| related | json | no |  |
+| last_verified | date | yes |  |
+| sector_id | integer | yes | FK → sectors.id |
+| status | varchar(20) | no |  |
+| classification | varchar(30) | no |  |
+
+### `ontology_classes`
+
+A class in the Atlas's cloud ontology (published as a versioned data contract). _36 rows after seeding._
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| iri | varchar(400) | yes |  |
+| parent_slug | varchar(120) | yes |  |
+| ontology | varchar(200) | yes |  |
 | id | integer | no | PK |
 | slug | varchar(120) | no |  |
 | name | varchar(300) | no |  |
@@ -506,7 +463,7 @@ _0 rows after seeding._
 
 ### `organizations`
 
-_69 rows after seeding._
+_22 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -542,12 +499,20 @@ Voluntary self-assessment. Always classified private_organizational; never publi
 | created_at | datetime | no |  |
 | updated_at | datetime | no |  |
 
-### `products`
+### `regulatory_documents`
 
-_0 rows after seeding._
+_29 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
+| issuing_authority | varchar(300) | yes |  |
+| jurisdiction | varchar(120) | yes |  |
+| doc_type | varchar(30) | yes |  |
+| publication_date | varchar(10) | yes |  |
+| revision_date | varchar(10) | yes |  |
+| effective_date | varchar(10) | yes |  |
+| legal_status | text | yes |  |
+| official_url | varchar(600) | yes |  |
 | id | integer | no | PK |
 | slug | varchar(120) | no |  |
 | name | varchar(300) | no |  |
@@ -562,20 +527,12 @@ _0 rows after seeding._
 | status | varchar(20) | no |  |
 | classification | varchar(30) | no |  |
 
-### `regulatory_documents`
+### `reliability_practices`
 
-_20 rows after seeding._
+Reliability and resilience engineering practices (the IT analogue of process safety). _14 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
-| issuing_authority | varchar(300) | yes |  |
-| jurisdiction | varchar(120) | yes |  |
-| doc_type | varchar(30) | yes |  |
-| publication_date | varchar(10) | yes |  |
-| revision_date | varchar(10) | yes |  |
-| effective_date | varchar(10) | yes |  |
-| legal_status | text | yes |  |
-| official_url | varchar(600) | yes |  |
 | id | integer | no | PK |
 | slug | varchar(120) | no |  |
 | name | varchar(300) | no |  |
@@ -620,26 +577,6 @@ _0 rows after seeding._
 | decided_by | integer | yes | FK → user_profiles.id |
 | notes | text | yes |  |
 
-### `safety_controls`
-
-_15 rows after seeding._
-
-| Column | Type | Null | Key |
-|---|---|---|---|
-| id | integer | no | PK |
-| slug | varchar(120) | no |  |
-| name | varchar(300) | no |  |
-| category | varchar(160) | yes |  |
-| summary | text | yes |  |
-| details | json | no |  |
-| extra | json | no |  |
-| source_refs | json | no |  |
-| related | json | no |  |
-| last_verified | date | yes |  |
-| sector_id | integer | yes | FK → sectors.id |
-| status | varchar(20) | no |  |
-| classification | varchar(30) | no |  |
-
 ### `saved_views`
 
 A shareable public collection: an ordered list of *public* application paths with filters. _0 rows after seeding._
@@ -657,7 +594,7 @@ A shareable public collection: an ordered list of *public* application paths wit
 
 ### `security_controls`
 
-_49 rows after seeding._
+_48 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -677,7 +614,7 @@ _49 rows after seeding._
 
 ### `segments`
 
-Editorial industry segment profiles (fertilizers, petrochemicals, industrial gases...). _6 rows after seeding._
+Editorial segment profiles (hardware, semiconductors, cloud computing, ...). _8 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -695,9 +632,30 @@ Editorial industry segment profiles (fertilizers, petrochemicals, industrial gas
 | status | varchar(20) | no |  |
 | classification | varchar(30) | no |  |
 
+### `service_blueprints`
+
+A fictional, vendor-neutral reference architecture used by the interactive service visualizations. _8 rows after seeding._
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| diagram | json | no |  |
+| id | integer | no | PK |
+| slug | varchar(120) | no |  |
+| name | varchar(300) | no |  |
+| category | varchar(160) | yes |  |
+| summary | text | yes |  |
+| details | json | no |  |
+| extra | json | no |  |
+| source_refs | json | no |  |
+| related | json | no |  |
+| last_verified | date | yes |  |
+| sector_id | integer | yes | FK → sectors.id |
+| status | varchar(20) | no |  |
+| classification | varchar(30) | no |  |
+
 ### `simulation_models`
 
-_4 rows after seeding._
+_6 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -717,7 +675,7 @@ _4 rows after seeding._
 
 ### `technologies`
 
-_29 rows after seeding._
+_16 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -737,7 +695,7 @@ _29 rows after seeding._
 
 ### `threat_categories`
 
-_13 rows after seeding._
+_16 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -768,6 +726,28 @@ _0 rows after seeding._
 | created_at | datetime | no |  |
 | expires_at | datetime | no |  |
 
+### `workforce_roles`
+
+An occupation profile keyed to the 2018 Standard Occupational Classification. _17 rows after seeding._
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| soc_code | varchar(10) | yes |  |
+| soc_title | varchar(300) | yes |  |
+| id | integer | no | PK |
+| slug | varchar(120) | no |  |
+| name | varchar(300) | no |  |
+| category | varchar(160) | yes |  |
+| summary | text | yes |  |
+| details | json | no |  |
+| extra | json | no |  |
+| source_refs | json | no |  |
+| related | json | no |  |
+| last_verified | date | yes |  |
+| sector_id | integer | yes | FK → sectors.id |
+| status | varchar(20) | no |  |
+| classification | varchar(30) | no |  |
+
 ### `assessment_responses`
 
 _0 rows after seeding._
@@ -782,21 +762,9 @@ _0 rows after seeding._
 | evidence_checked | boolean | no |  |
 | note | varchar(500) | yes |  |
 
-### `chemical_identifiers`
-
-_152 rows after seeding._
-
-| Column | Type | Null | Key |
-|---|---|---|---|
-| id | integer | no | PK |
-| chemical_id | integer | no | FK → chemicals.id |
-| system | varchar(30) | no |  |
-| value | varchar(200) | no |  |
-| source_slug | varchar(120) | yes |  |
-
 ### `dataset_versions`
 
-An immutable snapshot of a dataset. New retrievals add versions; they never overwrite old ones. _8 rows after seeding._
+An immutable snapshot of a dataset. New retrievals add versions; they never overwrite old ones. _4 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -815,7 +783,7 @@ An immutable snapshot of a dataset. New retrievals add versions; they never over
 
 ### `incident_lessons`
 
-_36 rows after seeding._
+_48 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -828,7 +796,7 @@ _36 rows after seeding._
 
 ### `industry_classifications`
 
-Crosswalk from an ecosystem category (or industry) to codes in official classification systems. _49 rows after seeding._
+Crosswalk from an ecosystem category (or industry) to codes in official classification systems. _46 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -842,7 +810,7 @@ Crosswalk from an ecosystem category (or industry) to codes in official classifi
 
 ### `knowledge_graph_edges`
 
-_2,625 rows after seeding._
+_3,973 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -864,7 +832,7 @@ _2,625 rows after seeding._
 
 ### `learning_modules`
 
-_57 rows after seeding._
+_53 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -879,7 +847,7 @@ _57 rows after seeding._
 
 ### `quizzes`
 
-One multiple-choice question belonging to a course. _116 rows after seeding._
+One multiple-choice question belonging to a course. _75 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -893,7 +861,7 @@ One multiple-choice question belonging to a course. _116 rows after seeding._
 
 ### `regulatory_versions`
 
-_52 rows after seeding._
+_89 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -906,7 +874,7 @@ _52 rows after seeding._
 
 ### `statistical_observations`
 
-One number, with its own reporting period and provenance. A NULL value means *missing*, not zero. _9,352 rows after seeding._
+One number, with its own reporting period and provenance. A NULL value means *missing*, not zero. _7,324 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|

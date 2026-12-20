@@ -1,5 +1,5 @@
 // Capture README screenshots from the locally running app:  node scripts/capture-screenshots.mjs
-// Needs `pnpm dev:api` and `pnpm dev:web` running. Uses the system Chrome (no browser download).
+// Needs `pnpm dev:api` and `pnpm dev:web` running. Uses the system Chrome, or ATLAS_E2E_CHROMIUM=/path/to/chromium.
 import { chromium } from "@playwright/test";
 
 const BASE = process.env.ATLAS_E2E_URL ?? "http://localhost:3000";
@@ -8,11 +8,15 @@ const SHOTS = [
   ["overview", "/overview", "dark"],
   ["overview-light", "/overview", "light"],
   ["atlas", "/atlas", "light"],
-  ["chemical", "/chemicals/ammonia", "dark"],
-  ["graph", "/graph?path=from-gas-to-food", "dark", async (page) => { await page.waitForTimeout(4000); }],
+  ["services", "/services/web-request-path", "dark"],
+  ["ontology", "/ontologies", "light"],
+  ["workforce", "/workforce", "dark"],
+  ["catalog", "/catalog?domain=semiconductors", "light"],
+  ["integrations", "/integrations", "light"],
+  ["graph", "/graph?path=sand-to-cloud", "dark", async (page) => { await page.waitForTimeout(4000); }],
   ["supply-chain", "/supply-chain", "dark"],
   ["cyber-defense", "/cyber-defense", "light"],
-  ["process-safety", "/process-safety", "dark"],
+  ["reliability", "/reliability", "dark"],
   ["simulation", "/simulation?model=supply-disruption&seed=42", "dark", async (page) => { await page.getByRole("button", { name: "Run simulation" }).click(); await page.getByText("Average service level").waitFor(); }],
   ["assessment", "/assessment", "light", async (page) => {
     await page.getByRole("button", { name: /^Governance/ }).click();
@@ -24,7 +28,7 @@ const SHOTS = [
   ["regulations", "/regulations", "dark"],
 ];
 
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch(process.env.ATLAS_E2E_CHROMIUM ? { executablePath: process.env.ATLAS_E2E_CHROMIUM } : { channel: "chrome" });
 for (const [name, path, theme, act, top = true] of SHOTS) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: theme });
   await ctx.addInitScript((t) => { localStorage.setItem("atlas.theme", t); localStorage.setItem("atlas.tour", "done"); }, theme);

@@ -27,7 +27,7 @@ def sources_doc(s) -> str:
                    f"{cell(f'{v.row_count:,}' if v else None)} | {cell(d.update_frequency)} | {cell(d.coverage)} | {cell(d.limitations)} |")
     out += ["", "## How to refresh a dataset", "", "```bash", "uv run atlas ingest <cbp|bls|oews|openalex>   # download, validate, store as a new version (status: validated)",
             "uv run atlas review list                                           # see the review queue", "uv run atlas review approve <id>                                   # publish (administrator action; also available at /admin)", "```", "",
-            "`trade` needs a free Census API key in `ATLAS_CENSUS_API_KEY`. Snapshots are written to `data/seeds/snapshots/<dataset>/<date>.json` so a clone can be seeded without network access. "
+            "Snapshots are written to `data/seeds/snapshots/<dataset>/<date>.json` so a clone can be seeded without network access. "
             "Raw downloads go to `data/raw/` (git-ignored). Every adapter reads published aggregates (national or state); no source used carries facility-level rows.", "",
             "## Source registry", "", "| Source | Publisher | Licence or terms | Access | Used for |", "|---|---|---|---|---|"]
     for x in s.scalars(select(m.Source).order_by(m.Source.publisher, m.Source.name)):
