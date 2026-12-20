@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://applied-insight.example/contracts/ci-platform/envelope.v1.schema.json",
+  "title": "Applied Insight critical-infrastructure data envelope, v1",
+  "description": "Common wrapper for every document an Applied Insight sector atlas publishes for the unified 16-sector platform. The payload schema is named by `contract` and `contract_version`; a consumer accepts a document only if it supports the contract's major version.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "contract_version", "producer", "sector", "generated_at", "data_label", "records"],
+  "properties": {
+    "contract": {"type": "string", "pattern": "^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)?$"},
+    "contract_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "producer": {
+      "type": "object", "additionalProperties": false, "required": ["system", "version"],
+      "properties": {"system": {"type": "string", "minLength": 1, "maxLength": 100}, "version": {"type": "string"}, "commit": {"type": ["string", "null"]}}
+    },
+    "sector": {
+      "type": "object", "additionalProperties": false, "required": ["slug", "number", "name"],
+      "properties": {
+        "slug": {"enum": ["chemical", "commercial-facilities", "communications", "critical-manufacturing", "dams", "defense-industrial-base", "emergency-services", "energy", "financial-services", "food-and-agriculture", "government-services-and-facilities", "healthcare-and-public-health", "information-technology", "nuclear", "transportation-systems", "water-and-wastewater"]},
+        "number": {"type": "integer", "minimum": 1, "maximum": 16},
+        "name": {"type": "string"}
+      }
+    },
+    "generated_at": {"type": "string", "format": "date-time", "pattern": "(Z|[+-]\\d{2}:\\d{2})$"},
+    "data_label": {"enum": ["public", "synthetic"]},
+    "notice": {"type": "string"},
+    "records": {"type": "array"}
+  }
+}

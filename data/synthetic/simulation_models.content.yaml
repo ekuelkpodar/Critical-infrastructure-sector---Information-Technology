@@ -1,0 +1,94 @@
+table: simulation_models
+items:
+  - slug: cascading-failure
+    name: Cascading service failure (network science)
+    category: Network science
+    summary: A randomly generated fictional platform of user-facing services, internal services and shared dependencies such as identity, DNS and databases. See how replicas, fallbacks and a second region change how many user-facing services survive random component failures.
+    details:
+      method: "Random component failures on a directed, acyclic service-dependency graph. A service is down if it failed itself or if a critical call it depends on is down and is not protected by a fallback. Repeated over many random trials for each failure probability."
+      assumptions:
+        - The platform is generated from the random seed; it resembles no real system or provider.
+        - Failures are random and independent. The model never ranks, searches for or optimises which components to remove.
+        - Replicas fail independently; a component is down only if every replica is down. A second region doubles the copies of a shared dependency.
+        - Calls to shared dependencies are always critical; a fallback can protect only service-to-service calls.
+      outputs: [Share of user-facing services available versus component failure probability, "Comparison of a single-copy platform with the defended platform (5th-95th percentile band)", Service dependency diagram]
+      limitations: "Connectivity only. Correlated failures (a bad configuration pushed everywhere), capacity, latency and partial degradation are not modelled - and correlated failures are exactly what replicas do not protect against."
+    sources: [applied-insight-synthetic]
+    related: ["reliability:redundancy-and-failover", "reliability:graceful-degradation", "reliability:dependency-mapping", "reliability:multi-region-architecture", "service:cloud-native-platform"]
+    last_verified: 2026-12-20
+  - slug: patch-backlog
+    name: Vulnerability remediation backlog (system dynamics)
+    category: System dynamics
+    summary: A stock-and-flow model of open vulnerability findings in a fictional estate. Explore how remediation capacity, automation and prioritising known-exploited vulnerabilities change exposure after a large disclosure wave.
+    details:
+      method: "System dynamics with two stocks (known-exploited findings and other findings), weekly arrivals with seeded noise, a one-off disclosure wave and a remediation outflow limited by capacity. Prioritisation shifts capacity towards the exploited stock."
+      assumptions:
+        - Arrival rates, exploited share and capacity are fictional parameters, not measurements of any organisation.
+        - Every finding takes the same effort to remediate.
+        - Automation adds capacity proportionally; it does not change effort per finding.
+      outputs: [Open findings over time by type, Finding-weeks of exposure to known-exploited vulnerabilities, Weeks to return to the starting backlog after the wave]
+      limitations: "A teaching model of queues and prioritisation, in the spirit of risk-based remediation programmes such as CISA's Known Exploited Vulnerabilities catalog. It does not model compensating controls, asset criticality or patch failures."
+    sources: [applied-insight-synthetic, cisa-kev]
+    related: ["control:vulnerability-management", "control:patch-management", "threat:unpatched-vulnerabilities", "regulation:cisa-bod-22-01"]
+    last_verified: 2026-12-20
+  - slug: supply-disruption
+    name: Component supply interruption (Monte Carlo)
+    category: Monte Carlo simulation
+    summary: A fictional hardware maker loses part of its chip supply for an uncertain time. Compare how component inventory, a second qualified source, surge capacity and recovery planning change its ability to meet demand.
+    details:
+      method: "Monte Carlo simulation over a daily inventory balance. Each run draws the disruption start, depth and duration and daily demand from probability distributions, then tracks inventory and unmet demand."
+      assumptions:
+        - One fictional component and one aggregate customer; demand is normally distributed around a constant mean.
+        - A disruption removes a share of the primary source's output; the second source is unaffected.
+        - Recovery is linear over the recovery period; recovery planning shortens the drawn duration.
+        - No prices and no real suppliers or fabs - quantities are abstract units.
+      outputs: [Service level (share of demand met), "Inventory trajectory with 5th-95th percentile band", Days with unmet demand, Time to recover inventory]
+      limitations: "Illustrative only. Real semiconductor supply chains have long qualification times, allocation, contracts and market responses that are not modelled."
+    sources: [applied-insight-synthetic]
+    related: ["segment:semiconductors", "material:silicon-wafers", "guidance:concentration-risk"]
+    last_verified: 2026-12-20
+  - slug: inventory-dynamics
+    name: Hardware ordering dynamics (system dynamics)
+    category: System dynamics
+    summary: A stock-and-flow model of a fictional hardware distributor shows how ordering delays and a demand shock (for example a surge in demand for servers) create inventory swings, and how ordering policy damps them.
+    details:
+      method: "System dynamics: two stocks (inventory and supply line) integrated with a fixed time step; orders follow an anchor-and-adjust rule."
+      assumptions:
+        - Deterministic; a single step change in demand.
+        - Orders arrive after a fixed delivery delay.
+        - The decision maker corrects a fraction of the inventory gap each day and may or may not account for orders already placed.
+      outputs: [Inventory over time, Orders placed versus demand, Peak-to-trough inventory swing, Unmet demand]
+      limitations: "A teaching model of the bullwhip effect, not a forecast of any market."
+    sources: [applied-insight-synthetic]
+    related: ["segment:hardware", "component:servers"]
+    last_verified: 2026-12-20
+  - slug: network-redundancy
+    name: Network path redundancy (network science)
+    category: Network science
+    summary: A randomly generated fictional network of upstream providers, core sites, edge sites and customer networks. See how added redundant links change the share of customers that stay connected when random links are interrupted.
+    details:
+      method: "Graph analysis with random link failures (percolation). Reachability from any upstream provider to each customer network is evaluated across many random trials."
+      assumptions:
+        - The network is generated from the random seed; it resembles no real network or provider.
+        - Failures are random and independent. The model does not rank, search for or optimise which links to remove.
+        - A customer is served if any path from any upstream provider remains.
+      outputs: [Share of customers served versus share of links interrupted, Comparison of baseline and added-redundancy networks, Network diagram]
+      limitations: "Connectivity only; capacity, routing policy and latency are not modelled."
+    sources: [applied-insight-synthetic]
+    related: ["reliability:redundancy-and-failover", "component:bgp-routing", "guidance:geographic-diversity"]
+    last_verified: 2026-12-20
+  - slug: recovery-queue
+    name: Restoration backlog after an outage (discrete-event simulation)
+    category: Discrete-event simulation
+    summary: After an outage, a fictional IT operations team works through a backlog of systems to restore and tickets to resolve. Explore how team size, staff availability and surge help affect how quickly the backlog clears.
+    details:
+      method: "Discrete-event simulation (SimPy): work items arrive at random, wait for a limited number of engineers, and are processed; an outage halts processing for a period."
+      assumptions:
+        - Exponential inter-arrival and processing times.
+        - Workforce availability scales the number of engineers after the outage; surge engineers add capacity.
+        - First-in, first-out processing.
+      outputs: [Backlog over time, Average and 95th percentile waiting time, Time until the backlog returns to normal]
+      limitations: "A queueing illustration; it does not represent any real organisation's recovery plan."
+    sources: [applied-insight-synthetic]
+    related: ["control:disaster-recovery", "control:incident-response-plan", "reliability:runbooks-and-automation", "guidance:workforce-continuity"]
+    last_verified: 2026-12-20

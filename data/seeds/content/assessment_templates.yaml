@@ -1,0 +1,124 @@
+table: assessment_templates
+items:
+  - slug: it-security-maturity
+    name: Information technology security and resilience self-assessment
+    category: Self-assessment
+    summary: A voluntary, private, educational self-assessment across thirteen IT domains aligned to the NIST Cybersecurity Framework 2.0 functions. It is a platform-specific learning tool - not a NIST certification, an audit or a regulatory compliance determination.
+    sources: [nist-csf-2, nist-sp-800-53, cisa-cpg, nist-ssdf, cisa-zero-trust, applied-insight-editorial]
+    related: ["GUIDED_BY regulation:nist-csf-2", "GUIDED_BY regulation:cisa-cpg", "course:nist-csf-2-for-it"]
+    last_verified: 2026-12-20
+    details:
+      disclaimer: "This maturity model is specific to the Information Technology Intelligence Atlas and is for education and internal discussion only. It is not an official NIST or CISA assessment, does not certify anything and does not determine legal, regulatory or contractual compliance. Do not enter sensitive details such as system names, network addresses, vulnerabilities or credentials: a level and a short non-sensitive note are all that is needed."
+      csf_alignment: "Domains map to CSF 2.0 functions: Govern (governance, third-party, workforce), Identify (asset management, vulnerability management), Protect (identity, data protection, secure configuration, software supply chain, cloud security), Detect (monitoring), Respond (incident response) and Recover (recovery)."
+      scale:
+        - "0 :: Not assessed :: The practice has not been reviewed yet."
+        - "1 :: Initial :: Performed ad hoc, depends on individuals, largely undocumented."
+        - "2 :: Developing :: Partly in place; documented in some areas; inconsistent."
+        - "3 :: Defined :: Documented, approved and applied consistently across the organisation."
+        - "4 :: Managed :: Measured, reviewed on a schedule and corrected when it drifts."
+        - "5 :: Continuously improving :: Lessons, exercises and metrics routinely drive improvement."
+      domains:
+        - key: governance
+          name: Governance
+          csf_function: Govern
+          practices:
+            - {key: gov-1, text: "Senior leadership has assigned accountability for cybersecurity and technology resilience.", evidence: "Named accountable executive; charter or policy approval record"}
+            - {key: gov-2, text: "Security policies cover on-premises, cloud and software development environments and are reviewed on a schedule.", evidence: "Current policy set with review dates"}
+            - {key: gov-3, text: "Cyber risk is assessed, recorded and reported to leadership alongside other business risks.", evidence: "Risk register entries; leadership reporting"}
+            - {key: gov-4, text: "Applicable legal, regulatory, disclosure and contractual obligations are identified and tracked.", evidence: "Obligations register with owners"}
+        - key: asset-management
+          name: Asset management
+          csf_function: Identify
+          practices:
+            - {key: am-1, text: "An authorised inventory of hardware, software, cloud resources and data stores is maintained, preferably automatically.", evidence: "Inventory with owners and last-reviewed dates"}
+            - {key: am-2, text: "Every critical asset and service has a named owner and a criticality rating.", evidence: "Ownership and criticality fields populated"}
+            - {key: am-3, text: "Technology lifecycle, including end-of-support systems, is planned and risk-accepted where needed.", evidence: "Lifecycle plan; documented risk acceptances"}
+            - {key: am-4, text: "Dependencies between business services, applications and infrastructure are mapped.", evidence: "Service dependency map or configuration management records"}
+        - key: identity-security
+          name: Identity and access security
+          csf_function: Protect
+          practices:
+            - {key: id-1, text: "Phishing-resistant multifactor authentication protects remote access, administrative and cloud console accounts.", evidence: "Access policy; configuration review record"}
+            - {key: id-2, text: "Access follows least privilege and is removed promptly when roles change or people leave.", evidence: "Joiner-mover-leaver procedure; sample checks"}
+            - {key: id-3, text: "Privileged, service and machine identities are inventoried, controlled and monitored.", evidence: "Privileged and service account list; review record"}
+            - {key: id-4, text: "Access rights are reviewed periodically by resource owners.", evidence: "Completed access review records"}
+        - key: data-protection
+          name: Data protection
+          csf_function: Protect
+          practices:
+            - {key: dp-1, text: "Data is classified by sensitivity and handling rules are defined for each class.", evidence: "Data classification standard; labelled data inventory"}
+            - {key: dp-2, text: "Sensitive data is encrypted at rest and in transit using approved methods.", evidence: "Encryption standard; configuration review record"}
+            - {key: dp-3, text: "Encryption keys and secrets are managed in dedicated systems, separated from the data they protect and rotated.", evidence: "Key management procedure; rotation records"}
+            - {key: dp-4, text: "Data retention and secure disposal, including media sanitization, follow a documented schedule.", evidence: "Retention schedule; sanitization records"}
+        - key: secure-configuration
+          name: Secure configuration and network protection
+          csf_function: Protect
+          practices:
+            - {key: sc-1, text: "Hardened configuration baselines exist for operating systems, network devices and cloud services.", evidence: "Baseline documents with approval dates"}
+            - {key: sc-2, text: "Configuration drift from baselines is detected and corrected.", evidence: "Drift reports; remediation records"}
+            - {key: sc-3, text: "Networks are segmented so that critical systems and management interfaces are not broadly reachable.", evidence: "Architecture description; rule review record"}
+            - {key: sc-4, text: "Infrastructure and configuration changes follow change management with peer review and rollback plans.", evidence: "Change records; infrastructure-as-code review history"}
+        - key: software-supply-chain
+          name: Software supply chain security
+          csf_function: Protect
+          practices:
+            - {key: ssc-1, text: "Secure development practices aligned with the NIST SSDF are defined for in-house software.", evidence: "Secure development standard; training records"}
+            - {key: ssc-2, text: "Software bills of materials are produced or obtained for critical software and used in vulnerability response.", evidence: "SBOM samples; process description"}
+            - {key: ssc-3, text: "Build pipelines are protected, artifacts are signed and signatures are verified before deployment.", evidence: "Pipeline access controls; signing and verification configuration"}
+            - {key: ssc-4, text: "Open-source and third-party dependencies are selected, monitored and updated under a defined policy.", evidence: "Dependency policy; update records"}
+        - key: cloud-security
+          name: Cloud security
+          csf_function: Protect
+          practices:
+            - {key: cs-1, text: "Responsibilities under each provider's shared responsibility model are documented for every cloud service used.", evidence: "Responsibility matrix per service"}
+            - {key: cs-2, text: "Cloud configurations are continuously checked against policy, with alerts for public exposure and excessive permissions.", evidence: "Posture management coverage; alert records"}
+            - {key: cs-3, text: "Cloud accounts and subscriptions are organised with guardrails, separation of environments and central logging.", evidence: "Landing zone or account structure description"}
+            - {key: cs-4, text: "Concentration on single providers, regions and control planes is understood, with exit or contingency options for critical services.", evidence: "Dependency review; exit or contingency plan"}
+        - key: vulnerability-management
+          name: Vulnerability management
+          csf_function: Identify
+          practices:
+            - {key: vm-1, text: "Systems and applications are scanned or assessed for vulnerabilities on a defined schedule.", evidence: "Scan coverage report"}
+            - {key: vm-2, text: "Remediation is prioritised by exploitation status and asset criticality, including CISA's Known Exploited Vulnerabilities catalog.", evidence: "Prioritisation procedure; remediation records"}
+            - {key: vm-3, text: "Patches and updates are tested and deployed in stages with the ability to roll back.", evidence: "Patch procedure; staged deployment records"}
+            - {key: vm-4, text: "A public vulnerability disclosure policy lets external researchers report issues safely.", evidence: "Published disclosure policy; intake records"}
+        - key: monitoring
+          name: Monitoring and detection
+          csf_function: Detect
+          practices:
+            - {key: mon-1, text: "Security-relevant logs from identity, endpoint, network, cloud and application sources are collected centrally and retained.", evidence: "Log source list; retention setting"}
+            - {key: mon-2, text: "Endpoints and servers run detection and response capabilities that are monitored.", evidence: "Coverage report"}
+            - {key: mon-3, text: "Alerts are triaged with defined severity and escalation paths.", evidence: "Triage procedure; escalation contacts"}
+            - {key: mon-4, text: "Detection coverage is reviewed after incidents, exercises and significant changes.", evidence: "Review notes; tuning records"}
+        - key: incident-response
+          name: Incident response
+          csf_function: Respond
+          practices:
+            - {key: ir-1, text: "A documented incident response plan names decision makers and covers both security incidents and major outages.", evidence: "Approved plan with roles and contacts"}
+            - {key: ir-2, text: "Incidents are classified by impact on services, data, customers and obligations.", evidence: "Classification scheme"}
+            - {key: ir-3, text: "Internal, regulatory, customer and public communications and reporting deadlines are planned in advance.", evidence: "Communications plan; reporting obligations map"}
+            - {key: ir-4, text: "The plan is exercised at least annually, including scenarios where primary communication and identity systems are unavailable.", evidence: "Exercise reports and action tracking"}
+        - key: recovery
+          name: Recovery and backup
+          csf_function: Recover
+          practices:
+            - {key: rec-1, text: "Backups of critical systems, data and configurations are kept offline or immutable and separate from production credentials.", evidence: "Backup scope list; storage description"}
+            - {key: rec-2, text: "Restoration is tested on a schedule and results are recorded.", evidence: "Restore test records"}
+            - {key: rec-3, text: "Recovery time and recovery point objectives are defined for critical services.", evidence: "Business impact analysis"}
+            - {key: rec-4, text: "Disaster recovery plans cover loss of a data center, cloud region or key provider, and are rehearsed.", evidence: "Disaster recovery plan; failover test records"}
+        - key: third-party
+          name: Third-party and supplier risk
+          csf_function: Govern
+          practices:
+            - {key: tp-1, text: "Suppliers, cloud providers and managed service providers with access to systems or data are inventoried and risk-ranked.", evidence: "Supplier register with risk tier"}
+            - {key: tp-2, text: "Security expectations, incident notification and right-to-information terms are written into contracts.", evidence: "Contract clauses"}
+            - {key: tp-3, text: "Provider and managed service remote access is authorised, limited and logged.", evidence: "Access approvals; session records"}
+            - {key: tp-4, text: "Single-provider dependencies for critical services are identified with contingency options.", evidence: "Dependency review; contingency notes"}
+        - key: workforce
+          name: Workforce preparedness
+          csf_function: Govern
+          practices:
+            - {key: wf-1, text: "All staff receive role-appropriate security awareness training, including phishing and social engineering.", evidence: "Training completion records"}
+            - {key: wf-2, text: "Engineers and administrators receive training in secure development, cloud security and incident handling for their roles.", evidence: "Role-based curriculum; completion records"}
+            - {key: wf-3, text: "Staff know how to report suspicious activity and are encouraged to do so without blame.", evidence: "Reporting channel; reporting records"}
+            - {key: wf-4, text: "Critical roles have trained deputies, documented runbooks and on-call arrangements.", evidence: "Succession, cross-training and on-call records"}

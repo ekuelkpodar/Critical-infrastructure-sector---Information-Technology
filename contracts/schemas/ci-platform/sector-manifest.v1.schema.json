@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://applied-insight.example/contracts/ci-platform/sector-manifest.v1.schema.json",
+  "title": "Sector manifest record, v1",
+  "description": "One record per sector atlas: identity, modules, datasets, metrics, contracts and API entry points. Lets the unified platform discover and federate sector atlases without code changes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sector", "application", "api", "modules", "datasets", "metrics", "contracts", "shared_views", "disclosure"],
+  "properties": {
+    "sector": {
+      "type": "object", "additionalProperties": false, "required": ["slug", "number", "name", "srma", "description"],
+      "properties": {"slug": {"type": "string"}, "number": {"type": "integer", "minimum": 1, "maximum": 16}, "name": {"type": "string"}, "srma": {"type": ["string", "null"]}, "description": {"type": ["string", "null"]}, "classification_roots": {"type": "array", "items": {"type": "string"}}}
+    },
+    "application": {"type": "object", "additionalProperties": false, "required": ["name", "publisher", "version"], "properties": {"name": {"type": "string"}, "publisher": {"type": "string"}, "version": {"type": "string"}}},
+    "api": {"type": "object", "additionalProperties": false, "required": ["base_path", "openapi", "contracts"], "properties": {"base_path": {"type": "string"}, "openapi": {"type": "string"}, "contracts": {"type": "string"}}},
+    "modules": {"type": "array", "items": {"type": "object", "required": ["route", "title"], "properties": {"route": {"type": "string"}, "title": {"type": "string"}, "group": {"type": "string"}}}},
+    "datasets": {"type": "array", "items": {"type": "object", "required": ["slug", "name", "source", "loaded"], "properties": {"slug": {"type": "string"}, "name": {"type": "string"}, "source": {"type": "string"}, "loaded": {"type": "boolean"}, "latest_version": {"type": ["string", "null"]}}}},
+    "metrics": {"type": "array", "items": {"type": "object", "required": ["slug", "name", "unit", "domain"], "properties": {"slug": {"type": "string"}, "name": {"type": "string"}, "unit": {"type": "string"}, "domain": {"type": "string"}}}},
+    "contracts": {"type": "array", "items": {"type": "object", "required": ["id", "version", "path"], "properties": {"id": {"type": "string"}, "version": {"type": "string"}, "path": {"type": "string"}}}},
+    "shared_views": {"type": "array", "items": {"type": "string"}},
+    "disclosure": {"type": "object", "required": ["finest_geography", "public_statuses"], "properties": {"finest_geography": {"enum": ["state"]}, "public_statuses": {"type": "array", "items": {"type": "string"}}}}
+  }
+}

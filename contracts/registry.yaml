@@ -1,0 +1,21 @@
+# Machine-readable registry of the contracts this Atlas publishes. Mirrors atlas_contracts.CONTRACTS
+# (tests/api/test_contracts.py keeps them in step). Versioning: semantic versions for our own contracts;
+# a breaking change bumps the major version and gets a new schema file (…v2.schema.json); the old file stays.
+registry_version: 1
+producer: applied-insight/it-intelligence-atlas
+sector: {slug: information-technology, number: 13}
+platform_contracts:          # shared by every sector atlas of the 16-sector platform
+  - {id: sector-manifest, version: 1.0.0, schema: schemas/ci-platform/sector-manifest.v1.schema.json, envelope: schemas/ci-platform/envelope.v1.schema.json}
+  - {id: observations, version: 1.0.0, schema: schemas/ci-platform/observation.v1.schema.json, envelope: schemas/ci-platform/envelope.v1.schema.json}
+  - {id: knowledge-graph, version: 1.0.0, schema: schemas/ci-platform/graph.v1.schema.json, envelope: schemas/ci-platform/envelope.v1.schema.json}
+sector_contracts:
+  - {id: cloud-ontology, version: 1.0.0, schema: schemas/it-atlas/cloud-ontology.v1.schema.json, also: "Turtle (OWL) at /api/v1/contracts/cloud-ontology/turtle"}
+  - {id: service-networks, version: 1.0.0, schema: schemas/it-atlas/service-network.v1.schema.json}
+counterpart_adapters:        # documents in another repository's own format; see VERIFICATION.md
+  - {id: acip-ci-intelligence-indicators, counterpart: ekuelkpodar/Autonomous-Cyber-Defense, counterpart_contract: "ci-intelligence-indicators 0.1", counterpart_status: "proposed by ACIP, inbound read-only"}
+  - {id: aegis-framework-catalog, counterpart: ekuelkpodar/AEGIS-T2A, counterpart_contract: "compliance catalog framework, schema_version 1"}
+  - {id: nde-network-upload, counterpart: ekuelkpodar/Network-Dynamics-Engine, counterpart_contract: "POST /api/networks/upload body (UploadRequest)"}
+not_integrated:
+  - {counterpart: ekuelkpodar/Cloud-Ontologies, reason: "Repository contains only a README; nothing to verify against. The cloud-ontology contract is offered as a proposal."}
+  - {counterpart: "ekuelkpodar/Autonomous-Cyber-Defense cloud-ontology-resources", reason: "Describes a tenant's cloud account resources. The Atlas holds no organisation's resources by design (disclosure rule 3), so it does not produce this contract."}
+  - {counterpart: "ekuelkpodar/Autonomous-Cyber-Defense network-dynamics-measures", reason: "A contract between ACIP and the Network Dynamics Engine; not this Atlas's to produce."}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://applied-insight.example/contracts/it-atlas/service-network.v1.schema.json",
+  "title": "Service dependency network record, v1",
+  "description": "A fictional service blueprint as a directed network: an integer-indexed edge list (compatible with Network-Dynamics-Engine's `source target [weight]` upload format) plus the node-label map that format cannot carry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["network", "directed", "nodes", "edges", "edgelist", "classification"],
+  "properties": {
+    "network": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "name": {"type": "string"},
+    "directed": {"type": "boolean"},
+    "classification": {"const": "fictional"},
+    "nodes": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["index", "id", "label", "tier"], "properties": {"index": {"type": "integer", "minimum": 0}, "id": {"type": "string"}, "label": {"type": "string"}, "tier": {"type": "string"}}}},
+    "edges": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["source", "target"], "properties": {"source": {"type": "integer", "minimum": 0}, "target": {"type": "integer", "minimum": 0}, "label": {"type": ["string", "null"]}}}},
+    "edgelist": {"type": "string", "description": "One `source target` pair per line, integer node indices 0..n-1."}
+  }
+}

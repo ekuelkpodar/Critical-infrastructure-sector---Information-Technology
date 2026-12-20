@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://applied-insight.example/contracts/ci-platform/observation.v1.schema.json",
+  "title": "Statistical observation record, v1",
+  "description": "One published statistic with full provenance. `value` is null when the source withheld or did not publish the cell; `suppression_status` says which. Never a zero placeholder.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["metric", "unit", "entity", "region", "period", "period_type", "value", "suppression_status", "source", "dataset", "version"],
+  "properties": {
+    "metric": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "unit": {"type": "string"},
+    "entity": {"type": "object", "additionalProperties": false, "required": ["type", "key", "label"], "properties": {"type": {"enum": ["industry", "sector", "occupation", "series", "dataset"]}, "key": {"type": "string"}, "label": {"type": "string"}}},
+    "region": {"type": "object", "additionalProperties": false, "required": ["code", "level"], "properties": {"code": {"type": "string"}, "level": {"enum": ["nation", "region", "state"]}}},
+    "period": {"type": "string"},
+    "period_type": {"type": "string"},
+    "value": {"type": ["number", "null"]},
+    "suppression_status": {"enum": ["none", "suppressed_by_source", "suppressed_by_platform", "not_available"]},
+    "quality_flag": {"type": ["string", "null"]},
+    "coverage": {"type": ["string", "null"]},
+    "source": {"type": "object", "required": ["slug", "name"], "properties": {"slug": {"type": "string"}, "name": {"type": "string"}, "url": {"type": ["string", "null"]}}},
+    "dataset": {"type": "string"},
+    "version": {"type": "object", "required": ["label", "retrieved_at"], "properties": {"label": {"type": "string"}, "retrieved_at": {"type": "string", "format": "date"}}}
+  }
+}

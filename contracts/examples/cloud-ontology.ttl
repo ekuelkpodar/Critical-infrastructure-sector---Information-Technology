@@ -1,0 +1,347 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://applied-insight.example/ontology/cloud> a owl:Ontology ;
+    owl:versionInfo "1.0.0" ;
+    owl:versionIRI <https://applied-insight.example/ontology/cloud/1.0.0> ;
+    rdfs:label "Applied Insight Cloud Ontology"@en ;
+    dct:publisher "Applied Insight" .
+
+<https://applied-insight.example/ontology/cloud#CloudComputingConcept> a owl:Class ;
+    rdfs:label "Cloud computing concept"@en ;
+    skos:definition "Cloud computing is a way of delivering computing in which users reach a shared, configurable pool of resources over a network whenever they need it, and can obtain or give back capacity quickly with minimal effort from either side. NIST SP 800-145 describes it through five essential characteristics, three service models and four deployment models."@en ;
+    skos:altLabel "Cloud"@en ;
+    skos:altLabel "Cloud computing model"@en ;
+    skos:note "Mapping: NIST SP 800-145: The NIST Definition of Cloud Computing"@en ;
+    skos:note "Mapping: NIST SP 500-292: Cloud Computing Reference Architecture"@en ;
+    skos:note "Mapping: ISO/IEC 22123-1: cloud computing vocabulary"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#EssentialCharacteristic> a owl:Class ;
+    rdfs:label "Essential characteristic"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudComputingConcept> ;
+    skos:definition "A defining property of the cloud computing model. NIST SP 800-145 identifies five: on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service."@en ;
+    skos:altLabel "Cloud characteristic"@en ;
+    skos:note "Mapping: NIST SP 800-145: Essential Characteristics"@en ;
+    skos:note "Mapping: ISO/IEC 22123-1: key characteristics of cloud computing"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#OnDemandSelfService> a owl:Class ;
+    rdfs:label "On-demand self-service"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#EssentialCharacteristic> ;
+    skos:definition "The consumer obtains capabilities such as processing time or storage by themselves, automatically and as required, with no need for a person at the provider to act on each request."@en ;
+    skos:altLabel "Self-provisioning"@en ;
+    skos:altLabel "Self-service provisioning"@en ;
+    skos:note "Mapping: NIST SP 800-145: On-demand self-service"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#BroadNetworkAccess> a owl:Class ;
+    rdfs:label "Broad network access"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#EssentialCharacteristic> ;
+    skos:definition "Services are offered across the network using standard protocols and interfaces, so that many kinds of client device, from phones to workstations, can use them."@en ;
+    skos:altLabel "Ubiquitous network access"@en ;
+    skos:note "Mapping: NIST SP 800-145: Broad network access"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#ResourcePooling> a owl:Class ;
+    rdfs:label "Resource pooling"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#EssentialCharacteristic> ;
+    skos:definition "The provider combines its physical and virtual resources into a shared pool that serves many consumers at once (multi-tenancy), allocating and reallocating capacity as demand changes. Consumers usually cannot see or choose the precise machine their work runs on, though they can often select a broader location such as a country or region."@en ;
+    skos:altLabel "Multi-tenancy"@en ;
+    skos:note "Mapping: NIST SP 800-145: Resource pooling"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#RapidElasticity> a owl:Class ;
+    rdfs:label "Rapid elasticity"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#EssentialCharacteristic> ;
+    skos:definition "Capacity can be added or removed quickly, sometimes automatically, so that supply tracks demand in both directions. From the consumer's point of view the available capacity can seem practically unlimited."@en ;
+    skos:altLabel "Elasticity"@en ;
+    skos:altLabel "Auto-scaling"@en ;
+    skos:note "Mapping: NIST SP 800-145: Rapid elasticity"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#MeasuredService> a owl:Class ;
+    rdfs:label "Measured service"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#EssentialCharacteristic> ;
+    skos:definition "Use of each resource is measured automatically in units suited to the service, such as storage volume, processing time, bandwidth or active users. These measurements let both provider and consumer monitor, control and report consumption transparently, and they underpin usage-based billing."@en ;
+    skos:altLabel "Metered service"@en ;
+    skos:altLabel "Pay-per-use"@en ;
+    skos:note "Mapping: NIST SP 800-145: Measured service"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#ServiceModel> a owl:Class ;
+    rdfs:label "Service model"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudComputingConcept> ;
+    skos:definition "A category of cloud service defined by the capability offered to the consumer. NIST SP 800-145 defines three service models (SaaS, PaaS and IaaS); later industry usage adds others, such as Function as a Service."@en ;
+    skos:altLabel "Cloud service category"@en ;
+    skos:altLabel "Delivery model"@en ;
+    skos:note "Mapping: NIST SP 800-145: Service Models"@en ;
+    skos:note "Mapping: ISO/IEC 22123-1: cloud service categories"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#InfrastructureAsAService> a owl:Class ;
+    rdfs:label "IaaS (ontology class)"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#ServiceModel> ;
+    skos:definition "The consumer obtains basic building blocks (processing, storage and networking) and can install and run any software on them, including operating systems. The provider runs the physical infrastructure; the consumer is in charge of operating systems, storage use, applications and some network settings such as host firewalls."@en ;
+    skos:altLabel "IaaS"@en ;
+    skos:altLabel "Infrastructure cloud"@en ;
+    skos:note "Mapping: NIST SP 800-145: Infrastructure as a Service (IaaS)"@en ;
+    skos:note "Mapping: ISO/IEC 22123-1: infrastructure capabilities type"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#PlatformAsAService> a owl:Class ;
+    rdfs:label "PaaS (ontology class)"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#ServiceModel> ;
+    skos:definition "The consumer deploys applications they have built or acquired onto a provider-managed environment, using the languages, libraries and tools the provider supports. The consumer manages the applications and some environment settings; the provider manages the servers, operating systems, storage and network beneath them."@en ;
+    skos:altLabel "PaaS"@en ;
+    skos:altLabel "Application platform"@en ;
+    skos:note "Mapping: NIST SP 800-145: Platform as a Service (PaaS)"@en ;
+    skos:note "Mapping: ISO/IEC 22123-1: platform capabilities type"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#SoftwareAsAService> a owl:Class ;
+    rdfs:label "SaaS (ontology class)"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#ServiceModel> ;
+    skos:definition "The consumer uses a finished application operated by the provider, reaching it through a browser, a client app or an API. Apart from limited per-user settings, everything from the infrastructure to the application's features is managed by the provider."@en ;
+    skos:altLabel "SaaS"@en ;
+    skos:altLabel "Hosted application"@en ;
+    skos:note "Mapping: NIST SP 800-145: Software as a Service (SaaS)"@en ;
+    skos:note "Mapping: ISO/IEC 22123-1: application capabilities type"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#FunctionAsAService> a owl:Class ;
+    rdfs:label "FaaS (ontology class)"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#ServiceModel> ;
+    skos:definition "An event-driven execution model in which the consumer deploys code as discrete functions and the provider manages all runtime infrastructure, scaling instances automatically (often to zero) and metering by invocation and execution time. FaaS is not one of the three service models in NIST SP 800-145; it is commonly treated as a specialisation of PaaS."@en ;
+    skos:altLabel "FaaS"@en ;
+    skos:altLabel "Serverless functions"@en ;
+    skos:altLabel "Serverless computing"@en ;
+    skos:note "Mapping: NIST SP 800-145: no direct equivalent (closest is Platform as a Service)"@en ;
+    skos:note "Mapping: CNCF Serverless Whitepaper: Function-as-a-Service"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#DeploymentModel> a owl:Class ;
+    rdfs:label "Deployment model"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudComputingConcept> ;
+    skos:definition "A way of provisioning cloud infrastructure defined by who may use it. NIST SP 800-145 defines four deployment models: private, community, public and hybrid cloud."@en ;
+    skos:altLabel "Cloud deployment type"@en ;
+    skos:note "Mapping: NIST SP 800-145: Deployment Models"@en ;
+    skos:note "Mapping: ISO/IEC 22123-1: cloud deployment models"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#PublicCloud> a owl:Class ;
+    rdfs:label "Public cloud"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#DeploymentModel> ;
+    skos:definition "Infrastructure made available for anyone to use, located at the provider's facilities and run by a company, academic institution, government body or a mix of these."@en ;
+    skos:altLabel "Multi-tenant cloud"@en ;
+    skos:note "Mapping: NIST SP 800-145: Public cloud"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#PrivateCloud> a owl:Class ;
+    rdfs:label "Private cloud"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#DeploymentModel> ;
+    skos:definition "Infrastructure dedicated to one organisation, which may serve many internal users such as business units. It can be run by the organisation itself or by a contractor, and can sit in the organisation's own facilities or elsewhere."@en ;
+    skos:altLabel "Internal cloud"@en ;
+    skos:altLabel "Dedicated cloud"@en ;
+    skos:note "Mapping: NIST SP 800-145: Private cloud"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#CommunityCloud> a owl:Class ;
+    rdfs:label "Community cloud"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#DeploymentModel> ;
+    skos:definition "Infrastructure reserved for a defined group of organisations that share concerns such as mission, security needs, policy or compliance obligations. It may be run by members of the group, by an outside party or jointly, on or off their premises."@en ;
+    skos:altLabel "Shared cloud"@en ;
+    skos:altLabel "Government cloud (in some usage)"@en ;
+    skos:note "Mapping: NIST SP 800-145: Community cloud"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#HybridCloud> a owl:Class ;
+    rdfs:label "Hybrid cloud"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#DeploymentModel> ;
+    skos:definition "A combination of two or more separate cloud infrastructures (private, community or public) that stay distinct but are connected by technology allowing data and applications to move between them, for instance shifting overflow load from a private cloud to a public one."@en ;
+    skos:altLabel "Multi-cloud (related but distinct)"@en ;
+    skos:note "Mapping: NIST SP 800-145: Hybrid cloud"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#CloudActor> a owl:Class ;
+    rdfs:label "Cloud actor"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudComputingConcept> ;
+    skos:definition "A person or organisation that takes part in cloud computing transactions or processes, or carries out tasks within them. NIST SP 500-292 defines five major actors: cloud consumer, cloud provider, cloud carrier, cloud auditor and cloud broker."@en ;
+    skos:altLabel "Cloud role"@en ;
+    skos:altLabel "Cloud party"@en ;
+    skos:note "Mapping: NIST SP 500-292: Cloud Computing Actors"@en ;
+    skos:note "Mapping: ISO/IEC 22123-1: cloud computing roles"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#CloudConsumer> a owl:Class ;
+    rdfs:label "Cloud consumer"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudActor> ;
+    skos:definition "The party that has a business relationship with one or more providers and uses their services: choosing from a service catalogue, requesting services, paying for them and putting them to use."@en ;
+    skos:altLabel "Cloud customer"@en ;
+    skos:altLabel "Cloud service customer"@en ;
+    skos:note "Mapping: NIST SP 500-292: Cloud Consumer"@en ;
+    skos:note "Mapping: ISO/IEC 22123-1: cloud service customer"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#CloudProvider> a owl:Class ;
+    rdfs:label "Cloud provider"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudActor> ;
+    skos:definition "The party responsible for making a cloud service available. It obtains and operates the infrastructure, runs the software that delivers the service and makes it reachable by consumers over the network."@en ;
+    skos:altLabel "Cloud service provider (CSP)"@en ;
+    skos:note "Mapping: NIST SP 500-292: Cloud Provider"@en ;
+    skos:note "Mapping: ISO/IEC 22123-1: cloud service provider"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#CloudAuditor> a owl:Class ;
+    rdfs:label "Cloud auditor"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudActor> ;
+    skos:definition "An independent party that examines cloud services, including their operations, performance, security and privacy, and judges them against defined criteria such as control requirements."@en ;
+    skos:altLabel "Third-party assessor"@en ;
+    skos:altLabel "Cloud assessor"@en ;
+    skos:note "Mapping: NIST SP 500-292: Cloud Auditor"@en ;
+    skos:note "Mapping: ISO/IEC 22123-1: cloud auditor"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#CloudBroker> a owl:Class ;
+    rdfs:label "Cloud broker"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudActor> ;
+    skos:definition "An intermediary that oversees how cloud services are used, performed and delivered, and that arranges relationships between providers and consumers. NIST distinguishes three broker activities: intermediation (enhancing a service), aggregation (combining services) and arbitrage (choosing flexibly among services)."@en ;
+    skos:altLabel "Cloud service broker"@en ;
+    skos:altLabel "Cloud service partner (in ISO usage)"@en ;
+    skos:note "Mapping: NIST SP 500-292: Cloud Broker"@en ;
+    skos:note "Mapping: ISO/IEC 22123-1: cloud service partner (broader term)"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#CloudCarrier> a owl:Class ;
+    rdfs:label "Cloud carrier"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudActor> ;
+    skos:definition "The intermediary that carries cloud services between providers and consumers by supplying network connectivity, such as telecommunications and internet access providers."@en ;
+    skos:altLabel "Network carrier"@en ;
+    skos:altLabel "Network provider"@en ;
+    skos:note "Mapping: NIST SP 500-292: Cloud Carrier"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#SharedResponsibility> a owl:Class ;
+    rdfs:label "Shared responsibility"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudComputingConcept> ;
+    skos:definition "The allocation of security, compliance and operational responsibilities between cloud provider and cloud consumer. In IaaS the consumer manages more of the stack (operating systems, applications, data and access); in SaaS the provider manages most layers, but consumers always remain responsible for their data, identities and how they configure and use the service."@en ;
+    skos:altLabel "Shared responsibility model"@en ;
+    skos:altLabel "Shared fate (related industry term)"@en ;
+    skos:note "Mapping: NIST SP 500-292: scope of control between provider and consumer"@en ;
+    skos:note "Mapping: CSA Cloud Controls Matrix: shared security responsibility model"@en ;
+    skos:note "Mapping: FedRAMP: customer responsibility matrix"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#CloudResource> a owl:Class ;
+    rdfs:label "Cloud resource"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudComputingConcept> ;
+    skos:definition "A computing capability that is pooled by a cloud provider and allocated to consumers on demand, including processing, storage and network resources, each with an identifier, location, owner and metered usage."@en ;
+    skos:altLabel "Cloud asset"@en ;
+    skos:altLabel "Resource"@en ;
+    skos:note "Mapping: NIST SP 500-292: Resource Abstraction and Control Layer / Physical Resource Layer"@en ;
+    skos:note "Mapping: NIST SP 800-145: resource pooling"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#ComputeResource> a owl:Class ;
+    rdfs:label "Compute resource"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudResource> ;
+    skos:definition "A cloud resource that provides processing capability, delivered as virtual machines, bare-metal servers, containers, functions or accelerator instances, abstracted from physical processors and memory."@en ;
+    skos:altLabel "Compute instance"@en ;
+    skos:note "Mapping: NIST SP 500-292: Resource Abstraction and Control Layer"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#StorageResource> a owl:Class ;
+    rdfs:label "Storage resource"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudResource> ;
+    skos:definition "A cloud resource that retains data, delivered as block volumes, file shares or object storage, with properties such as durability, replication and encryption."@en ;
+    skos:altLabel "Cloud storage"@en ;
+    skos:note "Mapping: NIST SP 500-292: Resource Abstraction and Control Layer"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#NetworkResource> a owl:Class ;
+    rdfs:label "Network resource"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudResource> ;
+    skos:definition "A cloud resource that provides connectivity and traffic management, including virtual private networks, subnets, gateways, load balancers, firewalls and DNS zones."@en ;
+    skos:altLabel "Cloud network"@en ;
+    skos:note "Mapping: NIST SP 500-292: Resource Abstraction and Control Layer"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#Region> a owl:Class ;
+    rdfs:label "Region"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudComputingConcept> ;
+    skos:definition "A provider-defined geographic location containing one or more availability zones, within which cloud resources are deployed. Region choice affects latency, available services, disaster recovery design and the jurisdiction that applies to data."@en ;
+    skos:altLabel "Cloud region"@en ;
+    skos:altLabel "Geographic location"@en ;
+    skos:note "Mapping: NIST SP 800-145: location independence at a higher level of abstraction (resource pooling)"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#AvailabilityZone> a owl:Class ;
+    rdfs:label "Availability zone"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#Region> ;
+    skos:definition "A provider-defined fault-isolation domain within a region, made up of one or more data centers with independent power, cooling and networking and low-latency connections to other zones in the region."@en ;
+    skos:altLabel "Zone"@en ;
+    skos:altLabel "Fault domain (related)"@en ;
+    skos:note "Mapping: No direct NIST SP 800-145 term; a provider construct used to implement resilience"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#Tenant> a owl:Class ;
+    rdfs:label "Tenant"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudComputingConcept> ;
+    skos:definition "A logically isolated group of users, resources and data belonging to one cloud consumer within a multi-tenant service, separated from other tenants by the provider's isolation mechanisms."@en ;
+    skos:altLabel "Account"@en ;
+    skos:altLabel "Subscription"@en ;
+    skos:altLabel "Organisation (provider-specific terms)"@en ;
+    skos:note "Mapping: NIST SP 800-145: multi-tenant model (resource pooling)"@en ;
+    skos:note "Mapping: ISO/IEC 22123-1: tenant"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#Workload> a owl:Class ;
+    rdfs:label "Workload"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudComputingConcept> ;
+    skos:definition "A unit of computing work, such as an application, service, batch job or model, deployed by a consumer onto cloud resources and characterised by its resource needs, criticality and data sensitivity."@en ;
+    skos:altLabel "Application"@en ;
+    skos:altLabel "Service"@en ;
+    skos:note "Mapping: NIST SP 800-207: workload as a subject in zero trust"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#CloudIdentity> a owl:Class ;
+    rdfs:label "Cloud identity"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudComputingConcept> ;
+    skos:definition "An identifier and associated credentials and attributes representing a human user, service account or workload, managed by an identity provider and used to authenticate and authorise actions on cloud resources."@en ;
+    skos:altLabel "Principal"@en ;
+    skos:altLabel "Identity"@en ;
+    skos:note "Mapping: NIST SP 800-63-4: digital identity"@en ;
+    skos:note "Mapping: NIST SP 800-207: subject"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#CloudPolicy> a owl:Class ;
+    rdfs:label "Cloud policy"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudComputingConcept> ;
+    skos:definition "A declarative statement of permissions, constraints or required configurations applied to cloud identities and resources, evaluated by provider or third-party policy engines."@en ;
+    skos:altLabel "Policy"@en ;
+    skos:altLabel "Guardrail"@en ;
+    skos:note "Mapping: NIST SP 800-207: policy engine and policy decision point"@en ;
+    skos:note "Mapping: CSA Cloud Controls Matrix: control specifications"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#ServiceLevelAgreement> a owl:Class ;
+    rdfs:label "Service level agreement (SLA)"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudComputingConcept> ;
+    skos:definition "A documented agreement between provider and consumer defining service levels (for example availability or support response), measurement methods, responsibilities and remedies. Internally, teams express similar targets as service level objectives."@en ;
+    skos:altLabel "SLA"@en ;
+    skos:altLabel "Service level objective (internal target)"@en ;
+    skos:note "Mapping: NIST SP 500-292: SLA management (Business Support)"@en ;
+    skos:note "Mapping: ISO/IEC 19086-1: cloud SLA framework"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .
+
+<https://applied-insight.example/ontology/cloud#DataResidency> a owl:Class ;
+    rdfs:label "Data residency"@en ;
+    rdfs:subClassOf <https://applied-insight.example/ontology/cloud#CloudPolicy> ;
+    skos:definition "A constraint or property specifying the jurisdictions or locations in which data may be stored or processed, typically driven by law, regulation, contract or organisational policy, and implemented through region selection and cloud policy."@en ;
+    skos:altLabel "Data localisation"@en ;
+    skos:altLabel "Data sovereignty (related, broader)"@en ;
+    skos:note "Mapping: NIST SP 800-145: location specified at a higher level of abstraction"@en ;
+    skos:note "Mapping: EU GDPR rules on international data transfers"@en ;
+    rdfs:isDefinedBy <https://applied-insight.example/ontology/cloud> .

@@ -1,0 +1,1179 @@
+table: learning_courses
+# Learning academy for the Information Technology Intelligence Atlas (Sector 13).
+# Qualitative, educational content only. No statistics appear in course prose; dated figures
+# live in statistical_observations with provenance. Quiz answer indices are 0-based.
+items:
+  # ------------------------------------------------------------------ BEGINNER
+  - slug: it-sector-foundations
+    name: Information Technology sector foundations
+    category: Beginner
+    level: beginner
+    summary: What the Information Technology Sector is, why it is one of the 16 U.S. critical infrastructure sectors, what functions it provides and why almost every other sector depends on it.
+    details:
+      objectives:
+        - Explain what critical infrastructure is and where the Information Technology Sector fits among the 16 sectors
+        - Describe the critical functions the IT Sector provides, from hardware and software to domain name resolution and identity services
+        - Explain the role of CISA as the Sector Risk Management Agency and of private owners and operators
+        - Describe why IT is a foundational dependency for other sectors and why concentration in shared services matters
+      further_reading: ["CISA: Information Technology Sector", "CISA: Critical Infrastructure Sectors", "NIST Cybersecurity Framework (CSF) 2.0", "CISA Cross-Sector Cybersecurity Performance Goals"]
+    sources: [cisa-it-sector, cisa-sectors, nist-csf-2, cisa-cpg]
+    related: ["course:how-the-internet-works", "course:nist-csf-2-for-it", "org:cisa"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-is-the-it-sector
+        title: What the Information Technology Sector is
+        body:
+          - "Critical infrastructure is the set of systems and assets a society depends on so heavily that losing them would seriously harm national security, the economy, public health or safety. United States national policy organizes this infrastructure into 16 sectors so that government, industry and researchers share a common vocabulary for planning and coordination. Information Technology is one of those sectors."
+          - "The Information Technology Sector covers the hardware, software, networks, services and people that create, store, move and protect digital information. It includes companies that design chips and build computers, publish software, operate data centers and cloud platforms, run internet infrastructure such as domain name and routing services, and provide IT and security services to other organizations."
+          - "Unlike a sector built around physical facilities alone, much of the IT Sector is virtual. A cloud service may run across many buildings in several regions, and a single open-source library may be embedded in millions of systems. Because of this, the sector is often described in terms of functions it provides rather than buildings it owns."
+          - "Most IT infrastructure in the United States is owned and operated by private companies and communities, including volunteer open-source maintainers. Protection therefore relies heavily on partnership, voluntary frameworks and information sharing, alongside laws and regulations that apply to particular situations."
+        key_terms:
+          - {term: Critical infrastructure, definition: "Systems and assets whose loss or disruption would have a debilitating effect on security, the economy, public health or safety."}
+          - {term: Information Technology Sector, definition: "The critical infrastructure sector covering the products, services and networks that create, process, store, transmit and protect digital information."}
+          - {term: Owner and operator, definition: "The organization that owns or runs an infrastructure asset or service and is responsible for its day-to-day security and reliability."}
+        see_also: [/overview, /ecosystem, /segments/hardware]
+      - slug: critical-functions
+        title: The critical functions of the sector
+        body:
+          - "CISA and its industry partners describe the IT Sector through a set of critical functions. These include producing and providing IT products and services; providing domain name resolution services; providing identity management and associated trust support services; providing internet-based content, information and communications services; providing internet routing, access and connection services; and providing incident management capabilities."
+          - "Thinking in functions helps planners ask the right question. Instead of asking which building matters most, they ask what would happen if domain names stopped resolving, if certificates could not be validated, or if a widely used update service distributed a faulty file. Each function has its own dependencies and its own failure modes."
+          - "The functions are tightly linked. Cloud services depend on routing and naming; identity services depend on cryptography and time synchronization; incident management depends on all of them working well enough for responders to communicate. This Atlas organizes its segments, service blueprints and controls around these connections."
+        key_terms:
+          - {term: Critical function, definition: "A service or capability whose disruption would have significant consequences, used as an organizing unit for sector risk analysis."}
+          - {term: Domain name resolution, definition: "Translating human-readable names such as example.org into the numeric addresses computers use to connect."}
+          - {term: Identity and trust services, definition: "Services that authenticate people and machines and vouch for them, such as certificate authorities and identity providers."}
+        see_also: [/services, /segments/digital-infrastructure, /graph]
+      - slug: coordination-and-partnership
+        title: Who coordinates the sector
+        body:
+          - "Each critical infrastructure sector has a designated federal lead called a Sector Risk Management Agency. For the Information Technology Sector this is the Cybersecurity and Infrastructure Security Agency (CISA), which is also the national coordinator for critical infrastructure security and resilience."
+          - "Coordination happens through councils and information-sharing organizations where industry and government meet, such as the IT Sector Coordinating Council and the IT Information Sharing and Analysis Center (IT-ISAC). These forums exchange threat information, good practice and lessons learned. They do not operate companies' systems."
+          - "Standards bodies and open communities are also part of the sector's governance. NIST publishes frameworks and guidance, the IETF develops internet protocols, ICANN coordinates the domain name system's unique identifiers, and foundations support widely used open-source projects. Much of the sector's resilience depends on these shared, voluntary institutions."
+        key_terms:
+          - {term: Sector Risk Management Agency, definition: "The federal department or agency designated to lead risk coordination for a critical infrastructure sector."}
+          - {term: CISA, definition: "The Cybersecurity and Infrastructure Security Agency, the national coordinator for critical infrastructure security and the lead agency for the IT Sector."}
+          - {term: ISAC, definition: "An Information Sharing and Analysis Center, a member organization that shares threat and incident information within a sector."}
+        see_also: [/organizations, /regulations, /cross-sector]
+      - slug: why-everyone-depends-on-it
+        title: Why every sector depends on IT
+        body:
+          - "Almost every other sector runs on information technology. Hospitals use electronic health records, banks process payments through networked systems, utilities monitor their grids with software, and governments deliver services online. When a widely used IT service fails, the effects can cascade far beyond the IT Sector itself."
+          - "The IT Sector also depends on others. Data centers need reliable electricity and often water for cooling; networks share conduits and rights of way with communications providers; semiconductor fabrication relies on specialty chemicals, gases and minerals. These two-way relationships are called interdependencies."
+          - "A distinctive IT risk is concentration. Many organizations rely on the same few cloud regions, identity providers, software components or content delivery networks. Concentration brings efficiency and strong security teams, but it also means that one fault or one compromise can affect many organizations at once. Understanding concentration is a recurring theme across this Atlas."
+        key_terms:
+          - {term: Interdependency, definition: "A two-way reliance between sectors, where each needs goods or services from the other."}
+          - {term: Cascading failure, definition: "A disruption in one system that triggers failures in dependent systems."}
+          - {term: Concentration risk, definition: "The risk that arises when many users depend on the same provider, component or location."}
+        see_also: [/cross-sector, /resilience, /incidents]
+    quiz:
+      - q: Which agency is the Sector Risk Management Agency for the Information Technology Sector?
+        options: ["The Federal Communications Commission", "The Cybersecurity and Infrastructure Security Agency", "The Department of Energy", "The Securities and Exchange Commission"]
+        answer: 1
+        explain: CISA is the designated Sector Risk Management Agency for the IT Sector and the national coordinator for critical infrastructure security.
+      - q: Which of these is described as a critical function of the IT Sector?
+        options: ["Refining crude oil", "Operating commercial airports", "Providing domain name resolution services", "Treating drinking water"]
+        answer: 2
+        explain: Domain name resolution is one of the IT Sector's critical functions, alongside routing, identity and trust services, and IT products and services.
+      - q: Who owns and operates most IT infrastructure in the United States?
+        options: ["Private companies and communities", "The Department of Defense", "State governments", "Public universities"]
+        answer: 0
+        explain: Most IT infrastructure is privately owned and operated, which is why partnership and voluntary frameworks are so important.
+      - q: What is concentration risk?
+        options: ["The risk that employees lose focus", "The risk of storing too much data in one file", "The risk of running servers at high temperature", "The risk created when many users depend on the same provider, component or location"]
+        answer: 3
+        explain: Concentration means one fault or compromise can affect many organizations at once.
+      - q: Why is the IT Sector often described by functions rather than facilities?
+        options: ["Because it has no physical facilities", "Because many services are virtual and spread across many locations", "Because facilities are classified", "Because functions are easier to tax"]
+        answer: 1
+        explain: Cloud services, software and protocols span many locations, so planners focus on what a function does and what it depends on.
+
+  - slug: how-the-internet-works
+    name: How the internet works
+    category: Beginner
+    level: beginner
+    summary: A plain-language tour of how data moves across the internet, how names become addresses, how independent networks agree on routes and how encryption builds trust.
+    details:
+      objectives:
+        - Describe packets, IP addresses and the layered model that lets different networks interoperate
+        - Explain how the Domain Name System turns names into addresses and why it is a critical dependency
+        - Explain how Border Gateway Protocol connects autonomous networks and why route security matters
+        - Describe how TLS and public key infrastructure provide confidentiality and authenticity on the web
+      further_reading: ["IETF RFC 791: Internet Protocol", "IETF RFC 1034: Domain Names - Concepts and Facilities", "IETF RFC 4271: A Border Gateway Protocol 4 (BGP-4)", "IETF RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3", "MANRS: Mutually Agreed Norms for Routing Security"]
+    sources: [ietf-rfc, icann, manrs]
+    related: ["segment:digital-infrastructure", "service:dns-resolution-path", "service:web-request-path"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: packets-and-addresses
+        title: Packets, addresses and layers
+        body:
+          - "The internet is a network of networks. No single company owns it. Thousands of independently operated networks, run by internet service providers, universities, cloud providers, companies and governments, agree to use common protocols so that data can travel between them."
+          - "Data is broken into small units called packets. Each packet carries a source and destination IP address, much like an envelope. Routers along the way read the destination address and forward the packet one step closer, without needing to know the whole path in advance. Packets from the same message may take different routes and are reassembled at the destination."
+          - "Engineers describe this using layers. A physical layer moves bits over fiber, copper or radio; the Internet Protocol moves packets between networks; transport protocols such as TCP and QUIC provide reliable, ordered delivery; and applications such as the web and email sit on top. Layering lets each part evolve without redesigning the rest."
+        key_terms:
+          - {term: Packet, definition: "A small unit of data with addressing information that is forwarded independently across networks."}
+          - {term: IP address, definition: "A numeric identifier, in IPv4 or IPv6 format, used to route packets to a device or service."}
+          - {term: Protocol, definition: "An agreed set of rules for how systems format and exchange messages."}
+        see_also: [/segments/digital-infrastructure, /catalog]
+      - slug: naming-with-dns
+        title: Naming with the Domain Name System
+        body:
+          - "People remember names, but routers need numbers. The Domain Name System (DNS) is the distributed directory that translates names such as example.org into IP addresses. When you type a web address, your device asks a recursive resolver, which in turn asks the root servers, the top-level domain servers and finally the authoritative servers for that domain."
+          - "DNS is hierarchical and delegated. ICANN coordinates the root zone and the system of unique identifiers, registries operate top-level domains, and organizations run or rent authoritative servers for their own names. Answers are cached for a period set by the domain owner, which reduces load and speeds up later lookups."
+          - "Because almost every connection begins with a DNS lookup, DNS failures look like the internet itself is down. Attacks that redirect DNS answers can send users to impostor sites. Defenses include DNSSEC, which lets resolvers check that answers are authentic, registrar account protections such as multifactor authentication and registry locks, and using more than one DNS provider."
+        key_terms:
+          - {term: Recursive resolver, definition: "A DNS server that looks up answers on behalf of clients and caches them."}
+          - {term: Authoritative server, definition: "A DNS server that holds the official records for a domain."}
+          - {term: DNSSEC, definition: "DNS Security Extensions, which add digital signatures so resolvers can verify that answers have not been altered."}
+        see_also: [/services/dns-resolution-path, /cyber/routing-and-dns-hijacking]
+      - slug: routing-with-bgp
+        title: How networks agree on routes
+        body:
+          - "Each independently managed network on the internet is called an autonomous system and has its own number. Autonomous systems exchange reachability information using the Border Gateway Protocol (BGP). In effect, each network announces which blocks of IP addresses it can deliver traffic to, and its neighbors pass that information on."
+          - "BGP was designed when the internet was small and participants trusted each other. By default a network can announce address space it does not own, whether by mistake or on purpose, and traffic may follow the bad announcement. Such route leaks and hijacks have caused outages and enabled traffic interception."
+          - "Route security has improved through cooperation. Resource Public Key Infrastructure (RPKI) lets address holders publish which networks are authorized to originate their prefixes, and route origin validation lets networks reject announcements that do not match. Industry initiatives such as MANRS encourage operators to filter routes, coordinate and publish contact information."
+        key_terms:
+          - {term: Autonomous system, definition: "A network or group of networks under a single administrative routing policy, identified by an autonomous system number."}
+          - {term: BGP, definition: "Border Gateway Protocol, the protocol autonomous systems use to exchange routes on the internet."}
+          - {term: RPKI, definition: "Resource Public Key Infrastructure, a system for cryptographically certifying which networks may originate which IP address blocks."}
+        see_also: [/segments/digital-infrastructure, /cyber-defense, /incidents]
+      - slug: encryption-and-trust
+        title: Encryption and trust on the web
+        body:
+          - "Transport Layer Security (TLS) encrypts traffic between a client and a server so that others on the path cannot read or modify it. It also lets the client confirm it is talking to the genuine server, using a digital certificate."
+          - "Certificates are issued by certificate authorities that browsers and operating systems trust. This arrangement is called public key infrastructure (PKI). A certificate binds a domain name to a public key, and the matching private key must be kept secret by the server operator. Certificate transparency logs make issued certificates publicly auditable."
+          - "Trust on the internet therefore rests on several pillars working together: correct routing, correct naming, correctly issued certificates and well-protected keys. Weakness in any one can undermine the others, which is why the Atlas treats DNS, BGP and PKI as shared digital infrastructure."
+        key_terms:
+          - {term: TLS, definition: "Transport Layer Security, the protocol that encrypts and authenticates connections such as HTTPS."}
+          - {term: Certificate authority, definition: "An organization trusted to issue digital certificates that bind identities to public keys."}
+          - {term: Public key infrastructure, definition: "The policies, roles and technology used to issue, manage and revoke digital certificates."}
+        see_also: [/services/web-request-path, /cyber-defense]
+    quiz:
+      - q: What does the Domain Name System do?
+        options: ["Encrypts web traffic", "Translates names into IP addresses", "Assigns autonomous system numbers to routers", "Stores backups of websites"]
+        answer: 1
+        explain: DNS is the distributed directory that maps human-readable names to the numeric addresses used for routing.
+      - q: Which protocol do independent networks use to exchange routes on the internet?
+        options: ["SMTP", "HTTP", "BGP", "FTP"]
+        answer: 2
+        explain: Border Gateway Protocol carries reachability information between autonomous systems.
+      - q: What does RPKI help networks do?
+        options: ["Check whether a network is authorized to originate an IP address block", "Compress packets", "Speed up DNS caching", "Issue website certificates"]
+        answer: 0
+        explain: RPKI lets address holders publish authorized origins so networks can reject invalid announcements.
+      - q: What does a TLS certificate bind together?
+        options: ["A user's password and a username", "A domain name and a public key", "An IP address and a MAC address", "A router and a cable"]
+        answer: 1
+        explain: Certificates issued by a certificate authority bind a name to a public key so clients can authenticate the server.
+      - q: Why can a DNS outage look like the whole internet is down?
+        options: ["DNS carries all video traffic", "DNS powers routers", "DNS stores every website's content", "Almost every connection begins with a name lookup"]
+        answer: 3
+        explain: Without name resolution, users and applications cannot find the addresses of the services they want to reach.
+
+  - slug: semiconductors-101
+    name: Semiconductors 101
+    category: Beginner
+    level: beginner
+    summary: How chips are designed, manufactured, packaged and tested, why the semiconductor supply chain is so specialized, and what that means for IT resilience.
+    details:
+      objectives:
+        - Describe what a semiconductor is and the main types of chips used in IT
+        - Outline the stages from design and intellectual property through fabrication, packaging and test
+        - Explain business models such as fabless design, foundries and integrated device manufacturers
+        - Identify industry-level supply chain dependencies on materials, equipment and geography
+      further_reading: ["NIST: CHIPS for America", "SEMI: industry standards and resources", "USGS: National Minerals Information Center", "CHIPS and Science Act of 2022"]
+    sources: [nist-chips, semi, usgs-nmic, congress-gov]
+    related: ["segment:semiconductors", "facility:semiconductor-fab", "regulation:chips-and-science-act"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-chips-are
+        title: What chips are and what they do
+        body:
+          - "A semiconductor is a material, most commonly silicon, whose electrical conductivity can be controlled. By patterning tiny regions of a silicon wafer, manufacturers build transistors, the on-off switches that perform computation and store data. A modern integrated circuit, or chip, contains an enormous number of transistors connected by layers of microscopic wiring."
+          - "IT systems use several families of chips. Logic chips such as CPUs, GPUs and specialized accelerators perform computation. Memory chips such as DRAM and flash store data. Analog and power chips manage electricity, sensors and signals. Networking chips move data between devices. Each family has different design and manufacturing needs."
+          - "Chips are the foundation layer of the IT Sector. Servers, routers, storage systems, laptops, phones and the industrial devices of other sectors all depend on them. A shortage of even an inexpensive chip can halt production of much more valuable equipment."
+        key_terms:
+          - {term: Semiconductor, definition: "A material whose conductivity can be controlled, used to build transistors and integrated circuits."}
+          - {term: Integrated circuit, definition: "A chip containing many interconnected electronic components fabricated on a single piece of semiconductor."}
+          - {term: Logic chip, definition: "A chip that performs computation, such as a processor or accelerator."}
+        see_also: [/segments/semiconductors, /catalog]
+      - slug: from-design-to-wafer
+        title: From design to wafer
+        body:
+          - "Chip making begins with design. Engineers describe the circuit using hardware description languages, reuse licensed building blocks called intellectual property cores, and rely on electronic design automation software to simulate, verify and lay out the design. Design is expensive and highly skilled work, and errors found after manufacturing are very costly."
+          - "Fabrication takes place in a fab, a highly controlled cleanroom facility. Wafers pass through hundreds of steps of deposition, photolithography, etching, doping and cleaning. Photolithography uses light to transfer circuit patterns onto the wafer; the most advanced chips use extreme ultraviolet lithography equipment that only a small number of suppliers can build."
+          - "Fabs depend on a wide set of inputs: ultra-pure water, reliable electricity, specialty chemicals and photoresists, high-purity gases, silicon wafers and precision equipment. Building a leading-edge fab takes years and very large investment, which is why manufacturing capacity is concentrated in relatively few places."
+        key_terms:
+          - {term: Electronic design automation, definition: "Software used to design, simulate and verify integrated circuits."}
+          - {term: Fab, definition: "A semiconductor fabrication plant where circuits are built on wafers in cleanroom conditions."}
+          - {term: Photolithography, definition: "The process of using light and photoresist to transfer circuit patterns onto a wafer."}
+        see_also: [/supply-chain, /critical-inputs, /facilities]
+      - slug: packaging-test-and-business-models
+        title: Packaging, test and business models
+        body:
+          - "After fabrication, wafers are tested, cut into individual dies and packaged. Packaging connects the tiny die to the outside world and protects it. Advanced packaging techniques now place several dies, sometimes called chiplets, side by side or stacked, which is increasingly important for high-performance and AI systems."
+          - "The industry has several business models. Integrated device manufacturers both design and fabricate chips. Fabless companies design chips and contract manufacturing to foundries, which fabricate chips for many customers. Outsourced assembly and test providers handle packaging and testing. Equipment and materials suppliers serve all of them."
+          - "This specialization makes the supply chain efficient but long and globally distributed. A single chip may be designed in one country, fabricated in another and packaged in a third, using equipment and materials from many more. Public policy such as the CHIPS and Science Act aims to strengthen domestic manufacturing, research and workforce capacity."
+        key_terms:
+          - {term: Foundry, definition: "A company that fabricates chips designed by other companies."}
+          - {term: Fabless, definition: "A business model in which a company designs chips but contracts out their fabrication."}
+          - {term: Advanced packaging, definition: "Techniques that combine multiple dies in one package to improve performance, power and integration."}
+        see_also: [/segments/semiconductors, /supply-chain, /regulations]
+    quiz:
+      - q: What is the main job of photolithography in chip manufacturing?
+        options: ["Cutting wafers into dies", "Transferring circuit patterns onto a wafer using light", "Testing finished chips", "Mining silicon"]
+        answer: 1
+        explain: Photolithography uses light and photoresist to define the patterns that are then etched and built up on the wafer.
+      - q: What does a fabless company do?
+        options: ["Operates fabs for other companies", "Mines raw materials", "Designs chips and contracts out fabrication", "Only packages chips"]
+        answer: 2
+        explain: Fabless companies focus on design and rely on foundries to manufacture their chips.
+      - q: Which of these is an input that semiconductor fabs depend on heavily?
+        options: ["Ultra-pure water", "Crude oil as fuel for vehicles", "Livestock feed", "Timber"]
+        answer: 0
+        explain: Fabs use ultra-pure water, electricity, specialty chemicals and gases in large and reliable supply.
+      - q: What are chiplets?
+        options: ["Software patches for chips", "Fraudulent chips", "Small wafers used for testing only", "Multiple dies combined in one package"]
+        answer: 3
+        explain: Chiplet designs combine several dies in an advanced package rather than building one large monolithic die.
+      - q: Why is semiconductor manufacturing capacity concentrated in relatively few places?
+        options: ["Fabs are cheap and quick to build", "Leading-edge fabs require years of construction and very large investment", "Chips can only be made near oceans", "International law requires it"]
+        answer: 1
+        explain: The cost, time and specialized inputs needed for advanced fabs limit how many exist.
+
+  - slug: cloud-computing-fundamentals
+    name: Cloud computing fundamentals
+    category: Beginner
+    level: beginner
+    summary: The NIST definition of cloud computing, its service and deployment models, the shared responsibility model and the resilience building blocks of regions and availability zones.
+    details:
+      objectives:
+        - State the five essential characteristics of cloud computing from NIST SP 800-145
+        - Distinguish IaaS, PaaS and SaaS, and public, private, community and hybrid clouds
+        - Explain the shared responsibility model for security
+        - Describe how regions and availability zones support resilience and what they do not guarantee
+      further_reading: ["NIST SP 800-145: The NIST Definition of Cloud Computing", "NIST SP 500-292: NIST Cloud Computing Reference Architecture", "Cloud Security Alliance Cloud Controls Matrix", "FedRAMP program documentation"]
+    sources: [nist-sp-800-145, nist-sp-500-292, csa-ccm, fedramp]
+    related: ["segment:cloud-computing", "ontology:cloud-computing-concept", "ontology:shared-responsibility", "regulation:nist-sp-800-145"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: nist-definition
+        title: The NIST definition of cloud computing
+        body:
+          - "NIST Special Publication 800-145 defines cloud computing as a model for enabling convenient, on-demand network access to a shared pool of configurable computing resources that can be rapidly provisioned and released with minimal management effort or service provider interaction. This definition is widely used in government and industry."
+          - "The definition names five essential characteristics. On-demand self-service means users can provision resources without human interaction with the provider. Broad network access means services are reached over standard networks. Resource pooling means the provider serves many customers from shared resources. Rapid elasticity means capacity can scale out and in quickly. Measured service means usage is metered."
+          - "These characteristics explain both the benefits and the risks of cloud. Elasticity and pooling bring efficiency, but they also mean many customers share the same underlying platforms. Self-service is convenient, but it also means a single misconfigured setting can expose data within seconds."
+        key_terms:
+          - {term: Resource pooling, definition: "Serving multiple consumers from shared physical and virtual resources assigned dynamically."}
+          - {term: Rapid elasticity, definition: "The ability to scale capacity out and in quickly, often automatically, in line with demand."}
+          - {term: Measured service, definition: "Automatic metering of resource use, enabling monitoring, control and pay-per-use billing."}
+        see_also: [/ontologies, /segments/cloud-computing]
+      - slug: service-and-deployment-models
+        title: Service and deployment models
+        body:
+          - "NIST describes three service models. Infrastructure as a Service (IaaS) provides virtual machines, storage and networks that the customer configures. Platform as a Service (PaaS) provides a managed environment for deploying applications. Software as a Service (SaaS) provides a complete application used through a browser or API. Functions as a Service, or serverless computing, is a later refinement in which the provider runs small units of code on demand."
+          - "There are four deployment models. A public cloud is available to the general public. A private cloud serves a single organization. A community cloud serves a group of organizations with shared concerns. A hybrid cloud combines two or more of these, connected so that data and applications can move between them."
+          - "The NIST Cloud Computing Reference Architecture (SP 500-292) adds five actors: the cloud consumer, cloud provider, cloud auditor, cloud broker and cloud carrier. These terms are useful when describing who is responsible for what, and they form the backbone of the cloud ontology used in this Atlas."
+        key_terms:
+          - {term: IaaS, definition: "Infrastructure as a Service, in which the customer provisions and manages virtual compute, storage and networking."}
+          - {term: SaaS, definition: "Software as a Service, in which the customer uses a complete application operated by the provider."}
+          - {term: Hybrid cloud, definition: "A combination of two or more distinct cloud deployments connected by technology that enables data and application portability."}
+        see_also: [/ontologies, /graph, /catalog]
+      - slug: shared-responsibility-and-resilience
+        title: Shared responsibility, regions and zones
+        body:
+          - "Cloud security is shared. The provider is responsible for the security of the underlying facilities, hardware and virtualization layer. The customer is responsible for what they put in the cloud and how they configure it: identities, access policies, data, network rules and application code. The split shifts with the service model, with customers managing more in IaaS and less in SaaS."
+          - "Many cloud incidents come from the customer side of this line, such as storage left publicly readable, overly broad access roles or exposed access keys. Cloud security posture management tools and policy-as-code help detect such misconfigurations continuously rather than relying on occasional manual review."
+          - "Providers organize infrastructure into regions, which are geographic areas, and availability zones, which are isolated locations within a region with independent power, cooling and networking. Spreading a workload across zones protects against a single facility failure, and spreading it across regions protects against wider events. Neither removes dependence on the provider's shared control planes, identity systems and software releases, which is why exit plans and multi-provider designs are discussed in resilience planning."
+        key_terms:
+          - {term: Shared responsibility model, definition: "The division of security and operational duties between a cloud provider and its customer."}
+          - {term: Availability zone, definition: "An isolated location within a cloud region with independent power, cooling and networking."}
+          - {term: Control plane, definition: "The management systems that create, configure and monitor cloud resources, as distinct from the data plane that serves workloads."}
+        see_also: [/resilience, /cyber/cloud-misconfiguration, /services/cloud-native-platform]
+    quiz:
+      - q: Which NIST publication defines cloud computing and its essential characteristics?
+        options: ["NIST SP 800-145", "NIST SP 800-61", "NIST SP 800-88", "NIST SP 800-207"]
+        answer: 0
+        explain: SP 800-145 is The NIST Definition of Cloud Computing.
+      - q: Which of these is one of the five essential characteristics of cloud computing?
+        options: ["Guaranteed zero downtime", "Rapid elasticity", "Physical ownership by the customer", "Unlimited free storage"]
+        answer: 1
+        explain: The five are on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service.
+      - q: In the shared responsibility model, who is normally responsible for configuring access policies on a customer's storage bucket?
+        options: ["The cloud provider", "The internet service provider", "The customer", "The certificate authority"]
+        answer: 2
+        explain: Configuration of identities, data and access policies is on the customer side of the responsibility line.
+      - q: What does an availability zone provide?
+        options: ["A separate cloud provider", "A cheaper pricing tier", "A legal jurisdiction for data", "An isolated location in a region with independent power, cooling and networking"]
+        answer: 3
+        explain: Zones isolate facility-level failures within a region; regions provide wider geographic separation.
+      - q: Which service model gives the customer the most control and responsibility over the operating system?
+        options: ["SaaS", "IaaS", "PaaS", "Functions as a Service"]
+        answer: 1
+        explain: In IaaS the customer manages the operating system, middleware and applications on virtual infrastructure.
+
+  - slug: it-workforce-pathways
+    name: IT workforce pathways
+    category: Beginner
+    level: beginner
+    summary: The main occupations in the IT Sector, how they are classified in official statistics, the skills frameworks that describe cybersecurity work and the many routes into a technology career.
+    details:
+      objectives:
+        - Identify major IT occupations and their Standard Occupational Classification codes
+        - Explain how official workforce statistics are produced and how to read them carefully
+        - Describe the NICE Workforce Framework for Cybersecurity and how it organizes work roles
+        - Compare education and training pathways into IT careers
+      further_reading: ["BLS Standard Occupational Classification (2018)", "BLS Occupational Outlook Handbook: Computer and Information Technology Occupations", "BLS Occupational Employment and Wage Statistics", "NIST SP 800-181 Rev. 1: Workforce Framework for Cybersecurity (NICE Framework)"]
+    sources: [bls-soc, bls-ooh, bls-oews, nist-nice]
+    related: ["role:software-developers", "role:information-security-analysts", "role:network-and-computer-systems-administrators"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: occupations-and-classification
+        title: Occupations and how they are classified
+        body:
+          - "The IT workforce includes people who write software, design networks, administer systems and databases, protect information, analyze data, support users and manage technology programs. Official statistics group these jobs using the Standard Occupational Classification (SOC), maintained by the Bureau of Labor Statistics and partner agencies."
+          - "Most IT occupations sit in SOC major group 15-0000, Computer and Mathematical Occupations. Examples include software developers (15-1252), information security analysts (15-1212), network and computer systems administrators (15-1244), database administrators (15-1242) and data scientists (15-2051). Computer and information systems managers (11-3021) fall under management occupations, and computer hardware engineers (17-2061) under architecture and engineering."
+          - "Occupations are different from industries. A software developer may work for a software publisher, a bank, a hospital or a government agency. Statistics about the IT workforce therefore need to state whether they count occupations across all industries or employment within IT industries, which are classified using NAICS codes."
+        key_terms:
+          - {term: SOC, definition: "The Standard Occupational Classification, the federal system for classifying workers into occupational categories."}
+          - {term: NAICS, definition: "The North American Industry Classification System, used to classify business establishments by their main activity."}
+          - {term: Occupation versus industry, definition: "An occupation describes the work a person does; an industry describes what the employing establishment produces."}
+        see_also: [/workforce, /statistics, /industries]
+      - slug: reading-workforce-statistics
+        title: Reading workforce statistics carefully
+        body:
+          - "The Occupational Employment and Wage Statistics (OEWS) program publishes estimates of employment and wages by occupation. The Occupational Outlook Handbook describes what workers do, typical education and the projected outlook for each occupation. Both are reliable public sources, and both come with reference periods and methodology notes."
+          - "When you see a workforce figure in this Atlas, check its reference year, whether it is national or regional, whether it covers all industries or only some, and whether a wage is a mean or a median. Estimates are survey-based and have margins of error. Comparisons across years can be affected by classification changes."
+          - "Statistics describe the past. They cannot fully capture fast-moving changes such as new job titles or new skills demand. Combining official data with skills frameworks and employer information gives a fuller picture, as long as each source is labeled clearly."
+        key_terms:
+          - {term: OEWS, definition: "Occupational Employment and Wage Statistics, a BLS program estimating employment and wages by occupation."}
+          - {term: Reference period, definition: "The time period that a statistic describes, which may differ from its publication date."}
+          - {term: Median wage, definition: "The wage at which half of workers earn more and half earn less."}
+        see_also: [/workforce, /statistics, /data]
+      - slug: skills-frameworks-and-pathways
+        title: Skills frameworks and career pathways
+        body:
+          - "The NICE Workforce Framework for Cybersecurity, published by NIST, provides a common language for cybersecurity work. It describes work roles in terms of tasks, knowledge and skills, which helps employers write job descriptions, educators design curricula and learners plan their development."
+          - "People enter IT through many routes: university degrees in computer science, engineering or information systems; community college programs; apprenticeships; military service; vendor-neutral and vendor-specific certifications; and self-directed learning through open-source contribution. Many roles value demonstrated skills alongside formal credentials."
+          - "Careers often move between specialties. A support specialist may become a systems administrator, then a cloud or security engineer. A developer may move into site reliability engineering or architecture. Continuous learning is a constant in IT because technologies and threats change quickly."
+        key_terms:
+          - {term: NICE Framework, definition: "The NIST Workforce Framework for Cybersecurity, a common vocabulary of work roles, tasks, knowledge and skills."}
+          - {term: Work role, definition: "A grouping of tasks and responsibilities that describes a type of cybersecurity work."}
+          - {term: Apprenticeship, definition: "A structured program combining paid on-the-job training with related instruction."}
+        see_also: [/workforce, /academy, /emerging-tech]
+    quiz:
+      - q: Which SOC code identifies information security analysts?
+        options: ["15-1252", "11-3021", "15-1212", "17-2061"]
+        answer: 2
+        explain: 15-1212 is Information Security Analysts. 15-1252 is Software Developers.
+      - q: What is the difference between an occupation and an industry?
+        options: ["There is no difference", "An occupation is the work a person does; an industry is what the employer produces", "Industries apply only to manufacturing", "Occupations are only counted for government workers"]
+        answer: 1
+        explain: A software developer can work in many industries, so occupational and industry statistics answer different questions.
+      - q: Which organization publishes the NICE Workforce Framework for Cybersecurity?
+        options: ["NIST", "ICANN", "The IETF", "The SEC"]
+        answer: 0
+        explain: The NICE Framework is published by NIST as SP 800-181.
+      - q: What should you check before comparing two wage figures?
+        options: ["Only the font used", "Whether the publisher is a company", "Nothing; all wage figures are comparable", "The reference period, geography, coverage and whether the figure is a mean or median"]
+        answer: 3
+        explain: Differences in period, coverage or statistic type can make figures not directly comparable.
+
+  # ------------------------------------------------------------------ INTERMEDIATE
+  - slug: software-supply-chain-security
+    name: Software supply chain security
+    category: Intermediate
+    level: intermediate
+    summary: How modern software is assembled from open-source and third-party components, how attackers target the build and distribution chain, and the defensive frameworks that make software more trustworthy.
+    details:
+      objectives:
+        - Describe the stages of a software supply chain from source to deployment
+        - Explain common supply chain attack patterns at a conceptual level
+        - Apply the NIST Secure Software Development Framework and SLSA concepts to a build pipeline
+        - Explain the purpose of software bills of materials and the main SBOM formats
+      further_reading: ["NIST SP 800-218: Secure Software Development Framework (SSDF)", "NIST SP 800-161 Rev. 1: Cybersecurity Supply Chain Risk Management Practices", "SLSA: Supply-chain Levels for Software Artifacts", "OpenSSF resources", "CISA Secure by Design", "OMB Memorandum M-22-18"]
+    sources: [nist-ssdf, nist-sp-800-161, slsa, openssf, cyclonedx, spdx, cisa-secure-by-design, omb-m-22-18]
+    related: ["threat:software-supply-chain-compromise", "control:secure-software-development", "component:software-bill-of-materials", "service:software-delivery-pipeline", "incident:solarwinds-orion-2020", "incident:xz-utils-backdoor-2024"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: anatomy-of-the-chain
+        title: Anatomy of a software supply chain
+        body:
+          - "Very little software is written from scratch. A typical application combines code written by the organization with open-source libraries, commercial components, container base images, build tools and cloud services. Each of these has its own maintainers, release processes and dependencies, forming a chain that can be many layers deep."
+          - "The chain has several stages: source code is written and reviewed in version control; dependencies are fetched from package registries; a build system compiles and packages the software; artifacts are signed and published; and finally the software is distributed and deployed, often through automatic updates. Trust must be maintained at every stage."
+          - "Open source is a major strength of the IT Sector, but many critical projects are maintained by small teams or volunteers. Supporting maintainers, funding security work and contributing fixes upstream are part of supply chain resilience, not just acts of goodwill."
+        key_terms:
+          - {term: Dependency, definition: "A component that a piece of software relies on to build or run."}
+          - {term: Transitive dependency, definition: "A dependency of a dependency, which may be pulled in without the developer choosing it directly."}
+          - {term: Artifact, definition: "A built output such as a package, binary or container image that is distributed and deployed."}
+        see_also: [/segments/software-engineering, /services/software-delivery-pipeline, /supply-chain]
+      - slug: attack-patterns
+        title: How supply chains are attacked
+        body:
+          - "Attackers target supply chains because compromising one widely used component or build system can reach many downstream victims. Publicly documented patterns include compromising a vendor's build environment so that legitimate signed updates carry malicious code, taking over a maintainer's account, publishing look-alike packages with names similar to popular ones, and slowly gaining trust in an open-source project before inserting a backdoor."
+          - "Not every supply chain event is malicious. A severe vulnerability in a ubiquitous library can create the same scramble, because organizations must first discover where the library is used before they can patch it. Faulty updates distributed automatically to many systems can also cause widespread outages."
+          - "The common lesson is visibility and verification. Organizations that know what components they run, where their software came from and how it was built can respond far faster than those that must search manually during a crisis."
+        key_terms:
+          - {term: Typosquatting, definition: "Publishing a malicious package with a name similar to a popular one, hoping developers install it by mistake."}
+          - {term: Build compromise, definition: "Tampering with the system that compiles or packages software so that legitimate outputs contain malicious code."}
+          - {term: Provenance, definition: "Verifiable information about where an artifact came from and how it was built."}
+        see_also: [/cyber/software-supply-chain-compromise, /incidents, /cyber-defense]
+      - slug: secure-development-frameworks
+        title: Secure development frameworks
+        body:
+          - "The NIST Secure Software Development Framework (SP 800-218) groups practices into four areas: prepare the organization, protect the software, produce well-secured software and respond to vulnerabilities. It is outcome-oriented, so organizations can map their existing processes to it rather than adopting a single prescribed method. OMB Memorandum M-22-18 requires software producers selling to federal agencies to attest to secure development practices."
+          - "SLSA, Supply-chain Levels for Software Artifacts, is an industry framework focused on build integrity. It describes increasing levels of assurance, such as generating provenance automatically, using hosted and hardened build platforms and preventing tampering during the build. Signing artifacts and verifying signatures at deployment links the build to what actually runs."
+          - "CISA's Secure by Design initiative asks technology manufacturers to take ownership of customer security outcomes, for example by eliminating whole classes of vulnerabilities through memory-safe languages, shipping with secure defaults and being transparent about vulnerabilities."
+        key_terms:
+          - {term: SSDF, definition: "The NIST Secure Software Development Framework, SP 800-218."}
+          - {term: SLSA, definition: "Supply-chain Levels for Software Artifacts, a framework of build integrity requirements."}
+          - {term: Code signing, definition: "Applying a digital signature to software so recipients can verify its origin and integrity."}
+        see_also: [/regulations, /cyber-defense, /emerging-tech]
+      - slug: sboms
+        title: Software bills of materials
+        body:
+          - "A software bill of materials (SBOM) is a structured inventory of the components that make up a piece of software, including their versions and relationships. It works much like an ingredients list. With an SBOM, an organization can quickly answer whether it is affected when a new vulnerability is announced in a component."
+          - "Two widely used formats are SPDX, maintained under the Linux Foundation and published as an international standard, and CycloneDX, maintained by the OWASP community. Both are machine-readable so they can be generated automatically during builds and consumed by vulnerability management tools."
+          - "An SBOM is only useful if it is accurate, current and actually used. Organizations pair SBOMs with vulnerability data, with statements about whether a vulnerability is exploitable in their product, and with processes for acting on the results."
+        key_terms:
+          - {term: SBOM, definition: "A software bill of materials, a formal inventory of software components and their relationships."}
+          - {term: SPDX, definition: "Software Package Data Exchange, an open standard format for SBOMs and license information."}
+          - {term: CycloneDX, definition: "An OWASP-maintained standard format for bills of materials, including software components."}
+        see_also: [/catalog, /cyber-defense, /data]
+    quiz:
+      - q: How many practice groups does the NIST SSDF organize its practices into?
+        options: ["Two", "Four", "Six", "Ten"]
+        answer: 1
+        explain: Prepare the organization, protect the software, produce well-secured software and respond to vulnerabilities.
+      - q: What is the main purpose of an SBOM?
+        options: ["To encrypt source code", "To replace code review", "To inventory the components in software so affected systems can be identified quickly", "To license software to customers"]
+        answer: 2
+        explain: An SBOM is like an ingredients list, supporting vulnerability response and risk management.
+      - q: What does SLSA primarily focus on?
+        options: ["Build integrity and provenance of software artifacts", "Network routing security", "Physical data center security", "Database performance tuning"]
+        answer: 0
+        explain: SLSA defines levels of assurance for how software artifacts are built and how their provenance is recorded.
+      - q: Which two formats are widely used for SBOMs?
+        options: ["JPEG and PNG", "HTML and CSS", "SMTP and IMAP", "SPDX and CycloneDX"]
+        answer: 3
+        explain: SPDX and CycloneDX are the two widely used machine-readable SBOM formats.
+      - q: What does OMB Memorandum M-22-18 require of software producers selling to federal agencies?
+        options: ["Attestation to secure software development practices", "Open-sourcing all code", "Hosting software only on government servers", "Using a single programming language"]
+        answer: 0
+        explain: M-22-18 requires attestation to secure development practices aligned with NIST guidance.
+
+  - slug: databases-and-data-resilience
+    name: Databases and data resilience
+    category: Intermediate
+    level: intermediate
+    summary: How organizations store and manage data in relational, NoSQL and analytical systems, and how replication, backups, encryption and recovery objectives protect data against failure and attack.
+    details:
+      objectives:
+        - Compare relational, NoSQL, warehouse and lake data stores and their typical uses
+        - Distinguish replication from backup and explain why both are needed
+        - Define recovery point and recovery time objectives and use them in planning
+        - Describe controls that protect data confidentiality, integrity and availability
+      further_reading: ["NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems", "NIST SP 800-88 Rev. 1: Guidelines for Media Sanitization", "CISA #StopRansomware Guide", "NIST Cybersecurity Framework (CSF) 2.0"]
+    sources: [nist-sp-800-34, nist-sp-800-88, cisa-stopransomware, nist-csf-2]
+    related: ["segment:databases", "component:backup-and-replication", "control:immutable-backups", "guidance:recovery-objectives", "service:data-platform-pipeline"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: kinds-of-data-stores
+        title: Kinds of data stores
+        body:
+          - "Relational databases store data in tables with defined schemas and use SQL for queries. They enforce consistency through transactions, which makes them a common choice for financial records, orders and other systems of record. NoSQL databases relax some of these constraints to offer flexible data models, such as documents, key-value pairs, wide columns or graphs, and to scale horizontally."
+          - "Analytical systems serve different needs. Data warehouses organize cleaned, structured data for reporting and business intelligence. Data lakes store large volumes of raw data in many formats, often on object storage, for later processing. Stream processing systems handle data continuously as events arrive rather than in periodic batches."
+          - "Most organizations run many of these systems together, connected by pipelines. Knowing where authoritative data lives, how it flows and who depends on it is the starting point for both security and resilience."
+        key_terms:
+          - {term: Transaction, definition: "A group of database operations that succeed or fail together, preserving consistency."}
+          - {term: Data warehouse, definition: "A store of structured, integrated data optimized for analysis and reporting."}
+          - {term: Data lake, definition: "A repository that holds large volumes of raw data in native formats for later processing."}
+        see_also: [/segments/databases, /services/data-platform-pipeline, /catalog]
+      - slug: replication-versus-backup
+        title: Replication versus backup
+        body:
+          - "Replication keeps one or more copies of data synchronized with a primary database, often in another availability zone or region. It protects against hardware failure and supports fast failover. But replication faithfully copies mistakes too: if data is deleted, corrupted or encrypted by ransomware, the change spreads to the replicas."
+          - "Backups are point-in-time copies kept separately so that an organization can return to a known-good state. Strong backup practice keeps multiple copies, on different media or services, with at least one copy offline or immutable so attackers who gain administrative access cannot delete it."
+          - "A backup that has never been restored is an assumption, not a capability. Regular restoration tests confirm that backups are complete, that encryption keys are available, that the procedure is documented and that restoration fits within the time the business can tolerate."
+        key_terms:
+          - {term: Replication, definition: "Continuously copying data to one or more additional locations to keep them synchronized."}
+          - {term: Immutable backup, definition: "A backup that cannot be altered or deleted for a set retention period, even by administrators."}
+          - {term: Restore test, definition: "A planned exercise that restores data from backup to verify it works within required time."}
+        see_also: [/resilience, /cyber/ransomware, /cyber-defense]
+      - slug: recovery-objectives-and-protection
+        title: Recovery objectives and data protection
+        body:
+          - "Two measures guide data resilience planning. The recovery point objective (RPO) is the maximum amount of data, measured in time, that the business can afford to lose. The recovery time objective (RTO) is the maximum acceptable time to restore a service. These objectives come from a business impact analysis and drive choices about replication, backup frequency and failover design."
+          - "Protecting data also means protecting its confidentiality and integrity. Common controls include classifying data by sensitivity, encrypting data at rest and in transit, managing encryption keys separately from the data, restricting and monitoring privileged database access and logging queries against sensitive tables."
+          - "At the end of its life, data must be disposed of properly. NIST SP 800-88 describes methods to clear, purge or destroy media so that data cannot be recovered, which matters when hardware is retired, returned or resold."
+        key_terms:
+          - {term: Recovery point objective, definition: "The maximum acceptable amount of data loss, expressed as a period of time."}
+          - {term: Recovery time objective, definition: "The maximum acceptable time to restore a service after disruption."}
+          - {term: Media sanitization, definition: "Making data on storage media unrecoverable through clearing, purging or destruction."}
+        see_also: [/resilience, /physical-security, /simulation]
+    quiz:
+      - q: Why is replication alone not enough to protect against ransomware?
+        options: ["Replication is too slow", "Replication copies encrypted or corrupted data to the replicas", "Replication only works for NoSQL databases", "Replication requires tape drives"]
+        answer: 1
+        explain: Replication faithfully reproduces changes, including malicious ones, so separate point-in-time backups are still needed.
+      - q: What does a recovery point objective describe?
+        options: ["The maximum acceptable data loss, measured in time", "The location of the backup site", "The time to restore a service", "The number of database administrators"]
+        answer: 0
+        explain: RPO is about how much data can be lost; RTO is about how long restoration can take.
+      - q: What is a key property of an immutable backup?
+        options: ["It is always stored on paper", "It compresses data to zero size", "It is automatically deleted after a day", "It cannot be altered or deleted for a set period, even by administrators"]
+        answer: 3
+        explain: Immutability prevents attackers with administrative access from destroying backups.
+      - q: Which NIST publication describes media sanitization?
+        options: ["NIST SP 800-145", "NIST SP 800-207", "NIST SP 800-88", "NIST SP 800-218"]
+        answer: 2
+        explain: SP 800-88 provides guidelines for clearing, purging and destroying media.
+      - q: Which type of data store is typically used for structured reporting and business intelligence?
+        options: ["A data warehouse", "A DNS resolver", "A content delivery network", "A version control system"]
+        answer: 0
+        explain: Warehouses hold cleaned, structured data optimized for analysis.
+
+  - slug: ai-infrastructure-fundamentals
+    name: AI infrastructure fundamentals
+    category: Intermediate
+    level: intermediate
+    summary: The compute, data, networking, power and software layers that make modern AI systems possible, and how to manage their reliability, security and governance risks.
+    details:
+      objectives:
+        - Describe the hardware and facility requirements of AI training and inference
+        - Explain the AI lifecycle from data collection to model serving and monitoring
+        - Identify security risks specific to AI systems and their supply chains
+        - Apply the NIST AI Risk Management Framework functions to an AI service
+      further_reading: ["NIST AI 100-1: Artificial Intelligence Risk Management Framework (AI RMF 1.0)", "MITRE ATLAS knowledge base", "OWASP Top 10 for Large Language Model Applications", "DOE: Data Centers and Servers"]
+    sources: [nist-ai-rmf, owasp, mitre-attack, doe-data-centers]
+    related: ["segment:ai-infrastructure", "threat:ai-system-threats", "regulation:nist-ai-rmf", "service:ai-inference-service", "facility:ai-compute-facility"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: compute-and-facilities
+        title: Compute, networking and facilities
+        body:
+          - "Modern AI models are trained by performing very large numbers of mathematical operations on large datasets. This work runs best on accelerators such as GPUs and other specialized chips that perform many calculations in parallel. Training a large model typically uses many accelerators working together as a cluster for an extended period."
+          - "Clusters depend on high-speed interconnects that let accelerators exchange data quickly, high-bandwidth memory, fast storage to feed data, and orchestration software to schedule jobs and recover from failures. A slow or failing component can stall an entire training run, so checkpointing progress regularly is a standard resilience practice."
+          - "AI compute is power-dense. Facilities that host it need substantial and reliable electricity, and increasingly use liquid cooling to remove heat. This links AI infrastructure closely to the Energy and Water sectors, and makes site selection, grid interconnection and efficiency important planning questions."
+        key_terms:
+          - {term: Accelerator, definition: "A processor specialized for parallel mathematical workloads, such as a GPU."}
+          - {term: Interconnect, definition: "The high-speed links that connect accelerators and servers within a cluster."}
+          - {term: Checkpointing, definition: "Periodically saving the state of a long-running job so it can resume after a failure."}
+        see_also: [/segments/ai-infrastructure, /facilities, /critical-inputs]
+      - slug: lifecycle-and-serving
+        title: The AI lifecycle and model serving
+        body:
+          - "The AI lifecycle includes collecting and preparing data, training or adapting a model, evaluating it, deploying it and monitoring it in use. Machine learning pipelines automate these steps so that models can be retrained and redeployed consistently, with records of which data and code produced each version."
+          - "Inference is the use of a trained model to produce outputs. Inference services receive requests through an API, route them to model servers running on accelerators, and return results. They often add retrieval from vector databases, content filters and caching. Inference must meet latency and availability targets much like any other production service."
+          - "Models and datasets are themselves part of a supply chain. Pretrained models, open datasets and third-party libraries may be downloaded from public hubs. Recording provenance, scanning artifacts and controlling which models may be deployed are emerging practices that mirror software supply chain security."
+        key_terms:
+          - {term: Inference, definition: "Running a trained model to generate predictions or outputs for new inputs."}
+          - {term: ML pipeline, definition: "An automated workflow for preparing data, training, evaluating and deploying models."}
+          - {term: Vector database, definition: "A data store optimized for similarity search over numeric embeddings."}
+        see_also: [/services/ai-inference-service, /catalog, /emerging-tech]
+      - slug: ai-risk-and-governance
+        title: AI security and risk management
+        body:
+          - "AI systems face familiar threats, such as stolen credentials and vulnerable dependencies, and some newer ones. Publicly documented categories include poisoning training data, manipulating inputs to cause wrong outputs, prompt injection against applications built on large language models, extracting sensitive training data and stealing model weights. MITRE ATLAS and the OWASP guidance for LLM applications catalog these patterns for defenders."
+          - "The NIST AI Risk Management Framework organizes AI risk management into four functions: Govern, Map, Measure and Manage. It emphasizes characteristics of trustworthy AI such as validity and reliability, safety, security and resilience, accountability and transparency, explainability, privacy and fairness."
+          - "In practice, defenders apply standard controls to AI infrastructure, such as least-privilege access, network segmentation, logging and patching, and add AI-specific measures such as evaluation before release, monitoring outputs, limiting what actions AI agents can take and keeping humans in the loop for consequential decisions."
+        key_terms:
+          - {term: Data poisoning, definition: "Corrupting training data to influence a model's behavior."}
+          - {term: Prompt injection, definition: "Crafting input that causes an AI application to ignore its instructions or take unintended actions."}
+          - {term: AI RMF, definition: "The NIST Artificial Intelligence Risk Management Framework, organized into Govern, Map, Measure and Manage."}
+        see_also: [/cyber/ai-system-threats, /regulations, /cyber-defense]
+    quiz:
+      - q: What are the four functions of the NIST AI Risk Management Framework?
+        options: ["Plan, Build, Test, Deploy", "Govern, Map, Measure, Manage", "Identify, Protect, Detect, Respond", "Collect, Train, Serve, Retire"]
+        answer: 1
+        explain: The AI RMF core is organized into Govern, Map, Measure and Manage.
+      - q: Why do AI training jobs use checkpointing?
+        options: ["To resume after a failure without losing all progress", "To reduce electricity prices", "To encrypt model weights", "To license training data"]
+        answer: 0
+        explain: Long jobs on many components are likely to see failures, so saving state regularly limits lost work.
+      - q: What is prompt injection?
+        options: ["A cooling technique for GPUs", "A method of compressing models", "Input crafted to make an AI application ignore its instructions or act unexpectedly", "A database indexing method"]
+        answer: 2
+        explain: Prompt injection targets applications built on language models by manipulating their inputs.
+      - q: Which other sectors are AI compute facilities most closely linked to through their resource needs?
+        options: ["Dams and Nuclear only", "Food and Agriculture", "Commercial Facilities only", "Energy and Water"]
+        answer: 3
+        explain: AI facilities need large amounts of reliable electricity and often water or other cooling resources.
+
+  - slug: enterprise-architecture-essentials
+    name: Enterprise architecture essentials
+    category: Intermediate
+    level: intermediate
+    summary: How organizations describe and plan their business capabilities, applications, data and technology together, using frameworks such as TOGAF, capability maps and reference architectures.
+    details:
+      objectives:
+        - Explain the purpose of enterprise architecture and its main domains
+        - Describe how TOGAF's Architecture Development Method structures architecture work
+        - Use business capability maps and reference architectures to reason about change
+        - Connect architecture decisions to security, resilience and IT service management
+      further_reading: ["The Open Group: TOGAF Standard", "NIST SP 800-207: Zero Trust Architecture", "NIST SP 500-292: NIST Cloud Computing Reference Architecture", "NIST SP 800-160 Vol. 1: Engineering Trustworthy Secure Systems"]
+    sources: [the-open-group-togaf, nist-sp-800-207, nist-sp-500-292]
+    related: ["segment:enterprise-architecture", "component:architecture-frameworks", "component:business-capability-maps", "regulation:togaf"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: why-architecture
+        title: Why enterprise architecture exists
+        body:
+          - "Large organizations run hundreds or thousands of applications, built at different times by different teams on different technologies. Enterprise architecture is the discipline of describing how these pieces fit together and planning how they should change to support the organization's goals."
+          - "Architects usually describe four related domains. Business architecture covers capabilities, processes and organization. Data architecture covers information assets and how they flow. Application architecture covers systems and their interactions. Technology architecture covers the infrastructure that hosts them. Security architecture runs across all four."
+          - "Good architecture makes trade-offs visible. It helps leaders see duplicated systems, single points of failure, unsupported technology and the dependencies that a proposed change would affect, before money is spent."
+        key_terms:
+          - {term: Enterprise architecture, definition: "The practice of describing and planning an organization's business, data, application and technology structures as a whole."}
+          - {term: Architecture domain, definition: "A view of the enterprise focused on business, data, applications or technology."}
+          - {term: Target architecture, definition: "A description of the desired future state that guides change programs."}
+        see_also: [/segments/enterprise-architecture, /catalog]
+      - slug: togaf-and-adm
+        title: TOGAF and the Architecture Development Method
+        body:
+          - "The TOGAF Standard, published by The Open Group, is a widely used enterprise architecture framework. At its center is the Architecture Development Method (ADM), an iterative cycle that moves from establishing an architecture vision, through business, information systems and technology architectures, to planning migration, governing implementation and managing change."
+          - "TOGAF also provides an enterprise continuum for classifying reusable architecture assets, guidance on architecture governance, and a content framework describing the artifacts architects produce, such as catalogs, matrices and diagrams."
+          - "Frameworks are tools, not goals. Organizations typically tailor TOGAF to their size and culture, adopting the parts that help decisions and leaving out the rest."
+        key_terms:
+          - {term: TOGAF, definition: "The Open Group Architecture Framework, a widely used standard for enterprise architecture."}
+          - {term: ADM, definition: "The Architecture Development Method, TOGAF's iterative cycle for developing and governing architecture."}
+          - {term: Architecture governance, definition: "The practices that ensure architecture decisions are followed and kept current."}
+        see_also: [/regulations, /ontologies]
+      - slug: capabilities-and-reference-architectures
+        title: Capability maps and reference architectures
+        body:
+          - "A business capability map lists what an organization does, such as manage customers, process payments or deliver services, independent of how it is done today. Mapping applications and data to capabilities reveals overlaps, gaps and which systems support the most critical functions."
+          - "A reference architecture is a reusable template for a common problem, such as a cloud landing zone, a zero trust access design or a data platform. The NIST Cloud Computing Reference Architecture and the NIST Zero Trust Architecture publication are public examples. The service blueprints in this Atlas are simplified, fictional reference architectures for teaching."
+          - "Architecture connects to day-to-day operations through IT service management and configuration management databases, which record services, components and their relationships. When these records are accurate they support incident response, change risk assessment and resilience planning."
+        key_terms:
+          - {term: Business capability, definition: "Something an organization does to achieve its purpose, described independently of how it is implemented."}
+          - {term: Reference architecture, definition: "A reusable template that describes a proven structure for a common problem."}
+          - {term: CMDB, definition: "A configuration management database recording IT components and their relationships."}
+        see_also: [/services, /graph, /reliability]
+    quiz:
+      - q: Which organization publishes the TOGAF Standard?
+        options: ["NIST", "The Open Group", "ICANN", "The IETF"]
+        answer: 1
+        explain: TOGAF is published by The Open Group.
+      - q: What is the Architecture Development Method?
+        options: ["A programming language", "A cloud pricing model", "A database schema", "TOGAF's iterative cycle for developing and governing architecture"]
+        answer: 3
+        explain: The ADM moves from vision through business, information systems and technology architecture to migration and change management.
+      - q: What does a business capability map describe?
+        options: ["What an organization does, independent of how it is done today", "The physical layout of a data center", "Network IP address assignments", "Employee salaries"]
+        answer: 0
+        explain: Capabilities describe what the organization does and can be mapped to the applications that support them.
+      - q: Which of these is a public example of a reference architecture?
+        options: ["A spreadsheet of passwords", "A company org chart", "NIST SP 800-207 Zero Trust Architecture", "A router's serial number"]
+        answer: 2
+        explain: NIST SP 800-207 describes zero trust architecture components and deployment models.
+
+  - slug: nist-csf-2-for-it
+    name: NIST Cybersecurity Framework 2.0 for IT
+    category: Intermediate
+    level: intermediate
+    summary: How the NIST Cybersecurity Framework 2.0 organizes cybersecurity outcomes into six functions, how to use profiles and tiers, and how it connects to controls catalogs and CISA's performance goals.
+    details:
+      objectives:
+        - Name and describe the six CSF 2.0 functions, including the Govern function
+        - Explain current and target profiles and implementation tiers
+        - Relate CSF outcomes to control catalogs such as NIST SP 800-53
+        - Use the CSF to structure a self-assessment and improvement roadmap
+      further_reading: ["NIST Cybersecurity Framework (CSF) 2.0", "NIST SP 800-53 Rev. 5: Security and Privacy Controls", "CISA Cross-Sector Cybersecurity Performance Goals", "ISO/IEC 27001 Information security management systems"]
+    sources: [nist-csf-2, nist-sp-800-53, cisa-cpg, iso-27001]
+    related: ["regulation:nist-csf-2", "regulation:cisa-cpg", "control:cyber-risk-management", "org:nist"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: six-functions
+        title: The six functions
+        body:
+          - "The NIST Cybersecurity Framework (CSF) is a voluntary framework that helps organizations of any size understand, assess, prioritize and communicate cybersecurity risk. Version 2.0 broadened its intended audience beyond critical infrastructure to all organizations and added a sixth function, Govern."
+          - "The six functions are Govern (establish and monitor the organization's cybersecurity risk management strategy, expectations and policy), Identify (understand assets, risks and improvement opportunities), Protect (use safeguards to manage risk), Detect (find and analyze possible attacks and compromises), Respond (take action about a detected incident) and Recover (restore assets and operations affected by an incident)."
+          - "Govern sits at the center because it informs how the other five are carried out. It covers organizational context, risk management strategy, roles and responsibilities, policy, oversight and cybersecurity supply chain risk management."
+        key_terms:
+          - {term: CSF, definition: "The NIST Cybersecurity Framework, a voluntary set of cybersecurity outcomes organized by function, category and subcategory."}
+          - {term: Govern function, definition: "The CSF 2.0 function covering cybersecurity risk strategy, roles, policy, oversight and supply chain risk management."}
+          - {term: Outcome, definition: "A description of a desired cybersecurity result, without prescribing how to achieve it."}
+        see_also: [/cyber-defense, /regulations, /assessment]
+      - slug: profiles-and-tiers
+        title: Profiles, tiers and the improvement cycle
+        body:
+          - "A CSF profile describes an organization's current or target cybersecurity posture in terms of the framework's outcomes. Comparing a current profile with a target profile reveals gaps, which can be prioritized into an action plan. Community profiles describe shared targets for a sector or use case."
+          - "Implementation tiers characterize how rigorous an organization's risk governance and management practices are, ranging from Partial through Risk Informed and Repeatable to Adaptive. Tiers are not maturity scores to be maximized everywhere; they help organizations decide what level of rigor is appropriate for their risks."
+          - "The self-assessment in this Atlas follows the same spirit. It is an educational tool, not an official NIST assessment, that helps teams discuss where they are, where they want to be and what evidence would show progress."
+        key_terms:
+          - {term: Current profile, definition: "A description of the cybersecurity outcomes an organization is currently achieving."}
+          - {term: Target profile, definition: "A description of the outcomes an organization aims to achieve."}
+          - {term: Implementation tier, definition: "A characterization of the rigor of an organization's cybersecurity risk governance and management."}
+        see_also: [/assessment, /cyber-defense]
+      - slug: controls-and-goals
+        title: From outcomes to controls
+        body:
+          - "The CSF tells organizations what outcomes to achieve; control catalogs describe how. NIST SP 800-53 provides a comprehensive catalog of security and privacy controls used across federal systems and many private organizations. ISO/IEC 27001 specifies requirements for an information security management system. NIST publishes informative references that map CSF outcomes to such catalogs."
+          - "CISA's Cross-Sector Cybersecurity Performance Goals are a smaller set of high-impact practices, such as multifactor authentication, asset inventory, log collection and tested backups, intended to help organizations prioritize. They are aligned to the CSF."
+          - "Using these resources together lets an organization speak a common language with regulators, auditors, customers and partners while choosing controls appropriate to its size and risk."
+        key_terms:
+          - {term: Control catalog, definition: "A structured collection of safeguards, such as NIST SP 800-53, from which organizations select controls."}
+          - {term: Informative reference, definition: "A mapping between CSF outcomes and specific sections of other standards and guidance."}
+          - {term: Cybersecurity Performance Goals, definition: "CISA's prioritized set of cross-sector cybersecurity practices aligned to the CSF."}
+        see_also: [/cyber-defense, /regulations, /reports]
+    quiz:
+      - q: Which function was added in CSF 2.0?
+        options: ["Detect", "Govern", "Recover", "Protect"]
+        answer: 1
+        explain: CSF 2.0 added Govern to the five functions of earlier versions.
+      - q: How many functions does CSF 2.0 have?
+        options: ["Four", "Five", "Seven", "Six"]
+        answer: 3
+        explain: Govern, Identify, Protect, Detect, Respond and Recover.
+      - q: What is the purpose of comparing a current profile with a target profile?
+        options: ["To identify gaps and prioritize improvements", "To certify compliance with a law", "To calculate insurance premiums automatically", "To assign IP addresses"]
+        answer: 0
+        explain: The gap between current and target outcomes becomes the basis of an action plan.
+      - q: Which statement about CSF implementation tiers is accurate?
+        options: ["Every organization must reach the highest tier", "Tiers are legal compliance levels", "Tiers characterize the rigor of risk governance and management, chosen to fit an organization's risks", "Tiers measure network speed"]
+        answer: 2
+        explain: Tiers range from Partial to Adaptive and are chosen to suit context, not maximized everywhere.
+      - q: Which document is a comprehensive catalog of security and privacy controls?
+        options: ["NIST SP 800-53", "NIST SP 800-145", "IETF RFC 1034", "TOGAF"]
+        answer: 0
+        explain: SP 800-53 is NIST's catalog of security and privacy controls.
+
+  - slug: site-reliability-engineering
+    name: Site reliability engineering
+    category: Intermediate
+    level: intermediate
+    summary: How engineering teams keep large services reliable using service level objectives, error budgets, observability, safe change practices and blameless learning from incidents.
+    details:
+      objectives:
+        - Define service level indicators and objectives and explain how error budgets balance reliability and change
+        - Describe observability signals and how they support detection and diagnosis
+        - Explain safe change practices such as staged rollouts and automated rollback
+        - Describe how blameless postmortems turn incidents into improvements
+      further_reading: ["Site Reliability Engineering: How Google Runs Production Systems", "Uptime Institute resources on data center resilience", "NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems"]
+    sources: [sre-book, uptime-institute, nist-sp-800-34]
+    related: ["reliability:service-level-objectives", "reliability:error-budgets", "reliability:staged-rollouts", "reliability:blameless-postmortems", "threat:faulty-updates-and-change-failures"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: slos-and-error-budgets
+        title: Service level objectives and error budgets
+        body:
+          - "Reliability starts with defining what good service means to users. A service level indicator (SLI) is a measurement, such as the proportion of requests that succeed or that complete within a latency threshold. A service level objective (SLO) is a target for that indicator over a period of time. A service level agreement (SLA) is a contract with consequences if targets are missed."
+          - "No service is perfectly reliable, and trying to make it so is very expensive and slows change. The error budget is the amount of unreliability an SLO allows. When the budget is healthy, teams can ship changes faster; when it is being spent quickly, they slow down and invest in reliability."
+          - "SLOs make reliability a shared, data-driven conversation between product, engineering and operations teams, rather than a matter of opinion after each outage."
+        key_terms:
+          - {term: SLI, definition: "A service level indicator, a quantitative measure of some aspect of service, such as success rate or latency."}
+          - {term: SLO, definition: "A service level objective, a target value or range for an SLI over a defined period."}
+          - {term: Error budget, definition: "The amount of unreliability permitted by an SLO, used to balance reliability work against new changes."}
+        see_also: [/reliability, /services]
+      - slug: observability
+        title: Observability and detection
+        body:
+          - "Observability is the ability to understand what a system is doing from its outputs. Teams collect metrics, which are numeric measurements over time; logs, which are records of discrete events; and traces, which follow a single request across many services. Together they help answer both whether something is wrong and why."
+          - "Good alerting focuses on symptoms users would notice, such as rising errors or latency against an SLO, rather than every internal fluctuation. Too many noisy alerts lead to fatigue and missed real problems."
+          - "Observability data is also security data. The same logs that help diagnose an outage can reveal unusual access or configuration changes, so reliability and security teams benefit from sharing telemetry and coordinating retention and access controls."
+        key_terms:
+          - {term: Metric, definition: "A numeric measurement recorded over time, such as request rate or CPU use."}
+          - {term: Distributed trace, definition: "A record of a request's path and timing through multiple services."}
+          - {term: Alert fatigue, definition: "Desensitization caused by large numbers of low-value alerts, increasing the chance of missing real problems."}
+        see_also: [/reliability, /cyber-defense]
+      - slug: safe-change
+        title: Safe change
+        body:
+          - "A large share of outages are triggered by changes: new code, configuration updates, certificate rotations or infrastructure modifications. Safe change practices aim to catch problems while their impact is still small."
+          - "Staged rollouts release a change first to a small portion of systems or users, watch health signals, and expand only if they stay healthy. Feature flags separate deployment from activation. Automated rollback returns to the previous version when signals degrade. These practices apply to configuration and content updates as much as to code, a lesson reinforced by publicly documented incidents in which a single update reached many systems at once."
+          - "Runbooks and automation reduce the chance of human error during routine operations and speed up recovery. They are kept current by using them in practice and updating them after incidents."
+        key_terms:
+          - {term: Staged rollout, definition: "Releasing a change progressively to larger groups while monitoring health, so problems are caught early."}
+          - {term: Feature flag, definition: "A switch that turns functionality on or off without deploying new code."}
+          - {term: Rollback, definition: "Returning a system to a previous known-good version."}
+        see_also: [/reliability, /incidents, /cyber/faulty-updates-and-change-failures]
+      - slug: learning-from-incidents
+        title: Learning from incidents
+        body:
+          - "Incident management gives responders clear roles, such as an incident commander, communications lead and operations lead, and a shared channel and timeline. Clear roles keep response organized under pressure."
+          - "After an incident, a blameless postmortem examines what happened, why it made sense to the people involved at the time, and what systemic changes would prevent recurrence or reduce impact. Blaming individuals discourages honest reporting and rarely fixes the underlying conditions."
+          - "Postmortem actions are tracked to completion, and recurring themes are shared across teams. Over time this learning loop is one of the most powerful reliability tools an organization has."
+        key_terms:
+          - {term: Incident commander, definition: "The person who coordinates an incident response and makes or delegates decisions."}
+          - {term: Blameless postmortem, definition: "A review of an incident that focuses on systemic causes and improvements rather than individual blame."}
+          - {term: Action item, definition: "A tracked follow-up task arising from an incident review."}
+        see_also: [/reliability, /incidents, /emergency]
+    quiz:
+      - q: What is an error budget?
+        options: ["The amount of unreliability permitted by an SLO", "The money set aside to fix bugs", "The number of servers that may fail", "A penalty paid to customers"]
+        answer: 0
+        explain: The error budget balances the pace of change against reliability.
+      - q: Which of these is a service level indicator?
+        options: ["A contract penalty", "The proportion of requests that succeed", "The number of engineers on call", "A product roadmap"]
+        answer: 1
+        explain: An SLI is a measurement of service behavior; an SLO is a target for it; an SLA is a contract.
+      - q: What is the main purpose of a staged rollout?
+        options: ["To deploy everywhere at once", "To skip testing", "To catch problems while their impact is still small", "To hide changes from users permanently"]
+        answer: 2
+        explain: Expanding a change gradually while watching health signals limits the blast radius of a bad change.
+      - q: Why are postmortems kept blameless?
+        options: ["To avoid writing reports", "Because incidents never have causes", "Because blame is legally required to be anonymous", "Because blame discourages honest reporting and rarely fixes systemic causes"]
+        answer: 3
+        explain: Blameless reviews focus on conditions and improvements, encouraging openness.
+      - q: Which three signal types are commonly used for observability?
+        options: ["Metrics, logs and traces", "Emails, calls and texts", "Invoices, receipts and orders", "Fonts, colors and icons"]
+        answer: 0
+        explain: Metrics, logs and traces together help detect and diagnose problems.
+
+  - slug: technology-economics
+    name: Technology economics
+    category: Intermediate
+    level: intermediate
+    summary: How the economics of the IT Sector work, including scale economies, platforms and network effects, the shift from capital to operating expense, and how public statistics measure the digital economy.
+    details:
+      objectives:
+        - Explain economies of scale, network effects and platform dynamics in IT markets
+        - Describe how cloud changes IT spending from capital to operating expense and what that means for risk
+        - Identify the official statistical programs that measure IT industries and the digital economy
+        - Interpret economic indicators with attention to definitions, reference years and limitations
+      further_reading: ["BEA: U.S. Digital Economy satellite account", "BEA: Input-Output Accounts", "Census Bureau: County Business Patterns", "BLS: Producer Price Indexes", "Census Bureau: North American Industry Classification System"]
+    sources: [bea-digital-economy, bea-io, census-cbp, bls-ppi, census-naics]
+    related: ["industry:5182", "industry:5415", "industry:334", "guidance:concentration-risk"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: scale-and-network-effects
+        title: Scale, platforms and network effects
+        body:
+          - "Many IT products have high fixed costs and low marginal costs. Designing a chip, building a cloud region or writing an operating system is very expensive, but serving one more customer costs relatively little. This creates strong economies of scale, which favor large providers and help explain why some markets are concentrated."
+          - "Network effects occur when a product becomes more valuable as more people use it, as with communication platforms, app ecosystems or developer communities. Platforms that connect different groups, such as developers and users, can benefit from network effects on both sides."
+          - "These dynamics bring real benefits, including lower prices, large security teams and rapid innovation, but they also produce concentration and switching costs. For critical infrastructure, the economic question links directly to resilience: how many organizations would be affected if one provider failed?"
+        key_terms:
+          - {term: Economies of scale, definition: "Falling average cost per unit as output increases, often because fixed costs are spread over more units."}
+          - {term: Network effect, definition: "An increase in a product's value to each user as the number of users grows."}
+          - {term: Switching cost, definition: "The cost, effort or risk of moving from one provider or technology to another."}
+        see_also: [/economy, /resilience, /ecosystem]
+      - slug: capex-opex-and-cloud
+        title: From capital to operating expense
+        body:
+          - "Traditionally, organizations bought servers and software licenses as capital investments and ran them for several years. Cloud computing lets them rent capacity and services as an operating expense, paying for what they use. This lowers upfront cost and speeds experimentation."
+          - "The shift changes risk as well as accounting. Organizations gain elasticity and access to managed services, but they depend on continuing service from providers, face variable bills and need new skills in cost management, often called FinOps."
+          - "Providers, in turn, make very large capital investments in data centers, networks and chips. Their investment decisions affect demand for electricity, construction, semiconductors and skilled labor, connecting technology economics to the wider economy and to other critical infrastructure sectors."
+        key_terms:
+          - {term: Capital expenditure, definition: "Spending on long-lived assets such as equipment and buildings."}
+          - {term: Operating expenditure, definition: "Ongoing spending on services, rent and consumables."}
+          - {term: FinOps, definition: "The practice of managing and optimizing cloud spending collaboratively across finance and engineering."}
+        see_also: [/economy, /segments/cloud-computing]
+      - slug: measuring-the-digital-economy
+        title: Measuring the digital economy
+        body:
+          - "Official statistics measure IT in several ways. The Census Bureau's County Business Patterns counts establishments, employment and payroll by NAICS industry and geography. BLS producer price indexes track prices received by domestic producers, including for some IT services. BEA's input-output accounts show how industries buy from and sell to each other."
+          - "BEA also publishes a digital economy satellite account that estimates the contribution of digital infrastructure, e-commerce and priced digital services to the U.S. economy. Satellite accounts rearrange existing national accounts data around a theme without changing headline totals such as GDP."
+          - "Every measure has limitations. Free digital services are hard to value, quality improvements complicate price measurement, and NAICS codes do not perfectly match how technology companies describe themselves. This Atlas shows each statistic with its source, reference year and notes, and keeps quantitative figures out of narrative prose."
+        key_terms:
+          - {term: County Business Patterns, definition: "An annual Census Bureau series of establishment, employment and payroll data by industry and area."}
+          - {term: Satellite account, definition: "A supplementary set of accounts that reorganizes national accounts data around a particular topic."}
+          - {term: Producer price index, definition: "A BLS measure of average change over time in prices received by domestic producers."}
+        see_also: [/statistics, /data, /economy]
+    quiz:
+      - q: What is a network effect?
+        options: ["A slowdown caused by heavy network traffic", "An increase in a product's value to each user as more people use it", "A tax on internet services", "A type of routing protocol"]
+        answer: 1
+        explain: Network effects make platforms more valuable as their user base grows.
+      - q: Which agency publishes the U.S. Digital Economy satellite account?
+        options: ["The Bureau of Economic Analysis", "NIST", "CISA", "The Federal Reserve"]
+        answer: 0
+        explain: BEA publishes the digital economy satellite account.
+      - q: What does a shift from capital to operating expense mean for IT risk?
+        options: ["Risk disappears", "Organizations no longer need security", "Organizations depend on continuing service from providers and face variable costs", "Hardware becomes free"]
+        answer: 2
+        explain: Renting services changes dependencies and cost patterns as well as accounting treatment.
+      - q: Which Census Bureau series counts establishments, employment and payroll by industry and area?
+        options: ["The Occupational Outlook Handbook", "The Known Exploited Vulnerabilities Catalog", "The CSF Profile", "County Business Patterns"]
+        answer: 3
+        explain: County Business Patterns provides establishment, employment and payroll data by NAICS industry and geography.
+
+  - slug: it-regulatory-landscape
+    name: The IT regulatory landscape
+    category: Intermediate
+    level: intermediate
+    summary: An overview of the laws, regulations, programs and voluntary standards that shape cybersecurity and technology in the United States and internationally, and how to tell them apart.
+    details:
+      objectives:
+        - Distinguish laws, regulations, government programs and voluntary standards
+        - Describe major U.S. federal cybersecurity requirements such as FISMA, FedRAMP, CIRCIA and the SEC disclosure rule
+        - Recognize key international instruments such as NIS2, the EU AI Act and the Cyber Resilience Act
+        - Explain how attestation and certification schemes such as SOC 2, ISO/IEC 27001 and CMMC differ
+      further_reading: ["Executive Order 14028: Improving the Nation's Cybersecurity", "Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA)", "SEC: Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure", "FedRAMP program documentation", "Directive (EU) 2022/2555 (NIS2)", "Regulation (EU) 2024/1689 (Artificial Intelligence Act)"]
+    sources: [whitehouse-eo-14028, cisa-circia, sec-cyber-rule, fedramp, eur-lex, dod-cmmc, aicpa-soc2, iso-27001]
+    related: ["regulation:circia", "regulation:fedramp", "regulation:sec-cyber-disclosure-rule", "regulation:nis2-directive", "regulation:eu-ai-act", "regulation:eu-cyber-resilience-act"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: kinds-of-requirements
+        title: Laws, regulations, programs and standards
+        body:
+          - "It helps to separate four kinds of instruments. Laws are passed by legislatures. Regulations are binding rules issued by agencies under the authority of a law. Government programs, such as authorization schemes, set requirements for those who choose to participate or sell to government. Voluntary standards and frameworks, such as the NIST CSF or ISO/IEC 27001, carry no legal force on their own but are widely adopted and often referenced by contracts or regulations."
+          - "Executive orders direct federal agencies. Executive Order 14028 on improving the nation's cybersecurity, for example, directed work on software supply chain security, zero trust adoption by agencies and incident response playbooks, which in turn produced guidance such as OMB Memorandum M-22-18."
+          - "The IT Sector is not governed by a single comprehensive cybersecurity law in the United States. Instead, requirements come from many directions: federal procurement, sector regulators of IT customers, securities law, state laws and international rules for companies operating abroad."
+        key_terms:
+          - {term: Regulation, definition: "A binding rule issued by an agency under authority granted by law."}
+          - {term: Voluntary standard, definition: "A consensus or government-published standard that organizations may choose to adopt."}
+          - {term: Executive order, definition: "A directive from the President to federal agencies."}
+        see_also: [/regulations, /reports]
+      - slug: us-federal-requirements
+        title: Key U.S. federal requirements
+        body:
+          - "The Federal Information Security Modernization Act (FISMA) requires federal agencies to implement information security programs, drawing on NIST standards and guidelines. FedRAMP provides a standardized approach to security assessment and authorization for cloud services used by federal agencies."
+          - "The Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA) directs CISA to establish requirements for covered critical infrastructure entities to report substantial cyber incidents and ransom payments. Its implementation is through CISA rulemaking, so the details of who must report and when depend on the final rule."
+          - "The Securities and Exchange Commission adopted rules requiring public companies to disclose material cybersecurity incidents and to describe their cybersecurity risk management, strategy and governance. Defense contractors handling controlled unclassified information work under NIST SP 800-171 requirements and the Cybersecurity Maturity Model Certification (CMMC) program."
+        key_terms:
+          - {term: FISMA, definition: "The Federal Information Security Modernization Act, which governs federal agency information security programs."}
+          - {term: FedRAMP, definition: "The Federal Risk and Authorization Management Program for cloud services used by federal agencies."}
+          - {term: CIRCIA, definition: "The Cyber Incident Reporting for Critical Infrastructure Act of 2022, implemented through CISA rulemaking."}
+        see_also: [/regulations, /incidents]
+      - slug: international-and-assurance
+        title: International rules and assurance schemes
+        body:
+          - "In the European Union, the NIS2 Directive sets cybersecurity risk management and incident reporting obligations for essential and important entities, including many digital infrastructure and ICT service providers. The Cyber Resilience Act sets security requirements for products with digital elements, and the AI Act establishes a risk-based framework for artificial intelligence systems."
+          - "Assurance schemes help customers trust providers. SOC 2 reports, under AICPA attestation standards, describe a service organization's controls relevant to security and other trust services criteria. ISO/IEC 27001 certification shows that an information security management system meets the standard's requirements. PCI DSS applies to organizations that handle payment card data."
+          - "None of these schemes guarantees that an organization cannot be breached. They show that defined processes exist and were examined at a point in time. Reading the scope and period of a report or certificate is as important as knowing that it exists."
+        key_terms:
+          - {term: NIS2, definition: "The EU directive on measures for a high common level of cybersecurity across the Union."}
+          - {term: SOC 2, definition: "An attestation report on a service organization's controls relevant to the AICPA trust services criteria."}
+          - {term: Certification scope, definition: "The systems, locations and processes that a certificate or attestation actually covers."}
+        see_also: [/regulations, /cross-sector]
+    quiz:
+      - q: Which statement about voluntary standards is correct?
+        options: ["They are always illegal to ignore", "They have no legal force on their own but are often referenced by contracts or regulations", "They can only be written by Congress", "They apply only outside the United States"]
+        answer: 1
+        explain: Voluntary standards gain force when contracts or regulations reference them.
+      - q: Which program standardizes security authorization for cloud services used by federal agencies?
+        options: ["NIS2", "PCI DSS", "FedRAMP", "TOGAF"]
+        answer: 2
+        explain: FedRAMP provides a standardized approach to security assessment and authorization for cloud services.
+      - q: What does CIRCIA direct CISA to do?
+        options: ["Establish requirements for covered entities to report substantial cyber incidents and ransom payments", "License all software developers", "Operate all federal data centers", "Set prices for cloud services"]
+        answer: 0
+        explain: CIRCIA requires CISA to develop incident and ransom payment reporting requirements through rulemaking.
+      - q: What does a SOC 2 report provide?
+        options: ["A guarantee that a provider cannot be breached", "A government license to operate", "A list of the provider's customers", "An attestation about a service organization's controls for a defined scope and period"]
+        answer: 3
+        explain: SOC 2 describes controls examined against trust services criteria; scope and period matter.
+
+  # ------------------------------------------------------------------ ADVANCED
+  - slug: zero-trust-architecture
+    name: Zero trust architecture
+    category: Advanced
+    level: advanced
+    summary: The principles, logical components and maturity journey of zero trust, based on NIST SP 800-207 and the CISA Zero Trust Maturity Model.
+    details:
+      objectives:
+        - State the core tenets of zero trust and why perimeter-based security is insufficient
+        - Describe the policy engine, policy administrator and policy enforcement point
+        - Use the CISA Zero Trust Maturity Model pillars and stages to plan a migration
+        - Identify practical first steps and common pitfalls in zero trust programs
+      further_reading: ["NIST SP 800-207: Zero Trust Architecture", "CISA Zero Trust Maturity Model", "OMB Memorandum M-22-09: Moving the U.S. Government Toward Zero Trust Cybersecurity Principles", "Executive Order 14028: Improving the Nation's Cybersecurity"]
+    sources: [nist-sp-800-207, cisa-zero-trust, whitehouse-eo-14028]
+    related: ["component:zero-trust-architecture", "control:zero-trust-access", "regulation:nist-sp-800-207", "service:identity-federation", "technology:secure-access-service-edge"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: principles
+        title: Why zero trust
+        body:
+          - "Traditional network security assumed that everything inside the corporate perimeter could be trusted. Cloud services, remote work, mobile devices and partner connections have dissolved that perimeter, and attackers who get inside one system have often been able to move freely to others."
+          - "Zero trust replaces implicit trust based on network location with explicit, continuous verification. NIST SP 800-207 describes tenets including treating all data sources and computing services as resources; securing all communication regardless of network location; granting access per session; determining access by dynamic policy that considers identity, device state and other attributes; monitoring the integrity and security posture of assets; and strictly enforcing authentication and authorization before access."
+          - "Zero trust is a strategy and architecture, not a single product. It is implemented incrementally, usually alongside existing systems, and focuses first on the most valuable resources."
+        key_terms:
+          - {term: Zero trust, definition: "A security model that removes implicit trust based on network location and continuously verifies each access request."}
+          - {term: Implicit trust zone, definition: "An area in which entities are trusted once inside, which zero trust seeks to minimize."}
+          - {term: Lateral movement, definition: "An attacker's movement from one compromised system to others within an environment."}
+        see_also: [/cyber-defense, /services/identity-federation]
+      - slug: logical-components
+        title: Logical components
+        body:
+          - "NIST SP 800-207 describes a policy decision point made up of a policy engine, which decides whether to grant access using policy and inputs such as identity, device posture and threat intelligence, and a policy administrator, which establishes or shuts down the communication path based on that decision."
+          - "The policy enforcement point sits in the data path between a subject and a resource. It enables, monitors and terminates connections as instructed. Supporting systems feed the decision: identity management, device management, security information and event management, threat intelligence, activity logs and data access policies."
+          - "Deployment approaches include enhanced identity governance, micro-segmentation and software-defined perimeters. Most real programs combine them, for example strong identity and device checks for user access to applications, plus segmentation to limit what workloads can reach."
+        key_terms:
+          - {term: Policy engine, definition: "The component that decides whether to grant access to a resource."}
+          - {term: Policy enforcement point, definition: "The component in the data path that enables, monitors and terminates connections."}
+          - {term: Micro-segmentation, definition: "Dividing an environment into small zones with individually controlled access between them."}
+        see_also: [/catalog, /graph]
+      - slug: maturity-journey
+        title: The maturity journey
+        body:
+          - "The CISA Zero Trust Maturity Model organizes zero trust into five pillars: Identity, Devices, Networks, Applications and Workloads, and Data. Three cross-cutting capabilities span them: Visibility and Analytics, Automation and Orchestration, and Governance."
+          - "Each pillar progresses through maturity stages, Traditional, Initial, Advanced and Optimal, describing increasing automation, integration and dynamic policy. Organizations rarely advance all pillars evenly, and the model encourages planning based on risk and mission."
+          - "Practical early steps include phishing-resistant multifactor authentication, a complete inventory of devices and applications, centralized identity, encryption of internal traffic and logging that supports investigation. Common pitfalls include treating zero trust as a single purchase, neglecting legacy systems and underinvesting in identity governance."
+        key_terms:
+          - {term: Pillar, definition: "One of the five focus areas of the CISA Zero Trust Maturity Model."}
+          - {term: Phishing-resistant MFA, definition: "Multifactor authentication that cannot be defeated by tricking a user into entering codes on a fake site, such as methods based on public key cryptography."}
+          - {term: Maturity stage, definition: "A level in the CISA model, from Traditional through Initial and Advanced to Optimal."}
+        see_also: [/assessment, /cyber-defense, /emerging-tech]
+    quiz:
+      - q: Which NIST publication defines zero trust architecture?
+        options: ["NIST SP 800-207", "NIST SP 800-145", "NIST SP 800-88", "NIST SP 800-34"]
+        answer: 0
+        explain: SP 800-207 is Zero Trust Architecture.
+      - q: Which component decides whether access should be granted?
+        options: ["The policy enforcement point", "The DNS resolver", "The policy engine", "The load balancer"]
+        answer: 2
+        explain: The policy engine makes the decision; the policy administrator and enforcement point act on it.
+      - q: Which of these is a pillar of the CISA Zero Trust Maturity Model?
+        options: ["Marketing", "Devices", "Pricing", "Facilities"]
+        answer: 1
+        explain: The pillars are Identity, Devices, Networks, Applications and Workloads, and Data.
+      - q: What does zero trust remove?
+        options: ["The need for authentication", "All network infrastructure", "Encryption", "Implicit trust based on network location"]
+        answer: 3
+        explain: Zero trust verifies every access explicitly rather than trusting by location.
+      - q: What is the highest stage in the CISA Zero Trust Maturity Model?
+        options: ["Optimal", "Advanced", "Defined", "Managed"]
+        answer: 0
+        explain: The stages are Traditional, Initial, Advanced and Optimal.
+
+  - slug: incident-response-for-it
+    name: Incident response for IT
+    category: Advanced
+    level: advanced
+    summary: How IT organizations prepare for, detect, contain, eradicate and recover from cyber incidents and major outages, aligned with NIST SP 800-61 Revision 3 and the CSF 2.0 functions.
+    details:
+      objectives:
+        - Describe how NIST SP 800-61 Rev. 3 places incident response within CSF 2.0
+        - Build an incident response plan with roles, classification and communications
+        - Explain containment, eradication and recovery decisions and their trade-offs
+        - Plan exercises and post-incident reviews that improve capability over time
+      further_reading: ["NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management", "CISA #StopRansomware Guide", "Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA)", "FIRST resources for incident response teams", "CISA Cyber Safety Review Board reports"]
+    sources: [nist-sp-800-61, cisa-stopransomware, cisa-circia, cisa-csrb, nist-csf-2]
+    related: ["control:incident-response-plan", "control:incident-communications", "control:forensic-readiness", "regulation:nist-sp-800-61r3", "org:first", "reliability:incident-management"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: ir-and-the-csf
+        title: Incident response within the CSF
+        body:
+          - "NIST SP 800-61 Revision 3 reframes incident response as part of overall cybersecurity risk management, organized around the CSF 2.0 functions. Govern, Identify and Protect support preparation; Detect, Respond and Recover cover the incident itself; and lessons learned feed improvement across all functions."
+          - "This framing reflects experience: organizations that know their assets, have good logging and have practiced their plans respond far better than those that improvise. Preparation is the largest part of incident response."
+          - "Incidents include more than attacks. Faulty updates, misconfigurations and provider outages can cause disruption on the same scale, and many organizations use one coordinated incident management process for both security and reliability events, with security-specific steps such as evidence preservation added where needed."
+        key_terms:
+          - {term: Incident, definition: "An occurrence that actually or imminently jeopardizes the confidentiality, integrity or availability of information or systems."}
+          - {term: Preparation, definition: "The activities that build incident response capability before an incident occurs."}
+          - {term: Lessons learned, definition: "Insights from an incident that are turned into tracked improvements."}
+        see_also: [/emergency, /cyber-defense, /incidents]
+      - slug: plan-roles-communications
+        title: Plans, roles and communications
+        body:
+          - "An incident response plan names decision makers, defines how incidents are classified by severity and impact, sets escalation paths, and lists internal and external contacts, including legal counsel, insurers, key vendors and law enforcement. Contact details must be available even if corporate email and identity systems are down."
+          - "Communications are planned in advance. Teams prepare templates for staff, customers, regulators and the public, and agree who approves messages. Reporting obligations, such as those under the SEC disclosure rule, CIRCIA once implemented, sector regulators, contracts and state breach notification laws, are mapped before an incident so that deadlines are not missed."
+          - "Out-of-band communication channels, offline copies of the plan and pre-arranged access to forensic and recovery support are simple measures that make a large difference when primary systems are unavailable."
+        key_terms:
+          - {term: Severity classification, definition: "A scheme for rating incidents by impact so that response effort and escalation match the situation."}
+          - {term: Out-of-band communication, definition: "A communication channel independent of the systems that may be compromised or unavailable."}
+          - {term: Reporting obligation, definition: "A legal, regulatory or contractual duty to notify a party about an incident within a set time."}
+        see_also: [/regulations, /emergency]
+      - slug: contain-eradicate-recover
+        title: Containment, eradication and recovery
+        body:
+          - "Containment limits the spread and impact of an incident, for example by isolating affected systems, disabling compromised accounts or blocking malicious infrastructure. Responders weigh speed against evidence preservation and business impact, since disconnecting a system may stop damage but also interrupt services or alert an attacker."
+          - "Eradication removes the attacker's access and the root cause, which may mean rebuilding systems from trusted images, rotating credentials and keys, and closing the vulnerability that was exploited. Identity infrastructure deserves particular attention, because attackers who control identity systems can regain access easily."
+          - "Recovery restores services in priority order from known-good backups and verifies that they are clean and functioning. Heightened monitoring continues afterwards, because reinfection is a common risk."
+        key_terms:
+          - {term: Containment, definition: "Actions that limit the scope and impact of an incident."}
+          - {term: Eradication, definition: "Removing the cause of an incident and the attacker's access."}
+          - {term: Known-good state, definition: "A verified trustworthy version of a system or data from which recovery can proceed."}
+        see_also: [/resilience, /cyber/ransomware]
+      - slug: exercises-and-review
+        title: Exercises and post-incident review
+        body:
+          - "Tabletop exercises walk decision makers through realistic scenarios to test plans, roles and communications without touching production systems. Technical exercises test detection and recovery in practice. The simulation laboratory in this Atlas offers fictional scenarios suitable for discussion."
+          - "After real incidents and exercises, reviews identify what worked, what did not and what should change. Actions are assigned owners and dates and are tracked to completion. Public reviews, such as those published by the Cyber Safety Review Board, offer lessons that other organizations can apply without suffering the incident themselves."
+          - "Over time, a mature program measures its own performance, for example how quickly incidents are detected and contained, and uses that information to direct investment."
+        key_terms:
+          - {term: Tabletop exercise, definition: "A discussion-based exercise in which participants work through a scenario to test plans and decisions."}
+          - {term: Post-incident review, definition: "A structured review after an incident to identify improvements."}
+          - {term: Cyber Safety Review Board, definition: "A public-private board that has reviewed significant cyber incidents and published lessons."}
+        see_also: [/simulation, /incidents, /academy]
+    quiz:
+      - q: How does NIST SP 800-61 Rev. 3 organize incident response?
+        options: ["Around the CSF 2.0 functions", "Around the OSI model", "Around TOGAF phases", "Around NAICS codes"]
+        answer: 0
+        explain: Revision 3 aligns incident response with the six CSF 2.0 functions.
+      - q: Why should incident contact lists be available out of band?
+        options: ["To reduce printing costs", "Because corporate email and identity systems may be unavailable during an incident", "Because regulators require paper", "To hide them from employees"]
+        answer: 1
+        explain: Incidents often affect the very systems responders would normally use to communicate.
+      - q: What is a key trade-off during containment?
+        options: ["Choosing a font for reports", "Picking a new cloud provider", "Balancing speed against evidence preservation and business impact", "Deciding employee salaries"]
+        answer: 2
+        explain: Isolating systems quickly limits damage but may disrupt services or destroy evidence.
+      - q: Why does identity infrastructure deserve particular attention during eradication?
+        options: ["It is always the cheapest system", "It never contains logs", "It cannot be rebuilt", "Attackers who control identity systems can easily regain access"]
+        answer: 3
+        explain: Compromised identity systems allow attackers to create or reuse credentials, so they must be secured before recovery is trusted.
+      - q: What is a tabletop exercise?
+        options: ["A discussion-based walk-through of a scenario to test plans and decisions", "A test that deletes production data", "A hardware stress test", "A furniture inventory"]
+        answer: 0
+        explain: Tabletops test plans, roles and communications without affecting production systems.
+
+  - slug: cloud-ontologies-and-knowledge-graphs
+    name: Cloud ontologies and knowledge graphs
+    category: Advanced
+    level: advanced
+    summary: How formal vocabularies and knowledge graphs describe cloud and IT systems, how the Atlas's cloud ontology is derived from NIST definitions, and how graph analysis reveals dependencies and concentration.
+    details:
+      objectives:
+        - Explain what an ontology is and how classes, properties and individuals are defined
+        - Describe how the Atlas cloud ontology maps to NIST SP 800-145 and SP 500-292 concepts
+        - Explain how a knowledge graph links content types through typed relationships
+        - Use graph reasoning to identify dependencies, shared components and concentration risk
+      further_reading: ["NIST SP 800-145: The NIST Definition of Cloud Computing", "NIST SP 500-292: NIST Cloud Computing Reference Architecture", "W3C OWL 2 Web Ontology Language Overview", "W3C RDF 1.1 Concepts and Abstract Syntax", "W3C SKOS Simple Knowledge Organization System Reference"]
+    sources: [nist-sp-800-145, nist-sp-500-292, applied-insight-editorial]
+    related: ["ontology:cloud-computing-concept", "ontology:cloud-actor", "ontology:shared-responsibility", "reliability:dependency-mapping", "org:w3c"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-is-an-ontology
+        title: What an ontology is
+        body:
+          - "An ontology is a formal, shared description of the concepts in a domain and the relationships between them. It defines classes, such as cloud provider or availability zone; properties, such as provides or is located in; and constraints, such as a region containing one or more availability zones. Because it is formal, software can check and reason over it."
+          - "W3C standards provide common building blocks. RDF represents information as subject, predicate and object statements. OWL adds richer class and property definitions that support logical inference. SKOS supports simpler concept schemes and thesauri. Each concept has a unique identifier, usually an IRI, so different systems can refer to the same thing unambiguously."
+          - "Ontologies reduce ambiguity. Two teams may both say platform, but mean different things. Mapping their terms to shared classes allows data from different tools and organizations to be combined and compared."
+        key_terms:
+          - {term: Ontology, definition: "A formal specification of the concepts in a domain and the relationships between them."}
+          - {term: Class, definition: "A category of things in an ontology, such as cloud provider."}
+          - {term: IRI, definition: "An Internationalized Resource Identifier, a globally unique identifier for a concept or resource."}
+        see_also: [/ontologies, /graph]
+      - slug: the-atlas-cloud-ontology
+        title: The Atlas cloud ontology
+        body:
+          - "The cloud ontology in this Atlas is derived from the NIST definition of cloud computing and the NIST cloud reference architecture. Top-level classes include the essential characteristics, service models, deployment models and cloud actors, with additional classes for resources, regions, availability zones, tenants, workloads, identities, policies, service level agreements and data residency."
+          - "Each class records a definition, examples, properties, equivalent terms used by practitioners and mappings to other vocabularies. Where a term has no authoritative definition, the Atlas labels the definition as editorial so learners can tell the difference."
+          - "The ontology is published as a versioned data contract so that other repositories and the future unified critical infrastructure platform can reuse the same identifiers. Versioning means a consumer can rely on a stable meaning and see what changed between releases."
+        key_terms:
+          - {term: Data contract, definition: "A versioned, documented agreement about the structure and meaning of data exchanged between systems."}
+          - {term: Equivalent term, definition: "A synonym or near-synonym used in practice for an ontology class."}
+          - {term: Mapping, definition: "A documented correspondence between a class in one vocabulary and a class in another."}
+        see_also: [/ontologies, /integrations, /data]
+      - slug: knowledge-graphs-and-analysis
+        title: Knowledge graphs and dependency analysis
+        body:
+          - "A knowledge graph stores entities as nodes and relationships as typed edges. In this Atlas, segments, components, services, threats, controls, regulations, incidents, roles and sectors are nodes, and relationships such as DEPENDS_ON_CATEGORY, MITIGATED_BY or GUIDED_BY connect them. Every edge carries its source so that claims can be traced."
+          - "Graph analysis answers questions that are hard to see in tables. Which controls mitigate the most threats? Which components appear in the most service blueprints? Which sectors depend on the same digital infrastructure? Measures such as degree and betweenness highlight nodes that many paths pass through, which can indicate concentration or single points of failure."
+          - "Graphs are models, not reality. The Atlas graph is built from curated, category-level content; it does not describe any specific company's systems, and an edge means a documented or widely accepted relationship rather than a measured quantity."
+        key_terms:
+          - {term: Knowledge graph, definition: "A graph of entities and typed relationships, often with attached metadata and provenance."}
+          - {term: Degree centrality, definition: "The number of connections a node has in a graph."}
+          - {term: Betweenness centrality, definition: "A measure of how often a node lies on the shortest paths between other nodes."}
+        see_also: [/graph, /cross-sector, /research]
+    quiz:
+      - q: What does an ontology define?
+        options: ["Only the colors of a diagram", "Concepts in a domain and the relationships between them", "The physical location of servers", "Software license prices"]
+        answer: 1
+        explain: Ontologies formally specify classes, properties and relationships so software can reason over them.
+      - q: Which W3C standard represents information as subject, predicate and object statements?
+        options: ["CSS", "HTML", "SMTP", "RDF"]
+        answer: 3
+        explain: RDF uses triples of subject, predicate and object.
+      - q: Which NIST publications is the Atlas cloud ontology derived from?
+        options: ["SP 800-145 and SP 500-292", "SP 800-88 and SP 800-34", "SP 800-61 and SP 800-53", "SP 800-171 and SP 800-161"]
+        answer: 0
+        explain: The ontology builds on the NIST definition of cloud computing and the NIST cloud reference architecture.
+      - q: What might high betweenness centrality indicate in a dependency graph?
+        options: ["That a node is unimportant", "That a node has no edges", "That many paths pass through the node, suggesting concentration or a single point of failure", "That the graph is empty"]
+        answer: 2
+        explain: Nodes on many shortest paths can be choke points.
+      - q: Why is the ontology published as a versioned data contract?
+        options: ["So other systems can rely on stable identifiers and see what changed", "To prevent anyone from using it", "Because versions make files smaller", "To hide definitions"]
+        answer: 0
+        explain: Versioning gives consumers stable meanings and a clear change history.

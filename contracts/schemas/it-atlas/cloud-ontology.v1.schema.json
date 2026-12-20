@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://applied-insight.example/contracts/it-atlas/cloud-ontology.v1.schema.json",
+  "title": "Cloud ontology class record, v1",
+  "description": "One class of the Atlas cloud ontology. `iri` is stable within a major version; `parent_iri` encodes rdfs:subClassOf. The same content is published as Turtle (text/turtle) at /api/contracts/cloud-ontology/turtle.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["iri", "slug", "label", "definition", "parent_iri", "ontology", "mappings", "sources"],
+  "properties": {
+    "iri": {"type": "string", "format": "iri"},
+    "slug": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "label": {"type": "string"},
+    "definition": {"type": ["string", "null"]},
+    "parent_iri": {"type": ["string", "null"]},
+    "ontology": {"type": "string"},
+    "equivalent_terms": {"type": "array", "items": {"type": "string"}},
+    "mappings": {"type": "array", "items": {"type": "string"}},
+    "sources": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+  }
+}

@@ -1,0 +1,373 @@
+# Sector-level and industry-level relationships only. No companies, facilities, locations,
+# quantities or operational dependency chains. Link widths in diagrams are NOT quantitative.
+# evidence_status: documented = described in the cited public source;
+#                  widely_accepted = general industry knowledge, not tied to one citation;
+#                  illustrative = simplified teaching example.
+# direction (cross_sector flows):
+#   to_sector   = the other sector supplies the Information Technology Sector
+#   from_sector = the Information Technology Sector supplies the other sector
+cross_sector:
+  - sector: chemical
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "electronic chemicals, photoresists, high-purity gases and process materials", description: "Semiconductor fabrication and electronics manufacturing depend on ultra-high-purity acids, solvents, photoresists, specialty gases and other chemicals."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "polymers, coolants and materials for equipment", description: "Plastics, cable insulation, coatings, heat-transfer fluids and battery materials are used in IT hardware and data center equipment."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "enterprise software, cloud services and cybersecurity", description: "Chemical companies run enterprise resource planning, laboratory, logistics and business systems on IT products and services, and rely on IT providers for cybersecurity capabilities."}
+    direct_dependencies: [Semiconductor fabs depend on a reliable supply of qualified high-purity chemicals and gases, Chemical company business operations depend on enterprise IT and cloud services]
+    indirect_dependencies: [Industrial control system vendors that serve chemical plants depend on IT hardware and software supply chains, Chemical logistics depend on networked tracking and scheduling systems]
+    economic_significance: The relationship is mutual. Electronic chemicals are a specialized, quality-critical input to chip making, while the chemical sector is a substantial customer of enterprise software and IT services.
+    shared_infrastructure: [Electric power and water, Freight transportation, Industrial automation technology suppliers]
+    resilience_considerations: [Some electronic chemicals and gases have few qualified sources and long qualification times, IT outages at chemical companies can affect business operations and coordination even when process control is separated]
+    cooperation_opportunities: [Joint visibility into specialty material supply for semiconductor manufacturing, Sharing lessons on separating enterprise IT from operational technology]
+    public_research: [cisa-sectors, cisa-it-sector, semi]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cisa-it-sector, semi, applied-insight-editorial]
+
+  - sector: commercial-facilities
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "building management, ticketing, payment and connectivity systems", description: "Offices, venues, hotels and retail sites rely on networked building systems, point-of-sale and booking platforms, video and access control, and guest connectivity."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "office space and commercial real estate", description: "IT companies occupy offices and some data center and colocation space is located in commercial and mixed-use buildings."}
+    direct_dependencies: [Commercial facilities depend on IT for payments, reservations, access control and building operations, IT companies depend on commercial premises for offices]
+    indirect_dependencies: [Building automation systems are often managed by third-party service providers over remote connections]
+    economic_significance: Commercial facilities are a large, diverse customer base for IT products and services, particularly cloud-hosted business applications.
+    shared_infrastructure: [Local electric power and communications networks, Building automation technology suppliers]
+    resilience_considerations: [Plan manual fallbacks for payments, ticketing and access when IT systems are unavailable, Manage third-party remote access to building systems]
+    cooperation_opportunities: [Security guidance for networked building systems, Coordinated outage communications for widely used booking and payment platforms]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cisa-it-sector, applied-insight-editorial]
+
+  - sector: communications
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "transport networks, fiber, wireless and satellite connectivity", description: "Data centers, cloud regions and internet services depend on terrestrial fiber, submarine cables, wireless and satellite networks to reach users and each other."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "network equipment, software, cloud platforms and core internet services", description: "Communications providers use routers, switches, network software, cloud infrastructure, DNS and certificate services supplied by the IT Sector."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "network management and security tooling", description: "Carriers rely on IT systems for network operations centers, customer systems and cybersecurity monitoring."}
+    direct_dependencies: [Internet services cannot reach users without communications networks, Communications networks run on IT hardware and software]
+    indirect_dependencies: [Both sectors depend on backup power and on the same equipment supply chains, Routing and naming functions span both sectors]
+    economic_significance: The IT and Communications sectors are closely intertwined and in many places indistinguishable, which is why national planning frequently treats them together.
+    shared_infrastructure: [Fiber routes and rights of way, Internet exchange points and cable landing stations, Electric power]
+    resilience_considerations: [Physically diverse network paths reduce the impact of fiber cuts, Routing security depends on cooperation among network operators, Simultaneous power and network outages can affect both sectors at once]
+    cooperation_opportunities: [Joint work on routing security and route origin validation, Coordinated restoration priorities during disasters, Shared threat information on network infrastructure targeting]
+    public_research: [cisa-sectors, cisa-it-sector, manrs]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-sectors, cisa-it-sector, manrs]
+
+  - sector: critical-manufacturing
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "electrical equipment, power systems and precision machinery", description: "Data centers and fabs depend on transformers, switchgear, generators, cooling equipment and manufacturing machinery made by critical manufacturing industries."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "chips, industrial computing, design software and cloud services", description: "Manufacturers of vehicles, machinery and electrical equipment depend on semiconductors, embedded systems, engineering software and enterprise IT."}
+    direct_dependencies: [Modern vehicles and machinery depend on semiconductors and embedded software, Data center construction depends on long-lead electrical and cooling equipment]
+    indirect_dependencies: [Both sectors share supplier networks for electronic components and metals]
+    economic_significance: The two sectors are major customers of each other. Chip shortages have shown how dependent manufacturing output is on semiconductor supply.
+    shared_infrastructure: [Electric power, Freight transportation, Industrial automation suppliers]
+    resilience_considerations: [Long lead times for electrical equipment can delay data center capacity, Identify chips with limited sources and plan buffers or alternatives]
+    cooperation_opportunities: [Demand visibility between chip suppliers and manufacturers, Security of connected industrial products]
+    public_research: [cisa-sectors, nist-chips]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, nist-chips, applied-insight-editorial]
+
+  - sector: dams
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "hydroelectric power and managed water resources", description: "Hydropower contributes to regional electricity supplies that data centers draw on, and reservoirs help manage water resources used for cooling in some regions."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "monitoring, control and business IT systems", description: "Dam operators use IT for monitoring, data management, communications and business operations, alongside their operational technology."}
+    direct_dependencies: [Dam operators depend on IT for monitoring data and communications]
+    indirect_dependencies: [Regional data centers depend on electricity that may include hydropower, Drought can affect both hydropower output and cooling water availability]
+    economic_significance: The relationship is indirect and regional rather than large in economic terms, but it illustrates how energy and water conditions reach IT facilities.
+    shared_infrastructure: [Regional electric grid, Regional water resources]
+    resilience_considerations: [Consider regional drought and water availability in data center planning, Protect remote access to dam monitoring systems]
+    cooperation_opportunities: [Sharing guidance on securing remote monitoring systems]
+    public_research: [cisa-sectors]
+    confidence: low
+    evidence_status: illustrative
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: defense-industrial-base
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "trusted microelectronics, secure software and cloud services", description: "Defense manufacturers rely on microelectronics, engineering software, secure collaboration platforms and cloud services that meet defense security requirements."}
+      - {direction: to_sector, type: DEPENDS_ON_CATEGORY, exchanged: "research funding, security requirements and long-term demand", description: "Defense programs fund advanced computing and microelectronics research and set security requirements, such as for controlled unclassified information, that shape IT products and services."}
+    direct_dependencies: [Defense production depends on qualified microelectronics and secure IT services, Contractors handling controlled unclassified information depend on IT systems meeting NIST SP 800-171 requirements]
+    indirect_dependencies: [Subcontractors throughout the defense supply chain depend on commercial IT providers]
+    economic_significance: Defense demand is a modest share of commercial IT markets but is important for specialized and trusted microelectronics and for shaping security practices.
+    shared_infrastructure: [Research universities and laboratories, Semiconductor supply chain]
+    resilience_considerations: [Awareness of industry-level single-source microelectronics dependencies, Security of the extended contractor supply chain]
+    cooperation_opportunities: [Public microelectronics research programs, Supply chain risk management practice sharing]
+    public_research: [cisa-sectors, nist-sp-800-171, dod-cmmc]
+    confidence: medium
+    evidence_status: documented
+    sources: [cisa-sectors, nist-sp-800-171, dod-cmmc, nist-sp-800-161]
+
+  - sector: emergency-services
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "dispatch software, records systems, mobile data and cloud hosting", description: "Emergency communications centers, police, fire and emergency medical services rely on computer-aided dispatch, records management, mapping and mobile applications."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "emergency response to IT facilities", description: "Fire, medical and law enforcement services respond to incidents at data centers, fabs and other IT facilities."}
+    direct_dependencies: [Dispatch and records systems depend on IT availability, IT facilities depend on local emergency response]
+    indirect_dependencies: [Emergency communications rely on both IT and communications networks]
+    economic_significance: Emergency services are a smaller market, but the consequence of IT failure in this sector is unusually high because it affects life-safety response.
+    shared_infrastructure: [Communications networks, Electric power, Mapping and location data]
+    resilience_considerations: [Emergency services need manual and backup procedures when dispatch systems fail, Software providers should plan updates carefully for always-on public safety systems]
+    cooperation_opportunities: [Inclusion of IT outages in public safety exercises, Coordinated vulnerability disclosure for public safety software]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cisa-it-sector, applied-insight-editorial]
+
+  - sector: energy
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "electricity and backup fuels", description: "Data centers, network facilities and semiconductor fabs require large, reliable electricity supply, and use fuel for backup generators."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "grid management software, data platforms and cybersecurity", description: "Utilities and energy companies use IT for grid operations support, market systems, customer systems and security monitoring."}
+      - {direction: to_sector, type: DEPENDS_ON_CATEGORY, exchanged: "grid capacity and interconnection", description: "The growth of data center and AI compute demand depends on available grid capacity and timely interconnection."}
+    direct_dependencies: [IT facilities cannot operate without electricity, Energy companies depend on IT for business and operational support systems]
+    indirect_dependencies: [Grid operators depend on communications and IT for monitoring, Data center demand affects utility planning]
+    economic_significance: Electricity is one of the largest operating inputs for data centers, and data center growth is a significant factor in electricity demand planning in some regions, according to public energy agencies.
+    shared_infrastructure: [Transmission and distribution networks, Rights of way, Control and monitoring systems]
+    resilience_considerations: [Backup power duration and fuel resupply during extended outages, Coordination between utilities and large data center loads, Efficiency and cooling choices affect power demand]
+    cooperation_opportunities: [Joint planning for large new loads, Demand flexibility programs, Shared cybersecurity information on grid-related threats]
+    public_research: [cisa-sectors, doe-data-centers]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-sectors, doe-data-centers, cisa-it-sector]
+
+  - sector: financial-services
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "core banking, payments, trading and cloud platforms", description: "Banks, payment networks, exchanges and insurers run on IT systems, increasingly hosted with cloud and managed service providers."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "payment, capital and insurance services", description: "IT companies depend on payment systems, capital markets for investment and insurance, including cyber insurance."}
+    direct_dependencies: [Financial transactions depend on IT availability and integrity, IT companies depend on payment and banking services]
+    indirect_dependencies: [Concentration of financial workloads on shared cloud and software providers, Cyber insurance markets influence IT security practices]
+    economic_significance: Financial services are among the most IT-intensive industries and a major customer of IT products, services and cybersecurity.
+    shared_infrastructure: [Data centers and cloud regions, Communications networks, Time synchronization services]
+    resilience_considerations: [Third-party and concentration risk from shared IT providers, Operational resilience and recovery planning for critical financial services]
+    cooperation_opportunities: [Joint exercises on IT provider outages, Shared threat information through information sharing organizations]
+    public_research: [cisa-sectors, sec-cyber-rule]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, sec-cyber-rule, applied-insight-editorial]
+
+  - sector: food-and-agriculture
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "precision agriculture, supply chain and retail systems", description: "Farms, processors, distributors and grocers use connected equipment, logistics software, inventory systems and point-of-sale platforms."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "food and workforce sustenance", description: "IT facilities and workforces depend on food supply like any other sector; the relationship is general rather than specific."}
+    direct_dependencies: [Food processing and distribution depend on IT for scheduling, tracking and payment]
+    indirect_dependencies: [Connected farm equipment depends on software and connectivity, Ransomware against food companies can disrupt supply]
+    economic_significance: The sector is a broad customer for IT, with growing use of data and automation across the food chain.
+    shared_infrastructure: [Communications networks, Transportation and logistics systems]
+    resilience_considerations: [Manual fallback for logistics and inventory during IT outages, Securing remote access to processing facilities]
+    cooperation_opportunities: [Sector-specific security awareness for agricultural technology users]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: government-services-and-facilities
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "government IT systems, cloud services and digital public services", description: "Federal, state, local, tribal and territorial governments deliver services online and run agency systems on IT products, cloud services and managed services."}
+      - {direction: to_sector, type: DEPENDS_ON_CATEGORY, exchanged: "standards, guidance, procurement requirements and research", description: "Government publishes standards and guidance, sets procurement and authorization requirements such as FedRAMP, and funds research that shapes IT products and services."}
+    direct_dependencies: [Government service delivery depends on IT, IT providers selling to government depend on meeting federal security requirements]
+    indirect_dependencies: [State and local governments often rely on shared managed service providers, Public guidance influences private-sector practice]
+    economic_significance: Government is a major purchaser of IT products and services and a major source of standards and guidance used across the sector.
+    shared_infrastructure: [Cloud platforms and data centers, Identity and certificate services]
+    resilience_considerations: [Smaller governments may have limited security resources and depend heavily on vendors, Concentration of public services on shared platforms]
+    cooperation_opportunities: [Shared services and guidance for smaller governments, Secure by design commitments in public procurement]
+    public_research: [cisa-sectors, fedramp, nist-csf-2]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-sectors, fedramp, omb-m-22-18, whitehouse-eo-14028]
+
+  - sector: healthcare-and-public-health
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "electronic health records, imaging, connected devices and cloud services", description: "Hospitals, clinics, laboratories, pharmacies and public health agencies depend on clinical software, connected medical devices, data exchange and cloud hosting."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "occupational and public health services", description: "IT workforces depend on healthcare and public health services; the relationship is general rather than specific to IT operations."}
+    direct_dependencies: [Patient care workflows depend on IT availability and data integrity, Public health surveillance depends on data platforms]
+    indirect_dependencies: [Shared software and service providers serve many healthcare organizations at once, Medical device security depends on embedded software practices]
+    economic_significance: Healthcare is a large and growing market for IT, and IT disruption in healthcare can directly affect patient care.
+    shared_infrastructure: [Cloud platforms, Communications networks, Identity services]
+    resilience_considerations: [Downtime procedures for clinical systems, Third-party concentration among health IT providers, Ransomware has repeatedly disrupted healthcare operations]
+    cooperation_opportunities: [Shared incident exercises with health IT providers, Coordinated vulnerability disclosure for medical device software]
+    public_research: [cisa-sectors, cisa-stopransomware]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cisa-stopransomware, applied-insight-editorial]
+
+  - sector: nuclear
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "business IT, engineering software and data systems", description: "Nuclear operators and suppliers use IT for engineering, records, business operations and security monitoring, kept separate from safety systems."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "electricity", description: "Nuclear generation contributes to regional electricity supplies that IT facilities draw on, and long-term power arrangements are discussed for large data center loads."}
+    direct_dependencies: [Nuclear business and engineering functions depend on IT]
+    indirect_dependencies: [Regional data centers depend on grid electricity that may include nuclear generation]
+    economic_significance: The relationship is mainly through electricity supply and through IT services to a highly regulated industry.
+    shared_infrastructure: [Regional electric grid]
+    resilience_considerations: [Strict separation of business IT from safety-related systems, Supply chain assurance for software used in regulated environments]
+    cooperation_opportunities: [Lessons on high-assurance software and change control]
+    public_research: [cisa-sectors]
+    confidence: low
+    evidence_status: illustrative
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: transportation-systems
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "freight and logistics for hardware and components", description: "Semiconductors, servers and network equipment move through air, sea, rail and road freight networks, and workforces depend on passenger transport."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "reservation, traffic, logistics and navigation systems", description: "Airlines, railroads, ports, shippers and transit agencies rely on IT for reservations, scheduling, tracking, traffic management and customer systems."}
+    direct_dependencies: [Hardware supply chains depend on international freight, Transportation operations depend on IT scheduling and booking systems]
+    indirect_dependencies: [Positioning and timing services support both sectors, Port disruptions affect hardware delivery times]
+    economic_significance: Transportation is a significant IT customer, and global logistics are essential to the hardware supply chain.
+    shared_infrastructure: [Ports and airports, Positioning, navigation and timing services, Communications networks]
+    resilience_considerations: [Widespread outages of booking or scheduling software can halt transport operations, Freight disruption can delay hardware replacement]
+    cooperation_opportunities: [Exercises on IT provider outages affecting transport, Visibility into hardware shipping constraints]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: water-and-wastewater
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "water for cooling and ultra-pure water feedstock", description: "Many data centers use water for cooling, and semiconductor fabs need large volumes of water that they purify on site; wastewater utilities treat discharges."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "utility business systems, monitoring and data platforms", description: "Water and wastewater utilities use IT for billing, asset management, laboratory data and monitoring, alongside operational technology."}
+    direct_dependencies: [Some cooling designs and all fabs depend on reliable water supply, Utilities depend on IT for business operations]
+    indirect_dependencies: [Drought and water restrictions affect site selection for IT facilities, Small utilities often depend on managed service providers]
+    economic_significance: Water is a site-selection and operating consideration for data centers and fabs; utilities are a growing but resource-constrained IT customer.
+    shared_infrastructure: [Regional water resources, Electric power]
+    resilience_considerations: [Cooling designs that reduce water use, Coordination with utilities on large new water demands, Securing remote access to utility systems]
+    cooperation_opportunities: [Joint planning for new large water users, Free security services and guidance for small utilities]
+    public_research: [cisa-sectors, doe-data-centers]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, doe-data-centers, applied-insight-editorial]
+
+supply_chain:
+  nodes:
+    # raw materials and utilities
+    - {key: silicon-and-quartz, label: Silicon and high-purity quartz, layer: raw-materials, description: "High-purity silicon and quartz are the starting point for wafers and for crucibles and components used in wafer production."}
+    - {key: metals-and-critical-minerals, label: Metals and critical minerals, layer: raw-materials, description: "Copper, tantalum, gallium, germanium, rare earth elements and other minerals used in chips, components, magnets and batteries."}
+    - {key: specialty-gases-and-chemicals, label: Specialty gases and chemicals, layer: raw-materials, description: "Ultra-high-purity gases, acids, solvents and photoresists used in wafer fabrication and electronics manufacturing."}
+    - {key: electricity-supply, label: Electricity, layer: raw-materials, description: "Power for fabs, factories, data centers and network facilities."}
+    - {key: water-supply, label: Water, layer: raw-materials, description: "Water for ultra-pure water production in fabs and for cooling in some data center designs."}
+    # semiconductors
+    - {key: chip-design, label: Chip design and EDA, layer: semiconductors, description: "Circuit design using electronic design automation software and licensed intellectual property cores."}
+    - {key: semiconductor-equipment, label: Semiconductor manufacturing equipment, layer: semiconductors, description: "Lithography, deposition, etch, inspection and other precision tools used in fabs."}
+    - {key: wafer-fabrication, label: Wafer fabrication, layer: semiconductors, description: "Building integrated circuits on wafers in cleanroom fabs."}
+    - {key: packaging-and-test, label: Assembly, packaging and test, layer: semiconductors, description: "Cutting, packaging and testing dies, including advanced multi-die packaging."}
+    # hardware
+    - {key: electronics-manufacturing, label: Electronics manufacturing, layer: hardware, description: "Assembly of circuit boards and systems from chips and passive components."}
+    - {key: servers-and-storage, label: Servers and storage systems, layer: hardware, description: "Compute, accelerator and storage hardware for data centers and enterprises."}
+    - {key: network-equipment, label: Network equipment, layer: hardware, description: "Routers, switches, optical systems and wireless equipment."}
+    - {key: end-user-devices, label: End-user devices, layer: hardware, description: "Laptops, desktops, phones and peripherals."}
+    # infrastructure
+    - {key: data-centers, label: Data centers, layer: infrastructure, description: "Enterprise, colocation, hyperscale and edge facilities that house computing equipment."}
+    - {key: networks-and-connectivity, label: Networks and connectivity, layer: infrastructure, description: "Terrestrial fiber, submarine cables, internet exchange points and access networks."}
+    - {key: core-internet-services, label: Core internet services, layer: infrastructure, description: "Domain name system, routing coordination, IP address registries, certificate authorities and time synchronization."}
+    - {key: cloud-platforms, label: Cloud platforms, layer: infrastructure, description: "Infrastructure, platform and function services offered from cloud regions."}
+    # software and platforms
+    - {key: open-source-software, label: Open-source software, layer: software-and-platforms, description: "Community-maintained operating systems, libraries, languages and tools embedded across the stack."}
+    - {key: commercial-software, label: Commercial software, layer: software-and-platforms, description: "Operating systems, databases, enterprise applications, security tools and software-as-a-service products."}
+    - {key: ai-models-and-platforms, label: AI models and platforms, layer: software-and-platforms, description: "Trained models, ML platforms and inference services built on accelerator infrastructure."}
+    # services and end users
+    - {key: it-and-managed-services, label: IT and managed services, layer: services-and-users, description: "Consulting, integration, managed service and managed security providers that operate technology for customers."}
+    - {key: enterprise-and-government-users, label: Enterprises and governments, layer: services-and-users, description: "Organizations that buy and operate IT to run their own operations and services."}
+    - {key: critical-infrastructure-sectors, label: Other critical infrastructure sectors, layer: services-and-users, description: "Energy, healthcare, finance, transportation, water and the other sectors whose functions depend on IT."}
+    - {key: individuals, label: Individuals and households, layer: services-and-users, description: "Consumers using devices, online services and connectivity."}
+    # supporting
+    - {key: standards-and-communities, label: Standards bodies and open communities, layer: supporting, description: "Organizations that develop protocols, standards, frameworks and shared open-source infrastructure."}
+    - {key: workforce-and-education, label: Workforce and education, layer: supporting, description: "Universities, training programs and the skilled workforce across design, manufacturing, operations and security."}
+    - {key: government-and-regulation, label: Government and regulation, layer: supporting, description: "Policy, procurement requirements, research funding, public data and emergency coordination."}
+    - {key: logistics-and-distribution, label: Logistics and distribution, layer: supporting, description: "Freight, distributors and resellers that move hardware from factories to customers."}
+
+  links:
+    # raw materials -> semiconductors / hardware / infrastructure
+    - {from: silicon-and-quartz, to: wafer-fabrication, exchanged: "silicon wafers and quartz components", description: "Polished silicon wafers are the substrate on which chips are built, and high-purity quartz is used in wafer production and fab equipment.", confidence: high, evidence_status: widely_accepted, sources: [semi, usgs-nmic]}
+    - {from: metals-and-critical-minerals, to: wafer-fabrication, exchanged: "gallium, germanium, copper and other elements", description: "Certain minerals are used in compound semiconductors, interconnects and process materials; USGS tracks many of them as critical minerals.", confidence: high, evidence_status: documented, sources: [usgs-nmic]}
+    - {from: metals-and-critical-minerals, to: electronics-manufacturing, exchanged: "tantalum, copper, rare earths and battery materials", description: "Capacitors, circuit boards, magnets and batteries use minerals with concentrated supply.", confidence: high, evidence_status: documented, sources: [usgs-nmic]}
+    - {from: specialty-gases-and-chemicals, to: wafer-fabrication, exchanged: "high-purity gases, acids, solvents and photoresists", description: "Fabrication steps depend on many qualified specialty chemicals and gases.", confidence: high, evidence_status: widely_accepted, sources: [semi]}
+    - {from: specialty-gases-and-chemicals, to: packaging-and-test, exchanged: "substrates, encapsulants and process chemicals", description: "Packaging uses specialty materials for substrates, bonding and encapsulation.", confidence: medium, evidence_status: widely_accepted, sources: [semi, applied-insight-editorial]}
+    - {from: electricity-supply, to: wafer-fabrication, exchanged: "reliable, high-quality power", description: "Fabs require continuous power; interruptions can scrap wafers in process.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: electricity-supply, to: data-centers, exchanged: "power for computing and cooling", description: "Electricity is the essential operating input for data centers.", confidence: high, evidence_status: documented, sources: [doe-data-centers]}
+    - {from: water-supply, to: wafer-fabrication, exchanged: "water for ultra-pure water production", description: "Fabs purify large volumes of water for rinsing and processing wafers.", confidence: high, evidence_status: widely_accepted, sources: [semi, applied-insight-editorial]}
+    - {from: water-supply, to: data-centers, exchanged: "cooling water", description: "Evaporative and some liquid cooling designs use water; other designs reduce or avoid it.", confidence: medium, evidence_status: documented, sources: [doe-data-centers]}
+    # within semiconductors
+    - {from: chip-design, to: wafer-fabrication, exchanged: "design files for manufacture", description: "Completed designs are sent to a fab, often a foundry, for manufacturing.", confidence: high, evidence_status: widely_accepted, sources: [nist-chips]}
+    - {from: semiconductor-equipment, to: wafer-fabrication, exchanged: "lithography, deposition, etch and inspection tools", description: "Fabs depend on precision equipment from a small number of specialized suppliers, plus their service and spare parts.", confidence: high, evidence_status: widely_accepted, sources: [semi, nist-chips]}
+    - {from: wafer-fabrication, to: packaging-and-test, exchanged: "processed wafers", description: "Finished wafers are probed, diced and packaged into usable chips.", confidence: high, evidence_status: widely_accepted, sources: [semi]}
+    - {from: packaging-and-test, to: electronics-manufacturing, exchanged: "packaged chips", description: "Tested chips become components on circuit boards.", confidence: high, evidence_status: widely_accepted, sources: [semi]}
+    # hardware
+    - {from: electronics-manufacturing, to: servers-and-storage, exchanged: "boards and assembled systems", description: "Contract and original manufacturers assemble compute and storage systems.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: electronics-manufacturing, to: network-equipment, exchanged: "boards and assembled systems", description: "Network equipment is assembled from processors, switching chips, optics and boards.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: electronics-manufacturing, to: end-user-devices, exchanged: "assembled devices", description: "Laptops, phones and peripherals are assembled from chips, displays, batteries and boards.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: servers-and-storage, to: data-centers, exchanged: "compute, accelerator and storage hardware", description: "Data centers are filled with servers and storage that are refreshed over time.", confidence: high, evidence_status: widely_accepted, sources: [doe-data-centers]}
+    - {from: network-equipment, to: data-centers, exchanged: "switches, routers and optics", description: "Data center networks connect servers internally and to the outside world.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: network-equipment, to: networks-and-connectivity, exchanged: "routers, optical and wireless systems", description: "Carrier and internet networks are built from network equipment.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    # infrastructure
+    - {from: data-centers, to: cloud-platforms, exchanged: "hosting space, power and cooling", description: "Cloud regions are composed of data center facilities, sometimes including leased colocation space.", confidence: high, evidence_status: widely_accepted, sources: [nist-sp-500-292]}
+    - {from: networks-and-connectivity, to: cloud-platforms, exchanged: "connectivity between regions and to users", description: "Cloud services depend on fiber, submarine cables and peering to reach users and connect regions.", confidence: high, evidence_status: widely_accepted, sources: [nist-sp-500-292, cisa-it-sector]}
+    - {from: core-internet-services, to: cloud-platforms, exchanged: "naming, routing coordination, certificates and time", description: "Cloud services rely on DNS, IP address coordination, certificate authorities and time synchronization.", confidence: high, evidence_status: documented, sources: [cisa-it-sector, icann]}
+    - {from: networks-and-connectivity, to: core-internet-services, exchanged: "transport for DNS, routing and certificate services", description: "Core internet services are themselves delivered over networks and depend on routing.", confidence: high, evidence_status: widely_accepted, sources: [ietf-rfc]}
+    - {from: cloud-platforms, to: commercial-software, exchanged: "hosting for software-as-a-service products", description: "Many commercial software products are delivered from cloud platforms.", confidence: high, evidence_status: widely_accepted, sources: [nist-sp-800-145]}
+    - {from: cloud-platforms, to: ai-models-and-platforms, exchanged: "accelerator capacity and managed ML services", description: "AI training and inference commonly run on cloud or dedicated accelerator infrastructure.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    # software
+    - {from: open-source-software, to: commercial-software, exchanged: "libraries, operating systems and tools", description: "Commercial products embed open-source components, often many layers deep.", confidence: high, evidence_status: documented, sources: [openssf, nist-ssdf]}
+    - {from: open-source-software, to: cloud-platforms, exchanged: "virtualization, orchestration and operating system software", description: "Cloud platforms rely heavily on open-source operating systems and orchestration software.", confidence: high, evidence_status: widely_accepted, sources: [openssf]}
+    - {from: open-source-software, to: ai-models-and-platforms, exchanged: "ML frameworks and libraries", description: "AI development relies on open-source frameworks and libraries.", confidence: high, evidence_status: widely_accepted, sources: [openssf, applied-insight-editorial]}
+    # software / infrastructure -> services and users
+    - {from: commercial-software, to: it-and-managed-services, exchanged: "products operated on behalf of customers", description: "Managed service providers operate software and infrastructure for many customers at once.", confidence: high, evidence_status: widely_accepted, sources: [cisa-it-sector]}
+    - {from: commercial-software, to: enterprise-and-government-users, exchanged: "enterprise applications and security tools", description: "Organizations run their operations on commercial software and software-as-a-service.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: cloud-platforms, to: enterprise-and-government-users, exchanged: "infrastructure and platform services", description: "Organizations host workloads on cloud platforms under the shared responsibility model.", confidence: high, evidence_status: documented, sources: [nist-sp-800-145, fedramp]}
+    - {from: it-and-managed-services, to: critical-infrastructure-sectors, exchanged: "operated IT and security services", description: "Many organizations in other sectors depend on IT and managed service providers, which concentrates both capability and risk.", confidence: high, evidence_status: widely_accepted, sources: [cisa-it-sector, nist-sp-800-161]}
+    - {from: enterprise-and-government-users, to: critical-infrastructure-sectors, exchanged: "IT-enabled critical services", description: "Critical infrastructure functions in other sectors are delivered through IT systems that their operators run or buy.", confidence: high, evidence_status: documented, sources: [cisa-sectors]}
+    - {from: ai-models-and-platforms, to: enterprise-and-government-users, exchanged: "AI capabilities in applications", description: "Organizations adopt AI through models and platforms integrated into applications.", confidence: medium, evidence_status: widely_accepted, sources: [nist-ai-rmf]}
+    - {from: end-user-devices, to: individuals, exchanged: "devices", description: "Individuals reach digital services through personal devices.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: networks-and-connectivity, to: individuals, exchanged: "internet access", description: "Access networks connect households to the internet.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    # supporting
+    - {from: logistics-and-distribution, to: data-centers, exchanged: "delivery of hardware and spares", description: "Distributors and freight networks deliver equipment and replacement parts to facilities.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: standards-and-communities, to: core-internet-services, exchanged: "protocols and coordination", description: "Standards bodies develop the protocols and policies that core internet services implement.", confidence: high, evidence_status: documented, sources: [ietf-rfc, icann]}
+    - {from: workforce-and-education, to: wafer-fabrication, exchanged: "skilled technicians and engineers", description: "Fabs require specialized technicians and engineers, a workforce emphasis of federal semiconductor programs.", confidence: high, evidence_status: documented, sources: [nist-chips]}
+    - {from: government-and-regulation, to: cloud-platforms, exchanged: "authorization requirements and guidance", description: "Programs such as FedRAMP and published guidance shape how cloud services are secured and assessed.", confidence: high, evidence_status: documented, sources: [fedramp, nist-sp-800-145]}
+
+  strategies:
+    - slug: supplier-and-component-diversification
+      name: Supplier and component diversification
+      summary: Qualifying more than one source, design or region for important hardware, components and services so one disruption does not stop supply.
+      details:
+        how_it_helps: If one supplier, fab or region is disrupted, purchasing can shift to a qualified alternative. Designing products to accept more than one compatible component widens the options further.
+        trade_offs: [Qualifying alternatives takes engineering time and testing, Volume splitting can raise costs, Different suppliers may still share upstream dependencies such as the same materials or equipment makers]
+        examples: [Second-source qualification for critical components, Designs that support more than one processor or memory option]
+      sources: [nist-sp-800-161, nist-chips, applied-insight-editorial]
+    - slug: multi-provider-and-exit-planning
+      name: Multi-provider design and exit planning
+      summary: Avoiding single points of dependency on one cloud region, provider, DNS service or content delivery network for critical services, and keeping a realistic plan to move if needed.
+      details:
+        how_it_helps: Spreading critical functions across regions or providers limits the impact of a provider outage, and an exit plan reduces lock-in and supports negotiation and continuity.
+        trade_offs: [Multi-provider designs add complexity and cost, Using only common features can forgo valuable managed services, Exit plans go stale unless they are tested]
+        examples: [Secondary authoritative DNS provider, Data portability and backup copies held outside the primary provider]
+      sources: [nist-sp-800-145, nist-sp-800-34, applied-insight-editorial]
+    - slug: software-transparency-and-provenance
+      name: Software transparency and provenance
+      summary: Knowing what components are in the software an organization builds and buys, and where and how it was built, through SBOMs, signed artifacts and provenance records.
+      details:
+        how_it_helps: When a vulnerability or compromise is announced in a component, organizations with accurate inventories can find affected systems in hours rather than weeks, and verification at deployment blocks tampered artifacts.
+        trade_offs: [Generating and maintaining accurate SBOMs takes tooling and effort, SBOMs are only useful if someone acts on them, Supplier participation varies]
+        examples: [SBOMs in SPDX or CycloneDX format, Build provenance aligned with SLSA, Signature verification before deployment]
+      sources: [nist-ssdf, slsa, cyclonedx, spdx]
+    - slug: hardware-assurance-and-chain-of-custody
+      name: Hardware assurance and chain of custody
+      summary: Buying hardware through trusted channels, verifying it on receipt, protecting firmware and tracking equipment through its life to disposal.
+      details:
+        how_it_helps: Reduces the risk of counterfeit, tampered or vulnerable hardware and firmware entering critical systems, and ensures retired media does not leak data.
+        trade_offs: [Authorized channels can cost more and take longer, Verification capabilities are uneven, Firmware visibility is limited for many devices]
+        examples: [Purchasing from authorized distributors, Firmware integrity checks and secure boot, Media sanitization at end of life]
+      sources: [nist-sp-800-161, nist-sp-800-88, applied-insight-editorial]
+    - slug: open-source-sustainability
+      name: Open-source sustainability investment
+      summary: Supporting the maintainers and security of open-source projects that an organization depends on.
+      details:
+        how_it_helps: Funding, contributing engineering time and adopting security practices in critical projects reduces the chance that an under-resourced component becomes a weak link.
+        trade_offs: [Benefits are shared by many while costs fall on contributors, Identifying which projects are critical requires dependency analysis, Contributions need ongoing commitment]
+        examples: [Contributing fixes upstream, Funding security audits through foundations, Adopting OpenSSF best practices in projects an organization maintains]
+      sources: [openssf, applied-insight-editorial]
+    - slug: capacity-spares-and-lead-time-planning
+      name: Capacity, spares and lead-time planning
+      summary: Planning for long lead times on chips, servers, network gear and electrical equipment by holding critical spares, reserving capacity and forecasting needs early.
+      details:
+        how_it_helps: Recovery and growth are often limited by the delivery time of a single component or by available power and capacity. Planning ahead turns an emergency procurement into a planned replacement.
+        trade_offs: [Spares and reserved capacity tie up money, Hardware ages and may need refresh before it is used, Forecasts can be wrong]
+        examples: [Critical spare inventory for network and storage hardware, Reserved cloud or accelerator capacity for critical workloads, Early coordination with utilities on power needs]
+      sources: [doe-data-centers, sre-book, applied-insight-editorial]

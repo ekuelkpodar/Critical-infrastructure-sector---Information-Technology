@@ -1,0 +1,614 @@
+table: technologies
+sources:
+  - {slug: nist-fips-203, name: "FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/fips/203/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-fips-204, name: "FIPS 204, Module-Lattice-Based Digital Signature Standard", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/fips/204/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-fips-205, name: "FIPS 205, Stateless Hash-Based Digital Signature Standard", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/fips/205/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-ir-8545, name: "NIST IR 8545, Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/ir/8545/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-227, name: "SP 800-227, Recommendations for Key-Encapsulation Mechanisms", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/227/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: confidential-computing-consortium, name: Confidential Computing Consortium, publisher: Confidential Computing Consortium (Linux Foundation), url: "https://confidentialcomputing.io/", license: Website terms of use, access_method: manual}
+  - {slug: fido-passkeys, name: Passkeys (FIDO Alliance), publisher: FIDO Alliance, url: "https://fidoalliance.org/passkeys/", license: Website terms of use, access_method: manual}
+  - {slug: w3c-webauthn, name: "Web Authentication: An API for accessing Public Key Credentials", publisher: World Wide Web Consortium (W3C), url: "https://www.w3.org/TR/webauthn/", license: W3C Document License, access_method: manual}
+  - {slug: cisa-memory-safe-roadmaps, name: The Case for Memory Safe Roadmaps, publisher: Cybersecurity and Infrastructure Security Agency and partners, url: "https://www.cisa.gov/resources-tools/resources/case-memory-safe-roadmaps", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ucie, name: Universal Chiplet Interconnect Express (UCIe) specifications, publisher: UCIe Consortium, url: "https://www.uciexpress.org/specifications", license: UCIe specification license (summarised only), access_method: manual}
+  - {slug: etsi-mec, name: Multi-access Edge Computing (MEC), publisher: European Telecommunications Standards Institute (ETSI), url: "https://www.etsi.org/technologies/multi-access-edge-computing", license: ETSI terms of use, access_method: manual}
+  - {slug: nist-ir-8356, name: "NIST IR 8356, Security and Trust Considerations for Digital Twin Technology", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/ir/8356/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-215, name: "SP 800-215, Guide to a Secure Enterprise Network Landscape", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/215/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-63-4, name: "SP 800-63-4, Digital Identity Guidelines", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/63/4/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-218a, name: "SP 800-218A, Secure Software Development Practices for Generative AI and Dual-Use Foundation Models", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/218/a/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-ai-600-1, name: "NIST AI 600-1, AI Risk Management Framework: Generative Artificial Intelligence Profile", publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-ai-100-2, name: "NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/ai/100/2/e2025/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: owasp-genai, name: OWASP Gen AI Security Project (Top 10 for LLM Applications), publisher: OWASP Foundation, url: "https://genai.owasp.org/", license: CC BY-SA 4.0, access_method: manual}
+  - {slug: nist-sp-800-193, name: "SP 800-193, Platform Firmware Resiliency Guidelines", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/193/final", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: quantum-computing
+    name: Quantum computing
+    category: Emerging technologies
+    summary: Quantum computers use quantum-mechanical effects to process information in ways classical computers cannot. They may eventually solve certain problems far faster, including breaking today's public-key cryptography, but large fault-tolerant machines do not yet exist.
+    details:
+      layer: emerging
+      what_it_does: Encodes information in qubits that can exist in superpositions and become entangled, and manipulates them with quantum gates. For specific problem types, such as simulating molecules or factoring large numbers with Shor's algorithm, a sufficiently large error-corrected machine could outperform classical computers.
+      why_it_matters: A cryptographically relevant quantum computer would break widely used public-key algorithms such as RSA and elliptic-curve cryptography. Because adversaries could record encrypted traffic now and decrypt it later, the IT sector must migrate before such a machine exists.
+      role_in_it_sector: Today quantum computers are research and early cloud-access systems. Their main near-term impact on IT is driving the migration to post-quantum cryptography, plus specialised research in chemistry, materials and optimisation.
+      maturity: Experimental. Current devices have limited numbers of noisy qubits, and quantum error correction is an active research area. When, or whether, a cryptographically relevant machine will be built is genuinely uncertain, and published expert estimates vary widely.
+      related_systems:
+        - Post-quantum cryptography
+        - Public key infrastructure and TLS
+        - High-performance computing centres that host or emulate quantum systems
+        - Cryogenic and precision control electronics
+      risks_and_open_questions:
+        - Timeline uncertainty for cryptographically relevant machines
+        - Harvest-now, decrypt-later collection of long-lived sensitive data
+        - Claims of quantum advantage that are difficult for non-specialists to evaluate
+      defensive_practices:
+        - Inventory where public-key cryptography is used and which data must stay confidential for many years
+        - Plan and budget for post-quantum migration rather than waiting for a quantum breakthrough
+        - Build crypto-agility so algorithms can be replaced without redesigning systems
+      standards_and_resources:
+        - NIST Post-Quantum Cryptography project
+        - FIPS 203, FIPS 204 and FIPS 205 (published August 13, 2024)
+    sources: [nist-pqc, nist-fips-203, applied-insight-editorial]
+    related:
+      - technology:post-quantum-cryptography
+      - component:public-key-infrastructure
+      - component:hardware-security-modules
+      - org:nist
+      - control:key-management
+      - segment:hardware
+    last_verified: 2026-12-20
+
+  - slug: post-quantum-cryptography
+    name: Post-quantum cryptography (PQC)
+    category: Emerging technologies
+    summary: Post-quantum cryptography is a new generation of public-key algorithms designed to resist attack by future quantum computers while running on today's classical hardware.
+    details:
+      layer: emerging
+      what_it_does: Replaces vulnerable key-establishment and digital-signature algorithms with ones based on mathematical problems believed to be hard for both classical and quantum computers, such as module lattices and hash functions.
+      why_it_matters: Every TLS connection, VPN, code signature, certificate and many stored-data protections depend on public-key cryptography. Migrating these across the IT sector is a multi-year effort that must be complete before a cryptographically relevant quantum computer exists.
+      role_in_it_sector: Browser makers, operating systems, cloud providers, HSM vendors and protocol designers are adding PQC and hybrid (classical plus post-quantum) modes. Federal agencies have been directed to inventory and plan migration of their cryptographic systems.
+      maturity: Early adoption. NIST published FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) on August 13, 2024. NIST selected HQC as an additional key-encapsulation algorithm on March 11, 2025 (NIST IR 8545), with a standard still to be developed; FIPS 206 (FN-DSA, based on FALCON) is listed by NIST as in development. NIST SP 800-227 (September 2025) gives recommendations for using KEMs.
+      related_systems:
+        - TLS, SSH, IPsec and VPN protocols
+        - Public key infrastructure and certificate authorities
+        - Hardware security modules and TPMs
+        - Code and firmware signing
+      risks_and_open_questions:
+        - Larger keys and signatures affect performance, packet sizes and constrained devices
+        - New implementations may contain bugs or side-channel weaknesses
+        - Locating every use of cryptography in large estates is difficult
+        - Interoperability during the transition, including hybrid modes
+      defensive_practices:
+        - Build a cryptographic inventory and prioritise systems protecting long-lived data
+        - Ask suppliers for PQC roadmaps and validated implementations
+        - Test hybrid key exchange in non-production environments before broad rollout
+        - Design for crypto-agility
+      standards_and_resources:
+        - FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA)
+        - NIST IR 8545 (fourth-round status report, HQC selection)
+        - NIST SP 800-227 (recommendations for key-encapsulation mechanisms)
+        - NIST Post-Quantum Cryptography project
+    sources: [nist-pqc, nist-fips-203, nist-fips-204, nist-fips-205, nist-ir-8545, nist-sp-800-227]
+    related:
+      - technology:quantum-computing
+      - component:public-key-infrastructure
+      - component:hardware-security-modules
+      - component:database-encryption
+      - "PROTECTED_BY control:key-management"
+      - control:encryption-in-transit
+      - org:nist
+      - org:ietf
+      - course:it-regulatory-landscape
+    last_verified: 2026-12-20
+
+  - slug: edge-computing
+    name: Edge computing
+    category: Emerging technologies
+    summary: Edge computing places processing and storage close to where data is produced or used, such as factories, cell towers or stores, to reduce latency and bandwidth needs.
+    details:
+      layer: emerging
+      what_it_does: Runs applications on small data centers, telecom sites or on-premises appliances near users and devices, often managed centrally as an extension of the cloud.
+      why_it_matters: Some applications, such as industrial control analytics, video processing, and connected vehicles, cannot tolerate round trips to distant data centers or cannot send all raw data upstream.
+      role_in_it_sector: Cloud providers, telecom operators and colocation firms offer edge platforms; Kubernetes and container tooling are commonly used to manage fleets of edge sites.
+      maturity: Growing deployment. Architectures and standards (such as ETSI Multi-access Edge Computing) exist, but operating and securing large fleets of distributed sites remains challenging.
+      related_systems:
+        - Edge data centers and telecom networks
+        - Containers and Kubernetes
+        - Content delivery networks
+        - Internet of Things devices
+      risks_and_open_questions:
+        - Physical security of unattended sites
+        - Patching and monitoring at scale across many locations
+        - Intermittent connectivity and local autonomy
+      defensive_practices:
+        - Treat edge sites as untrusted locations with hardware roots of trust and disk encryption
+        - Automate configuration and updates with staged rollouts
+        - Design for disconnected operation and safe local failure
+      standards_and_resources:
+        - ETSI Multi-access Edge Computing (MEC) specifications
+        - NIST SP 800-207 (zero trust)
+    sources: [etsi-mec, nist-sp-800-207, applied-insight-editorial]
+    related:
+      - facility:edge-data-center
+      - component:containers
+      - component:kubernetes
+      - component:content-delivery-networks
+      - component:trusted-platform-modules
+      - guidance:data-center-physical-security
+      - sector:communications
+    last_verified: 2026-12-20
+
+  - slug: confidential-computing
+    name: Confidential computing
+    category: Emerging technologies
+    summary: Confidential computing protects data while it is being processed by running workloads inside hardware-based trusted execution environments that even the host operator cannot inspect.
+    details:
+      layer: emerging
+      what_it_does: Uses processor features to create encrypted, isolated memory regions or confidential virtual machines, combined with remote attestation that proves to the data owner what code is running.
+      why_it_matters: Encryption traditionally protects data at rest and in transit, but data must be decrypted to be used. Confidential computing narrows that gap, which matters for regulated data, multi-party analytics and protecting AI models in shared clouds.
+      role_in_it_sector: Major processor and accelerator families and cloud providers offer confidential virtual machines and containers; the Confidential Computing Consortium promotes open projects and common definitions.
+      maturity: Early mainstream. Products are generally available, but attestation tooling, performance overheads and developer experience are still maturing, and researchers continue to find side-channel issues.
+      related_systems:
+        - Processors and GPU accelerators with TEE support
+        - Trusted Platform Modules and attestation services
+        - Key management services
+      risks_and_open_questions:
+        - Side-channel and firmware vulnerabilities in TEE implementations
+        - Complexity of verifying attestation correctly
+        - Trust in the hardware vendor's root of trust
+      defensive_practices:
+        - Release keys only after verifying attestation evidence
+        - Keep processor microcode and firmware current
+        - Combine with conventional access control and monitoring
+      standards_and_resources:
+        - Confidential Computing Consortium publications
+        - IETF RFC 9334 (Remote ATtestation procedureS architecture)
+        - NIST SP 800-193 (platform firmware resiliency)
+    sources: [confidential-computing-consortium, ietf-rfc, nist-sp-800-193]
+    related:
+      - component:processors-cpus
+      - component:gpu-accelerators
+      - component:trusted-platform-modules
+      - component:hypervisors-virtualization
+      - "PROTECTED_BY control:key-management"
+      - threat:firmware-and-hardware-threats
+      - technology:sovereign-cloud
+      - org:linux-foundation
+    last_verified: 2026-12-20
+
+  - slug: generative-ai
+    name: Generative AI
+    category: Emerging technologies
+    summary: Generative AI models create text, code, images and other content from prompts. They are reshaping software development, customer service and knowledge work, and introduce new risks.
+    details:
+      layer: emerging
+      what_it_does: Large models trained on broad datasets predict and generate content. Applications combine them with retrieval, tools and guardrails to answer questions, draft documents, write code and summarise information.
+      why_it_matters: Generative AI is driving very large investments in data centers, accelerators and power, and is being embedded into IT products and operations, including security operations and software engineering.
+      role_in_it_sector: Drives demand for AI infrastructure (accelerators, interconnects, power and cooling), creates new software categories and changes how IT work is done.
+      maturity: Rapidly evolving and widely deployed, with significant open questions about reliability, evaluation, security and governance. Capabilities and costs change quickly.
+      related_systems:
+        - AI training clusters and model serving
+        - Vector databases and retrieval pipelines
+        - AI evaluation and governance tooling
+      risks_and_open_questions:
+        - Fabricated or inaccurate outputs presented confidently
+        - Prompt injection and leakage of sensitive data
+        - Use by adversaries to scale phishing and social engineering
+        - Intellectual property, privacy and regulatory uncertainty
+        - Energy and water demand of large-scale infrastructure
+      defensive_practices:
+        - Apply NIST AI RMF and the Generative AI Profile to identify and manage risks
+        - Restrict sensitive data in prompts and enforce access control in retrieval
+        - Keep humans accountable for consequential decisions
+        - Test applications against the OWASP Top 10 for LLM Applications
+      standards_and_resources:
+        - NIST AI 600-1 (Generative AI Profile)
+        - NIST SP 800-218A
+        - NIST AI 100-2 E2025
+        - OWASP Gen AI Security Project
+    sources: [nist-ai-600-1, nist-sp-800-218a, nist-ai-100-2, owasp-genai]
+    related:
+      - component:model-serving
+      - component:ai-training-clusters
+      - component:vector-databases
+      - component:ai-evaluation-and-governance-tooling
+      - technology:ai-agents
+      - threat:ai-system-threats
+      - threat:phishing-and-social-engineering
+      - "GUIDED_BY regulation:nist-ai-rmf"
+      - "REGULATED_BY regulation:eu-ai-act"
+      - segment:ai-infrastructure
+    last_verified: 2026-12-20
+
+  - slug: ai-agents
+    name: AI agents
+    category: Emerging technologies
+    summary: AI agents are systems in which an AI model plans and takes actions, such as calling tools, running code or changing records, to achieve a goal with limited human involvement.
+    details:
+      layer: emerging
+      what_it_does: Combines a language model with tools, memory and an orchestration loop so it can break down tasks, call APIs, read results and decide next steps.
+      why_it_matters: Agents can automate multi-step IT and business work, but giving software autonomy to act raises the stakes of errors, manipulation and over-broad permissions.
+      role_in_it_sector: Being trialled for software engineering, IT operations, customer support and security operations; also creates new identity and authorisation questions for non-human actors.
+      maturity: Early. Frameworks and protocols for tool use are evolving quickly and best practices for evaluation, oversight and security are still forming.
+      related_systems:
+        - Model serving and APIs
+        - Identity and access management for workload identities
+        - Logging and observability
+      risks_and_open_questions:
+        - Prompt injection from untrusted content leading to unintended actions
+        - Excessive permissions granted to agents
+        - Difficulty auditing and reproducing agent decisions
+        - Accountability for actions taken by agents
+      defensive_practices:
+        - Grant agents least-privilege, scoped and time-limited credentials
+        - Require human approval for high-impact or irreversible actions
+        - Log every tool call and decision for review
+        - Treat all retrieved content and tool output as untrusted input
+      standards_and_resources:
+        - NIST AI 600-1 (Generative AI Profile)
+        - NIST AI 100-2 E2025 (includes attacks on agentic systems)
+        - OWASP Gen AI Security Project
+    sources: [nist-ai-600-1, nist-ai-100-2, owasp-genai]
+    related:
+      - technology:generative-ai
+      - component:model-serving
+      - component:identity-and-access-management
+      - component:application-programming-interfaces
+      - threat:ai-system-threats
+      - "PROTECTED_BY control:least-privilege"
+      - control:centralized-logging
+    last_verified: 2026-12-20
+
+  - slug: chiplets
+    name: Chiplets
+    category: Emerging technologies
+    summary: Chiplets are small dies that are combined inside one package to act as a single chip, letting designers mix process technologies and improve manufacturing yield.
+    details:
+      layer: emerging
+      what_it_does: Splits a large system-on-chip into separate functional dies, such as compute, I/O and memory, which are connected through high-density die-to-die interfaces using advanced packaging.
+      why_it_matters: Very large monolithic dies are costly and yield poorly. Chiplets allow reuse, faster product variants and combining leading-edge and mature process nodes.
+      role_in_it_sector: Used in high-end server processors and AI accelerators; open interconnect standards such as UCIe aim to enable an ecosystem in which chiplets from different suppliers can be combined.
+      maturity: In production within single-vendor products; a multi-vendor open chiplet marketplace is still emerging. The UCIe Consortium has published successive specifications (1.0 through 3.0).
+      related_systems:
+        - Advanced packaging
+        - Semiconductor IP cores
+        - High-bandwidth memory
+      risks_and_open_questions:
+        - Testing and known-good-die assurance across suppliers
+        - Trust and security between dies from different sources
+        - Thermal and power density challenges
+      defensive_practices:
+        - Extend supply chain risk management to individual die suppliers
+        - Use authentication and integrity features of die-to-die standards where available
+      standards_and_resources:
+        - UCIe specifications
+        - JEDEC HBM standards
+    sources: [ucie, nist-chips]
+    related:
+      - component:advanced-packaging
+      - component:logic-chips
+      - component:semiconductor-ip-cores
+      - component:gpu-accelerators
+      - facility:assembly-and-test-facility
+      - "PROTECTED_BY control:supply-chain-risk-management"
+      - segment:semiconductors
+    last_verified: 2026-12-20
+
+  - slug: silicon-photonics
+    name: Silicon photonics
+    category: Emerging technologies
+    summary: Silicon photonics builds optical components on silicon chips so data can move as light, offering higher bandwidth and lower power than electrical links over distance.
+    details:
+      layer: emerging
+      what_it_does: Integrates modulators, waveguides and detectors on silicon, used in optical transceivers and, increasingly, in co-packaged optics placed next to switch or accelerator chips.
+      why_it_matters: Moving data between servers and accelerators consumes significant power. Optical links can help AI clusters and data center networks scale bandwidth within power limits.
+      role_in_it_sector: Widely used in pluggable data center transceivers; co-packaged optics and optical interconnects for accelerators are in development and early deployment.
+      maturity: Mature for pluggable transceivers; emerging for co-packaged optics, where manufacturing, serviceability and reliability are still being proven.
+      related_systems:
+        - High-speed interconnects
+        - Network switches
+        - AI training clusters
+      risks_and_open_questions:
+        - Serviceability when optics are packaged with expensive chips
+        - Laser reliability and supply
+        - Standardisation across vendors
+      defensive_practices:
+        - Track optical component suppliers within hardware supply chain risk programmes
+        - Monitor link health telemetry to detect degrading components
+      standards_and_resources:
+        - Optical Internetworking Forum (OIF) implementation agreements
+        - IEEE 802.3 Ethernet optical physical layer standards
+    sources: [applied-insight-editorial, doe-data-centers]
+    related:
+      - component:high-speed-interconnects
+      - component:network-switches-routers
+      - component:ai-training-clusters
+      - component:advanced-packaging
+      - org:ieee
+      - segment:semiconductors
+    last_verified: 2026-12-20
+
+  - slug: software-defined-networking
+    name: Software-defined networking (SDN)
+    category: Emerging technologies
+    summary: Software-defined networking separates the control of a network from the devices that forward traffic, so networks can be programmed and managed centrally through software.
+    details:
+      layer: emerging
+      what_it_does: Moves routing and policy decisions to software controllers that program forwarding devices through APIs, enabling automation, virtual networks and fine-grained policy.
+      why_it_matters: Cloud data centers, wide-area networks (SD-WAN) and telecom networks rely on programmability to provision quickly and apply consistent security policy.
+      role_in_it_sector: Underlies cloud virtual networks, data center fabrics, SD-WAN and network function virtualization; closely linked to intent-based networking and network automation.
+      maturity: Widely adopted in cloud and data center networks; enterprise and telecom adoption continues. It is included here because its role in zero trust and automation continues to expand.
+      related_systems:
+        - Network switches and routers
+        - Hypervisors and cloud virtual networks
+        - Secure access service edge
+      risks_and_open_questions:
+        - Controllers become high-value targets and single points of failure
+        - Automation can propagate errors network-wide quickly
+      defensive_practices:
+        - Protect controller access with strong authentication and segmentation
+        - Validate and stage configuration changes with automated rollback
+        - Log and monitor all controller changes
+      standards_and_resources:
+        - IETF RFC 7426 (SDN layers and architecture terminology)
+        - NIST SP 800-215 (Guide to a Secure Enterprise Network Landscape)
+    sources: [ietf-rfc, nist-sp-800-215]
+    related:
+      - component:network-switches-routers
+      - component:hypervisors-virtualization
+      - technology:secure-access-service-edge
+      - threat:faulty-updates-and-change-failures
+      - "PROTECTED_BY control:change-management-control"
+      - control:network-segmentation
+    last_verified: 2026-12-20
+
+  - slug: secure-access-service-edge
+    name: Secure access service edge (SASE)
+    category: Emerging technologies
+    summary: SASE delivers networking and security functions, such as secure web gateways, zero trust access and SD-WAN, as a cloud service close to users wherever they work.
+    details:
+      layer: emerging
+      what_it_does: Converges SD-WAN with cloud-delivered security services, including secure web gateway, cloud access security broker, firewall as a service and zero trust network access, under a common policy.
+      why_it_matters: With users, applications and data spread across homes, offices and clouds, routing all traffic through a central data center perimeter is slow and leaves gaps.
+      role_in_it_sector: A common way enterprises implement parts of zero trust and replace legacy VPNs; offered by networking and security providers.
+      maturity: Growing adoption. SASE is an industry architecture concept rather than a single formal standard, and offerings differ in scope; NIST SP 800-215 discusses it among enterprise network security approaches.
+      related_systems:
+        - Zero trust architecture
+        - Identity and access management
+        - Software-defined networking
+      risks_and_open_questions:
+        - Dependence on a single cloud security provider (concentration and outage risk)
+        - Inspection of encrypted traffic and privacy implications
+        - Vendor-specific policy models that limit portability
+      defensive_practices:
+        - Plan for provider outages with documented fallback access paths
+        - Integrate with enterprise identity and device signals
+        - Review policy and logs regularly
+      standards_and_resources:
+        - NIST SP 800-215
+        - NIST SP 800-207 (zero trust)
+        - CISA Zero Trust Maturity Model
+    sources: [nist-sp-800-215, nist-sp-800-207, cisa-zero-trust]
+    related:
+      - component:zero-trust-architecture
+      - component:identity-and-access-management
+      - technology:software-defined-networking
+      - "PROTECTED_BY control:zero-trust-access"
+      - threat:third-party-service-outages
+      - guidance:concentration-risk
+      - "GUIDED_BY regulation:nist-sp-800-207"
+    last_verified: 2026-12-20
+
+  - slug: passkeys
+    name: Passkeys
+    category: Emerging technologies
+    summary: Passkeys replace passwords with cryptographic credentials stored on a device or security key and unlocked with a biometric, PIN or pattern. They resist phishing by design.
+    details:
+      layer: emerging
+      what_it_does: Creates a unique public-private key pair for each website or app. The private key stays on the user's device or is synchronised through a credential manager; sign-in proves possession of the key, which is bound to the legitimate site.
+      why_it_matters: Stolen and phished passwords are among the most common causes of breaches. Because a passkey only works with the site it was created for, it cannot be phished in the usual way.
+      role_in_it_sector: Supported by major operating systems, browsers and credential managers, and increasingly offered by online services and enterprise identity providers. NIST SP 800-63-4 recognises syncable authenticators under defined conditions.
+      maturity: Growing adoption. Standards are mature, but account recovery, cross-ecosystem portability and enterprise management are still evolving.
+      related_systems:
+        - Identity and access management
+        - W3C WebAuthn and FIDO2 authenticators
+        - Hardware security keys and TPMs
+      risks_and_open_questions:
+        - Account recovery processes can reintroduce weaker methods
+        - Security of the cloud accounts that synchronise passkeys
+        - User understanding and consistency across platforms
+      defensive_practices:
+        - Prioritise phishing-resistant authentication for administrators and high-risk users
+        - Strengthen recovery and help-desk verification processes
+        - Retire weaker fallback methods over time
+      standards_and_resources:
+        - W3C Web Authentication (WebAuthn)
+        - FIDO Alliance specifications (FIDO2, CTAP)
+        - NIST SP 800-63-4
+    sources: [fido-passkeys, w3c-webauthn, nist-sp-800-63-4]
+    related:
+      - component:identity-and-access-management
+      - component:trusted-platform-modules
+      - threat:phishing-and-social-engineering
+      - threat:credential-abuse
+      - "PROTECTED_BY control:multi-factor-authentication"
+      - org:w3c
+    last_verified: 2026-12-20
+
+  - slug: memory-safe-languages
+    name: Memory-safe programming languages
+    category: Emerging technologies
+    summary: Memory-safe languages prevent whole classes of bugs, such as buffer overflows and use-after-free errors, that have historically caused a large share of serious vulnerabilities.
+    details:
+      layer: emerging
+      what_it_does: Languages such as Rust, Go, Java, C#, Python and Swift manage memory automatically or check it at compile time, preventing programs from reading or writing memory they should not.
+      why_it_matters: Memory-safety errors in C and C++ code have long been a leading root cause of exploitable vulnerabilities. CISA and international partners urge software makers to publish memory-safety roadmaps as part of Secure by Design.
+      role_in_it_sector: Being adopted in operating system kernels, browsers, cloud infrastructure and security-critical components; new code is increasingly written in memory-safe languages while legacy code is hardened.
+      maturity: The languages are mature, but migrating large existing C and C++ codebases is a long-term effort. "Emerging" here refers to the industry-wide shift rather than the languages themselves.
+      related_systems:
+        - Secure software development lifecycle
+        - Firmware and operating systems
+        - Open-source dependencies
+      risks_and_open_questions:
+        - Cost and time of rewriting legacy code
+        - Unsafe code blocks and foreign-function interfaces can reintroduce risk
+        - Developer training needs
+      defensive_practices:
+        - Write new components in memory-safe languages where feasible
+        - Publish and follow a memory-safety roadmap
+        - Apply hardening and fuzzing to remaining C and C++ code
+      standards_and_resources:
+        - CISA and partners, The Case for Memory Safe Roadmaps (December 2023)
+        - CISA Secure by Design
+        - NIST SP 800-218 (SSDF)
+    sources: [cisa-memory-safe-roadmaps, cisa-secure-by-design, nist-ssdf]
+    related:
+      - component:open-source-dependencies
+      - component:firmware-uefi
+      - threat:unpatched-vulnerabilities
+      - "PROTECTED_BY control:secure-software-development"
+      - "GUIDED_BY regulation:cisa-secure-by-design"
+      - "GUIDED_BY regulation:nist-sp-800-218"
+      - incident:heartbleed-2014
+      - segment:software-engineering
+    last_verified: 2026-12-20
+
+  - slug: digital-twins
+    name: Digital twins
+    category: Emerging technologies
+    summary: A digital twin is a virtual model of a physical system, process or network that is kept in sync with real-world data so it can be monitored, analysed and simulated.
+    details:
+      layer: emerging
+      what_it_does: Combines models, sensor and operational data and simulation to mirror the state of an asset, such as a data center, factory, network or city system, and to test changes before applying them.
+      why_it_matters: Twins can help operators plan capacity, predict failures and rehearse incidents safely. In IT they are used for data center thermal and power modelling and network change validation.
+      role_in_it_sector: Supplied as software platforms by IT companies and increasingly applied to IT infrastructure itself, such as data center and network twins.
+      maturity: Emerging. The term covers a wide range of fidelity, and interoperability standards are still developing. NIST IR 8356 (February 2025) discusses security and trust considerations.
+      related_systems:
+        - Observability and telemetry pipelines
+        - Simulation and AI models
+        - Configuration management databases
+      risks_and_open_questions:
+        - A twin aggregates detailed operational data that could aid an attacker
+        - Model accuracy and drift from the real system
+        - Integration links between twin and real system may create new attack paths
+      defensive_practices:
+        - Classify and protect twin data as sensitive operational information
+        - Make write-back from twin to live systems tightly controlled and reviewed
+        - Validate models against real-world behaviour regularly
+      standards_and_resources:
+        - NIST IR 8356 (Security and Trust Considerations for Digital Twin Technology)
+        - ISO 23247 (digital twin framework for manufacturing)
+    sources: [nist-ir-8356, applied-insight-editorial]
+    related:
+      - component:observability-tooling
+      - component:configuration-management-database
+      - facility:hyperscale-data-center
+      - "PROTECTED_BY control:data-classification"
+      - reliability:capacity-planning
+      - sector:critical-manufacturing
+    last_verified: 2026-12-20
+
+  - slug: liquid-cooling
+    name: Liquid cooling
+    category: Emerging technologies
+    summary: Liquid cooling removes heat from servers using fluids rather than air, which is becoming necessary for dense AI accelerator racks.
+    details:
+      layer: emerging
+      what_it_does: Uses direct-to-chip cold plates, rear-door heat exchangers or immersion in dielectric fluids to carry heat away from processors and accelerators far more efficiently than air.
+      why_it_matters: Accelerator racks can draw much more power than traditional racks, exceeding what air cooling can practically remove. Liquid cooling can also improve energy efficiency and enable heat reuse.
+      role_in_it_sector: Being designed into new AI compute facilities and retrofitted into existing data centers; requires changes in facility plumbing, operations and skills.
+      maturity: Long used in high-performance computing; rapidly scaling in mainstream data centers. Standards and operating practices are still settling, particularly for immersion.
+      related_systems:
+        - GPU accelerators and AI training clusters
+        - Data center mechanical systems and water supply
+        - Facility monitoring and building management systems
+      risks_and_open_questions:
+        - Leaks and fluid handling risks near electronics
+        - Water consumption and local resource impacts, depending on design
+        - Supply of specialised components and skilled technicians
+        - Environmental questions about some dielectric fluids
+      defensive_practices:
+        - Monitor coolant flow, pressure, temperature and leaks with alarms
+        - Include cooling systems in resilience testing and maintenance planning
+        - Secure building management and cooling control networks
+      standards_and_resources:
+        - ASHRAE TC 9.9 datacom guidelines (including liquid cooling guidance)
+        - Open Compute Project advanced cooling work
+        - U.S. Department of Energy data center resources
+    sources: [doe-data-centers, applied-insight-editorial]
+    related:
+      - component:gpu-accelerators
+      - component:ai-training-clusters
+      - facility:ai-compute-facility
+      - facility:hyperscale-data-center
+      - material:cooling-water
+      - material:electricity
+      - guidance:emergency-power-and-cooling
+      - guidance:environmental-monitoring
+    last_verified: 2026-12-20
+
+  - slug: sovereign-cloud
+    name: Sovereign cloud
+    category: Emerging technologies
+    summary: Sovereign cloud refers to cloud services designed so that data, operations and legal control stay within a particular jurisdiction, responding to data-protection and national-security requirements.
+    details:
+      layer: emerging
+      what_it_does: Combines data residency, local operations staff, jurisdiction-specific legal arrangements, customer-controlled encryption keys and sometimes independent local operators to limit foreign access to data and dependence on foreign providers.
+      why_it_matters: Governments and regulated industries increasingly require assurance about where data is stored, who can access it and which laws apply, including concerns about extraterritorial legal access.
+      role_in_it_sector: Offered by global cloud providers through dedicated regions or partnerships, and by national providers. Relevant to public sector, defence, healthcare and financial services.
+      maturity: Emerging and loosely defined. There is no single agreed definition, and certification schemes and requirements vary by country and region.
+      related_systems:
+        - Cloud regions and data residency controls
+        - Confidential computing and customer-managed keys
+        - Government cloud authorisation programmes such as FedRAMP
+      risks_and_open_questions:
+        - Ambiguous marketing claims versus verifiable controls
+        - Feature gaps and higher cost compared with global regions
+        - Fragmentation of the global cloud market
+      defensive_practices:
+        - Define concrete requirements for residency, access, keys and operations rather than relying on labels
+        - Verify claims through audits, contracts and technical controls
+        - Plan for portability and exit
+      standards_and_resources:
+        - NIST SP 800-145 (cloud definitions)
+        - FedRAMP (U.S. federal cloud authorisation)
+        - EU legislation published on EUR-Lex, such as the GDPR and the Data Act
+    sources: [nist-sp-800-145, fedramp, eur-lex]
+    related:
+      - ontology:data-residency
+      - ontology:region
+      - technology:confidential-computing
+      - "PROTECTED_BY control:key-management"
+      - guidance:cloud-exit-planning
+      - "GUIDED_BY regulation:fedramp"
+      - segment:cloud-computing
+    last_verified: 2026-12-20
+
+  - slug: neuromorphic-computing
+    name: Neuromorphic computing
+    category: Emerging technologies
+    summary: Neuromorphic computing builds hardware inspired by the brain, using networks of artificial neurons that communicate with spikes, aiming for very energy-efficient AI and sensing.
+    details:
+      layer: emerging
+      what_it_does: Uses chips with many simple processing elements and co-located memory that process information asynchronously as events (spikes), rather than in clocked, sequential steps.
+      why_it_matters: AI workloads consume large amounts of energy. Neuromorphic approaches may offer much lower power for certain tasks such as sensing, pattern recognition and edge inference.
+      role_in_it_sector: Mostly research prototypes from universities, national laboratories and chip companies; limited commercial use.
+      maturity: Research stage. Programming models, tools and benchmarks are immature, and it is unclear which applications will justify adoption over conventional accelerators.
+      related_systems:
+        - Edge computing devices
+        - AI accelerators
+        - Event-based sensors
+      risks_and_open_questions:
+        - Lack of mature software ecosystems and standards
+        - Uncertain advantage over continually improving conventional hardware
+        - Security properties largely unexplored
+      defensive_practices:
+        - Treat early deployments as experimental and isolate them from production systems
+        - Apply standard hardware supply chain and firmware practices
+      standards_and_resources:
+        - Peer-reviewed research literature (searchable through OpenAlex)
+    sources: [applied-insight-editorial, openalex]
+    related:
+      - component:gpu-accelerators
+      - technology:edge-computing
+      - segment:ai-infrastructure
+      - segment:semiconductors
+    last_verified: 2026-12-20

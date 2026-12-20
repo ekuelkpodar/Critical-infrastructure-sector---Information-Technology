@@ -1,0 +1,357 @@
+table: service_blueprints
+# FICTIONAL, vendor-neutral reference architectures for teaching. They do not describe any real
+# organization's systems, contain no real hostnames, addresses or configurations, and are simplified
+# on purpose. Diagram tiers: client / edge / network / application / data / platform / identity / external.
+items:
+  - slug: web-request-path
+    name: Web request path
+    category: Application delivery
+    classification: public_educational
+    summary: What happens between a user typing a web address and a page appearing, from name resolution and encrypted connection setup through a content delivery network, load balancer, application servers and database.
+    details:
+      purpose: Show the chain of shared services a single web request relies on, so learners can see where failures and attacks can occur and which layers provide resilience.
+      how_it_works: "The browser resolves the site's name through DNS, opens a TLS connection to a nearby content delivery network edge, and the edge serves cached content or forwards the request to an origin load balancer. A web application firewall filters malicious requests. The load balancer spreads requests across application servers in two availability zones, which read from a cache and a primary database with a replica."
+      failure_modes: [DNS provider outage makes the site unreachable even though servers are healthy, Expired or misissued TLS certificate causes browsers to block the site, Content delivery network configuration error affects many sites at once, Application release with a defect increases errors across all servers, Database primary failure interrupts writes until failover completes, Traffic floods exhaust capacity at the edge or origin]
+      resilience_patterns: [Use more than one authoritative DNS provider for critical names, Automate certificate renewal and monitor expiry, Serve cached or static content when the origin is unavailable, Spread application servers across availability zones behind health-checked load balancers, Use staged rollouts with automatic rollback, Replicate the database and test failover]
+      security_controls: [TLS everywhere with modern configuration, Web application firewall and rate limiting, DNS registrar lock and multifactor authentication on registrar accounts, Least-privilege database credentials held in a secrets manager, Centralized logging of edge, application and database events]
+      learning_points: [A web request depends on several independent providers, A healthy server is useless if users cannot resolve or reach it, Caching at the edge provides both performance and graceful degradation, Most outages begin with a change rather than a hardware failure]
+    diagram:
+      nodes:
+        - {id: user, label: User browser, tier: client}
+        - {id: dns, label: DNS resolver and authoritative servers, tier: network}
+        - {id: cdn, label: Content delivery network edge, tier: edge}
+        - {id: waf, label: Web application firewall, tier: edge}
+        - {id: lb, label: Origin load balancer, tier: network}
+        - {id: app-a, label: Application servers (zone A), tier: application}
+        - {id: app-b, label: Application servers (zone B), tier: application}
+        - {id: cache, label: In-memory cache, tier: data}
+        - {id: db-primary, label: Primary database, tier: data}
+        - {id: db-replica, label: Database replica, tier: data}
+        - {id: ca, label: Certificate authority, tier: external}
+      edges:
+        - {from: user, to: dns, label: "resolve site name"}
+        - {from: user, to: cdn, label: "HTTPS request"}
+        - {from: ca, to: cdn, label: "issues TLS certificate"}
+        - {from: cdn, to: waf, label: "cache miss forwarded"}
+        - {from: waf, to: lb, label: "filtered request"}
+        - {from: lb, to: app-a, label: "route request"}
+        - {from: lb, to: app-b, label: "route request"}
+        - {from: app-a, to: cache, label: "read cached data"}
+        - {from: app-b, to: cache, label: "read cached data"}
+        - {from: app-a, to: db-primary, label: "read and write"}
+        - {from: app-b, to: db-primary, label: "read and write"}
+        - {from: db-primary, to: db-replica, label: "replicate"}
+      flows:
+        - {name: Normal request, description: "A request for dynamic content passes through every layer and returns a page built from cached and database data.", steps: [user, dns, cdn, waf, lb, app-a, cache, db-primary]}
+        - {name: Cached response, description: "Static content is served directly from the edge without reaching the origin, which keeps working even if the origin is degraded.", steps: [user, dns, cdn]}
+        - {name: Zone A unavailable, description: "Health checks remove zone A servers and the load balancer sends traffic to zone B; if the primary database is lost, the replica is promoted.", steps: [user, dns, cdn, waf, lb, app-b, db-replica]}
+    sources: [ietf-rfc, sre-book, owasp, applied-insight-editorial]
+    related: ["component:domain-name-system", "component:content-delivery-networks", "component:public-key-infrastructure", "component:relational-databases", "component:caching-layers", "reliability:redundancy-and-failover", "reliability:graceful-degradation", "reliability:staged-rollouts", "PROTECTED_BY control:encryption-in-transit", "PROTECTED_BY control:api-security", "PROTECTED_BY control:dns-security", "threat:denial-of-service", "threat:routing-and-dns-hijacking", "course:how-the-internet-works"]
+    last_verified: 2026-12-20
+
+  - slug: cloud-native-platform
+    name: Cloud-native application platform
+    category: Cloud platform
+    classification: public_educational
+    summary: A fictional container platform spanning two regions, showing how an API gateway, container orchestration, managed data services, identity and observability fit together, and how traffic moves when a region fails.
+    details:
+      purpose: Illustrate the building blocks of a modern cloud-native platform and the difference between zone-level and region-level resilience.
+      how_it_works: "A global traffic manager directs users to an API gateway in the healthy region closest to them. The gateway authenticates requests and routes them to microservices running in containers on a Kubernetes cluster. Services use managed databases and object storage replicated to a second region. A shared cloud identity service controls who and what can access resources, and an observability stack collects metrics, logs and traces."
+      failure_modes: [A region-wide control plane problem prevents scaling or deploying new containers, A misconfigured identity policy grants excessive access or blocks legitimate services, A faulty configuration pushed to all clusters at once breaks every region, Asynchronous replication lag means recent data is missing after failover, Exposed object storage leaks data, Shared dependencies such as identity or DNS fail in both regions simultaneously]
+      resilience_patterns: [Run active capacity in two regions with tested failover, Keep a static fallback configuration so the data plane continues if the control plane is impaired, Roll out configuration region by region, Define recovery point objectives that match replication design, Rehearse region evacuation regularly]
+      security_controls: [Workload identities instead of long-lived keys, Least-privilege policies managed as code and reviewed, Cloud security posture management for misconfiguration, Network policies limiting service-to-service traffic, Signed container images verified at admission, Encryption at rest with separately managed keys]
+      learning_points: [Availability zones protect against facility failures but not region-wide or global configuration failures, Control planes and identity are shared dependencies that need their own resilience plans, Policy as code makes cloud configuration reviewable and testable]
+    diagram:
+      nodes:
+        - {id: client, label: Client applications, tier: client}
+        - {id: gtm, label: Global traffic manager, tier: network}
+        - {id: gw-a, label: API gateway (region A), tier: edge}
+        - {id: gw-b, label: API gateway (region B), tier: edge}
+        - {id: k8s-a, label: Container cluster (region A), tier: platform}
+        - {id: k8s-b, label: Container cluster (region B), tier: platform}
+        - {id: db-a, label: Managed database (region A), tier: data}
+        - {id: db-b, label: Managed database (region B), tier: data}
+        - {id: objects, label: Replicated object storage, tier: data}
+        - {id: iam, label: Cloud identity and access service, tier: identity}
+        - {id: obs, label: Observability stack, tier: platform}
+      edges:
+        - {from: client, to: gtm, label: "request"}
+        - {from: gtm, to: gw-a, label: "route to healthy region"}
+        - {from: gtm, to: gw-b, label: "route to healthy region"}
+        - {from: gw-a, to: k8s-a, label: "authenticated API call"}
+        - {from: gw-b, to: k8s-b, label: "authenticated API call"}
+        - {from: k8s-a, to: db-a, label: "read and write"}
+        - {from: k8s-b, to: db-b, label: "read and write"}
+        - {from: db-a, to: db-b, label: "cross-region replication"}
+        - {from: k8s-a, to: objects, label: "store files"}
+        - {from: k8s-b, to: objects, label: "store files"}
+        - {from: iam, to: gw-a, label: "token validation"}
+        - {from: iam, to: gw-b, label: "token validation"}
+        - {from: iam, to: k8s-a, label: "workload identity"}
+        - {from: iam, to: k8s-b, label: "workload identity"}
+        - {from: k8s-a, to: obs, label: "metrics, logs, traces"}
+        - {from: k8s-b, to: obs, label: "metrics, logs, traces"}
+      flows:
+        - {name: Normal request, description: "A client request is routed to region A, authenticated at the gateway and served by containers using the regional database.", steps: [client, gtm, gw-a, k8s-a, db-a]}
+        - {name: Failover when region A is unavailable, description: "Health checks fail for region A, the traffic manager sends users to region B, which serves from its replicated database; data written just before the failure may be missing if replication was behind.", steps: [client, gtm, gw-b, k8s-b, db-b]}
+        - {name: Workload authentication, description: "A service in the cluster obtains a short-lived identity from the identity service before writing to object storage, avoiding stored keys.", steps: [iam, k8s-a, objects]}
+    sources: [nist-sp-800-145, nist-sp-500-292, csa-ccm, sre-book, applied-insight-editorial]
+    related: ["segment:cloud-computing", "component:kubernetes", "component:containers", "component:object-storage", "component:microservices", "component:infrastructure-as-code", "ontology:region", "ontology:availability-zone", "reliability:multi-region-architecture", "reliability:redundancy-and-failover", "PROTECTED_BY control:cloud-security-posture-management", "PROTECTED_BY control:least-privilege", "PROTECTED_BY control:secrets-management", "threat:cloud-misconfiguration", "threat:third-party-service-outages", "guidance:concentration-risk"]
+    last_verified: 2026-12-20
+
+  - slug: identity-federation
+    name: Identity federation and single sign-on
+    category: Identity and access
+    classification: public_educational
+    summary: How a central identity provider authenticates users with phishing-resistant multifactor authentication and issues signed tokens that many applications trust, and what happens when the identity provider is unavailable or its signing keys are at risk.
+    details:
+      purpose: Show why identity has become the control plane of modern IT and why identity providers and their signing keys need exceptional protection and contingency plans.
+      how_it_works: "A user opens an application, which redirects them to the organization's identity provider. The identity provider checks the user's credentials and a phishing-resistant authenticator, evaluates device posture and policy, and issues a signed token or assertion. The application validates the signature using the identity provider's published public key and grants a session. A directory supplies user attributes, and provisioning keeps accounts in software-as-a-service applications in step with the directory."
+      failure_modes: [Identity provider outage prevents users from signing in to every federated application, Theft or misuse of a token signing key allows forged tokens to be accepted, Overly long session lifetimes let stolen session tokens be reused, Stale accounts remain active after people leave, Misconfigured trust relationships accept tokens from the wrong issuer]
+      resilience_patterns: [Deploy the identity provider with redundancy across zones or regions, Maintain documented break-glass accounts that are stored offline and monitored, Keep critical incident communication tools usable without the primary identity provider, Plan key rotation and emergency revocation]
+      security_controls: [Phishing-resistant multifactor authentication, Signing keys held in hardware security modules with strict access, Short token lifetimes and continuous access evaluation, Automated deprovisioning tied to human resources events, Monitoring for anomalous sign-ins and token use]
+      learning_points: [Federation concentrates trust, so it concentrates both protection and risk, Signing keys are among the most valuable secrets an organization holds, Zero trust depends on strong, well-governed identity]
+    diagram:
+      nodes:
+        - {id: user, label: User and device, tier: client}
+        - {id: app, label: Web application, tier: application}
+        - {id: saas, label: Software-as-a-service application, tier: external}
+        - {id: idp, label: Identity provider, tier: identity}
+        - {id: mfa, label: Phishing-resistant authenticator, tier: client}
+        - {id: directory, label: User directory, tier: identity}
+        - {id: hsm, label: Hardware security module (signing keys), tier: platform}
+        - {id: device-mgmt, label: Device management service, tier: platform}
+        - {id: siem, label: Security monitoring, tier: platform}
+      edges:
+        - {from: user, to: app, label: "open application"}
+        - {from: app, to: idp, label: "redirect for sign-in"}
+        - {from: user, to: idp, label: "authenticate"}
+        - {from: mfa, to: idp, label: "cryptographic proof"}
+        - {from: idp, to: directory, label: "look up attributes"}
+        - {from: device-mgmt, to: idp, label: "device posture"}
+        - {from: hsm, to: idp, label: "sign tokens"}
+        - {from: idp, to: app, label: "signed token"}
+        - {from: idp, to: saas, label: "signed assertion and provisioning"}
+        - {from: idp, to: siem, label: "sign-in logs"}
+      flows:
+        - {name: Normal sign-in, description: "The application redirects the user, the identity provider verifies credentials, authenticator and device posture, signs a token and returns the user to the application.", steps: [user, app, idp, mfa, device-mgmt, hsm, app]}
+        - {name: Single sign-on to SaaS, description: "An already authenticated user opens a SaaS application, which trusts a new signed assertion without a second password prompt.", steps: [user, saas, idp, hsm, saas]}
+        - {name: Suspicious sign-in investigation, description: "Sign-in logs flow to security monitoring, which flags anomalous token use for analysts to investigate and, if needed, revoke sessions.", steps: [idp, siem]}
+    sources: [nist-sp-800-207, cisa-zero-trust, nist-sp-800-53, cisa-csrb, applied-insight-editorial]
+    related: ["component:identity-and-access-management", "component:hardware-security-modules", "component:zero-trust-architecture", "ontology:cloud-identity", "technology:passkeys", "PROTECTED_BY control:multi-factor-authentication", "PROTECTED_BY control:privileged-access-management", "PROTECTED_BY control:key-management", "PROTECTED_BY control:zero-trust-access", "threat:credential-abuse", "threat:phishing-and-social-engineering", "incident:storm-0558-2023", "course:zero-trust-architecture"]
+    last_verified: 2026-12-20
+
+  - slug: data-platform-pipeline
+    name: Data platform pipeline
+    category: Data
+    classification: public_educational
+    summary: A fictional data platform that ingests events and database changes through a streaming layer into a data lake and warehouse, with governance, encryption and immutable backups.
+    details:
+      purpose: Teach how data moves from operational systems to analytics, and how replication, backup and governance protect it.
+      how_it_works: "Operational databases and applications publish change events to a streaming platform. Stream processors validate and enrich the events and land them in a data lake on object storage. Batch jobs transform curated data into a warehouse for reporting. A catalog records datasets, owners and sensitivity, a key management service encrypts data, and scheduled backups are copied to an isolated, immutable vault."
+      failure_modes: [Schema changes upstream break downstream jobs, Stream processing falls behind and dashboards show stale data, Deletion or ransomware encryption replicates into the lake, Overly broad analyst access exposes sensitive data, Loss of encryption keys makes backups unreadable]
+      resilience_patterns: [Contract schemas between producers and consumers, Allow replay of events from retained streams, Keep immutable, isolated backups and test restoration, Back up key material and access procedures separately]
+      security_controls: [Data classification and catalog with owners, Column- and row-level access controls, Encryption at rest with managed keys, Logging of queries against sensitive datasets, Immutable backup vault with separate administrative credentials]
+      learning_points: [Replication and backup solve different problems, Data governance is a resilience tool as well as a compliance tool, Recovery depends on keys and procedures as much as on data copies]
+    diagram:
+      nodes:
+        - {id: apps, label: Operational applications, tier: application}
+        - {id: oltp, label: Operational database, tier: data}
+        - {id: stream, label: Streaming platform, tier: platform}
+        - {id: processor, label: Stream processors, tier: application}
+        - {id: lake, label: Data lake on object storage, tier: data}
+        - {id: warehouse, label: Data warehouse, tier: data}
+        - {id: bi, label: Analysts and dashboards, tier: client}
+        - {id: catalog, label: Data catalog and governance, tier: platform}
+        - {id: kms, label: Key management service, tier: identity}
+        - {id: vault, label: Immutable backup vault, tier: data}
+      edges:
+        - {from: apps, to: oltp, label: "write transactions"}
+        - {from: oltp, to: stream, label: "change events"}
+        - {from: apps, to: stream, label: "application events"}
+        - {from: stream, to: processor, label: "consume events"}
+        - {from: processor, to: lake, label: "land validated data"}
+        - {from: lake, to: warehouse, label: "batch transform"}
+        - {from: warehouse, to: bi, label: "queries and reports"}
+        - {from: catalog, to: warehouse, label: "access policy"}
+        - {from: kms, to: lake, label: "encryption keys"}
+        - {from: kms, to: warehouse, label: "encryption keys"}
+        - {from: lake, to: vault, label: "scheduled backup"}
+        - {from: oltp, to: vault, label: "scheduled backup"}
+      flows:
+        - {name: Normal ingestion, description: "A transaction becomes a change event, is validated and landed in the lake, transformed into the warehouse and appears in a report.", steps: [apps, oltp, stream, processor, lake, warehouse, bi]}
+        - {name: Recovery from corruption, description: "After corrupted data is detected, a known-good copy is restored from the immutable vault, then retained events are replayed from the stream to catch up.", steps: [vault, lake, stream, processor, lake]}
+    sources: [nist-sp-800-34, cisa-stopransomware, nist-csf-2, applied-insight-editorial]
+    related: ["segment:databases", "component:stream-processing", "component:data-lakes", "component:data-warehouses", "component:backup-and-replication", "component:database-encryption", "PROTECTED_BY control:immutable-backups", "PROTECTED_BY control:data-classification", "PROTECTED_BY control:encryption-at-rest", "control:backup-restore-testing", "threat:ransomware", "threat:data-breaches", "guidance:recovery-objectives", "course:databases-and-data-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: ai-inference-service
+    name: AI inference service
+    category: AI infrastructure
+    classification: public_educational
+    summary: A fictional service that answers user requests with a machine learning model, showing the gateway, safety filtering, retrieval, model serving on accelerators, model registry and monitoring.
+    details:
+      purpose: Show how AI applications are built from familiar service components plus AI-specific ones, and where AI-specific risks and controls apply.
+      how_it_works: "Users send requests through an application to an inference gateway that authenticates callers, enforces rate limits and applies input checks. An orchestrator retrieves relevant documents from a vector database, builds the model input and sends it to model servers running on accelerator clusters. Outputs pass through output checks before returning. Models are deployed only from a registry that records provenance and evaluation results, and an evaluation and monitoring service watches quality, safety and drift."
+      failure_modes: [Accelerator capacity shortage causes queueing and timeouts, A new model version degrades quality or safety, Prompt injection through retrieved documents causes unintended behavior, Sensitive data appears in outputs, Untrusted model artifacts introduce malicious code, Runaway costs from abusive traffic]
+      resilience_patterns: [Autoscaling with queue-based load shedding and fallback to a smaller model, Staged model rollouts with evaluation gates and rollback, Capacity reservations across more than one cluster or region, Caching of frequent responses where appropriate]
+      security_controls: [Authentication and per-caller rate limits, Input and output filtering, Least-privilege tool access for AI agents with human approval for consequential actions, Model registry with signed artifacts and provenance, Logging and monitoring of prompts and outputs under privacy rules]
+      learning_points: [AI services need the same reliability and security engineering as any production service, Data retrieved at run time is an attack surface, Evaluation before and after release is a core control]
+    diagram:
+      nodes:
+        - {id: user, label: User application, tier: client}
+        - {id: gateway, label: Inference gateway, tier: edge}
+        - {id: guard-in, label: Input checks, tier: application}
+        - {id: orchestrator, label: Request orchestrator, tier: application}
+        - {id: vectordb, label: Vector database, tier: data}
+        - {id: model-a, label: Model servers (cluster A), tier: platform}
+        - {id: model-b, label: Model servers (cluster B), tier: platform}
+        - {id: guard-out, label: Output checks, tier: application}
+        - {id: registry, label: Model registry, tier: platform}
+        - {id: evals, label: Evaluation and monitoring, tier: platform}
+      edges:
+        - {from: user, to: gateway, label: "request"}
+        - {from: gateway, to: guard-in, label: "authenticated request"}
+        - {from: guard-in, to: orchestrator, label: "checked input"}
+        - {from: orchestrator, to: vectordb, label: "retrieve context"}
+        - {from: orchestrator, to: model-a, label: "model input"}
+        - {from: orchestrator, to: model-b, label: "model input"}
+        - {from: model-a, to: guard-out, label: "model output"}
+        - {from: model-b, to: guard-out, label: "model output"}
+        - {from: guard-out, to: user, label: "response"}
+        - {from: registry, to: model-a, label: "approved model version"}
+        - {from: registry, to: model-b, label: "approved model version"}
+        - {from: guard-out, to: evals, label: "quality and safety signals"}
+      flows:
+        - {name: Normal request, description: "A request is checked, enriched with retrieved context, answered by a model server and checked again before returning.", steps: [user, gateway, guard-in, orchestrator, vectordb, model-a, guard-out, user]}
+        - {name: Failover when cluster A is saturated, description: "The orchestrator sends work to cluster B when cluster A is out of capacity; if both are saturated the gateway sheds load with a clear error.", steps: [user, gateway, guard-in, orchestrator, model-b, guard-out, user]}
+        - {name: Model release, description: "A new model version passes evaluation, is recorded in the registry and rolled out to one cluster first while monitoring watches for regressions.", steps: [evals, registry, model-a, guard-out, evals]}
+    sources: [nist-ai-rmf, owasp, mitre-attack, applied-insight-editorial]
+    related: ["segment:ai-infrastructure", "component:model-serving", "component:gpu-accelerators", "component:vector-databases", "component:ai-model-supply-chain", "component:ai-evaluation-and-governance-tooling", "technology:generative-ai", "technology:ai-agents", "reliability:staged-rollouts", "reliability:capacity-planning", "threat:ai-system-threats", "PROTECTED_BY control:api-security", "GUIDED_BY regulation:nist-ai-rmf", "course:ai-infrastructure-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: email-delivery-path
+    name: Email delivery path
+    category: Communications
+    classification: public_educational
+    summary: How an email travels from sender to recipient through mail servers, DNS lookups and security checks such as SPF, DKIM and DMARC, and where phishing and business email compromise are stopped.
+    details:
+      purpose: Explain the shared infrastructure behind email and the layered checks that help receivers decide whether a message is genuine.
+      how_it_works: "The sender's mail client submits a message to the sending organization's mail server, which signs it with DKIM and looks up the recipient domain's mail exchanger records in DNS. The receiving gateway checks the sending server against the sender domain's SPF record, verifies the DKIM signature and applies the domain's DMARC policy, then scans content and links before delivering to the user's mailbox. Users report suspicious messages to a security team."
+      failure_modes: [Spoofed sender domains when SPF, DKIM and DMARC are missing or not enforced, Look-alike domains that pass authentication but deceive users, Compromised mailbox credentials used to send convincing internal messages, DNS errors that cause legitimate mail to bounce or be rejected, Mail provider outage interrupting communication]
+      resilience_patterns: [Multiple mail exchanger records and provider redundancy, Queuing and retry built into mail transfer, Alternative communication channels for incident response, Payment change verification through a separate channel]
+      security_controls: [Publish SPF, DKIM and DMARC with an enforcing policy, Gateway scanning of attachments and links, Multifactor authentication for mailboxes, External sender banners and easy reporting, Process controls for payment and banking changes]
+      learning_points: [Email authentication proves which domain sent a message, not that the message is honest, Business email compromise is often stopped by process controls rather than technology, Email relies on DNS just like the web]
+    diagram:
+      nodes:
+        - {id: sender, label: Sender mail client, tier: client}
+        - {id: out-mta, label: Sending mail server, tier: application}
+        - {id: dns, label: DNS (MX, SPF, DKIM, DMARC records), tier: network}
+        - {id: gateway, label: Receiving secure email gateway, tier: edge}
+        - {id: scanner, label: Content and link analysis, tier: application}
+        - {id: mailbox, label: Recipient mailbox service, tier: application}
+        - {id: recipient, label: Recipient, tier: client}
+        - {id: idp, label: Identity provider, tier: identity}
+        - {id: soc, label: Security team, tier: external}
+      edges:
+        - {from: sender, to: out-mta, label: "submit message"}
+        - {from: out-mta, to: dns, label: "look up MX records"}
+        - {from: out-mta, to: gateway, label: "SMTP over TLS"}
+        - {from: gateway, to: dns, label: "check SPF, DKIM key, DMARC policy"}
+        - {from: gateway, to: scanner, label: "scan content"}
+        - {from: scanner, to: mailbox, label: "deliver"}
+        - {from: idp, to: mailbox, label: "authenticate mailbox access"}
+        - {from: mailbox, to: recipient, label: "read message"}
+        - {from: recipient, to: soc, label: "report suspicious message"}
+      flows:
+        - {name: Legitimate message, description: "A signed message from an authorized server passes SPF, DKIM and DMARC, is scanned and delivered.", steps: [sender, out-mta, dns, gateway, scanner, mailbox, recipient]}
+        - {name: Spoofed message rejected, description: "A message claiming to be from a protected domain fails DMARC at the gateway and is rejected or quarantined before reaching the user.", steps: [out-mta, gateway, dns]}
+        - {name: User reports phishing, description: "A message that passed technical checks still looks suspicious; the recipient reports it and the security team investigates and removes similar messages.", steps: [mailbox, recipient, soc]}
+    sources: [ietf-rfc, cisa-cpg, applied-insight-editorial]
+    related: ["component:email-infrastructure", "component:domain-name-system", "PROTECTED_BY control:email-security", "PROTECTED_BY control:multi-factor-authentication", "control:security-awareness-training", "threat:phishing-and-social-engineering", "threat:business-email-compromise", "threat:credential-abuse", "reliability:redundancy-and-failover"]
+    last_verified: 2026-12-20
+
+  - slug: software-delivery-pipeline
+    name: Software delivery pipeline
+    category: Software engineering
+    classification: public_educational
+    summary: A fictional continuous integration and delivery pipeline from source code to production, showing dependency intake, build isolation, SBOM generation, signing, verification and staged deployment.
+    details:
+      purpose: Illustrate where software supply chain controls fit in a modern pipeline and how staged rollout limits the impact of a bad release.
+      how_it_works: "Developers push changes to a version control system, where branch protection requires review. The continuous integration system fetches dependencies through a proxy that checks them against policy, builds in isolated, ephemeral environments, runs tests and security scans, generates an SBOM and provenance, and signs the artifact. The artifact is stored in a registry. The deployment system verifies signatures and deploys first to a small canary group, then progressively to the rest of production while monitoring health."
+      failure_modes: [A compromised dependency enters the build, A stolen pipeline credential is used to publish a malicious artifact, Build environments that persist between jobs allow tampering, Unsigned or unverified artifacts reach production, A defective release is pushed to all systems at once]
+      resilience_patterns: [Staged rollouts with automated health checks and rollback, Ability to rebuild artifacts reproducibly from source, Retained previous versions for fast rollback, Pipeline itself treated as critical infrastructure with its own recovery plan]
+      security_controls: [Branch protection and mandatory code review, Dependency proxy with allow lists and vulnerability checks, Ephemeral isolated build workers, Short-lived pipeline credentials and secrets management, SBOM and provenance generation, Artifact signing and admission-time verification]
+      learning_points: [The build system is a high-value target because it is trusted by every deployment, Provenance links what runs in production back to reviewed source, Safe deployment practices protect against honest mistakes as well as attacks]
+    diagram:
+      nodes:
+        - {id: dev, label: Developer workstation, tier: client}
+        - {id: vcs, label: Version control with branch protection, tier: platform}
+        - {id: registry-pub, label: Public package registries, tier: external}
+        - {id: proxy, label: Dependency proxy and policy, tier: platform}
+        - {id: ci, label: Isolated build workers, tier: platform}
+        - {id: scan, label: Tests and security scans, tier: application}
+        - {id: signer, label: SBOM, provenance and signing, tier: identity}
+        - {id: artifacts, label: Artifact registry, tier: data}
+        - {id: cd, label: Deployment controller, tier: platform}
+        - {id: canary, label: Canary production group, tier: application}
+        - {id: prod, label: Full production, tier: application}
+      edges:
+        - {from: dev, to: vcs, label: "push reviewed change"}
+        - {from: vcs, to: ci, label: "trigger build"}
+        - {from: registry-pub, to: proxy, label: "packages"}
+        - {from: proxy, to: ci, label: "approved dependencies"}
+        - {from: ci, to: scan, label: "run tests"}
+        - {from: scan, to: signer, label: "passing build"}
+        - {from: signer, to: artifacts, label: "signed artifact and SBOM"}
+        - {from: artifacts, to: cd, label: "release candidate"}
+        - {from: cd, to: canary, label: "verify signature and deploy"}
+        - {from: canary, to: prod, label: "progressive rollout"}
+      flows:
+        - {name: Normal release, description: "A reviewed change is built from approved dependencies, tested, signed, verified and rolled out progressively.", steps: [dev, vcs, ci, scan, signer, artifacts, cd, canary, prod]}
+        - {name: Malicious dependency blocked, description: "A newly published package version fails policy at the dependency proxy and never reaches the build.", steps: [registry-pub, proxy]}
+        - {name: Bad release rolled back, description: "Health signals degrade in the canary group, so the deployment controller halts the rollout and restores the previous artifact.", steps: [artifacts, cd, canary, cd]}
+    sources: [nist-ssdf, slsa, openssf, cyclonedx, spdx, cisa-secure-by-design, applied-insight-editorial]
+    related: ["segment:software-engineering", "component:version-control", "component:ci-cd-pipelines", "component:software-bill-of-materials", "component:open-source-dependencies", "PROTECTED_BY control:secure-software-development", "PROTECTED_BY control:code-signing", "PROTECTED_BY control:dependency-management", "PROTECTED_BY control:secrets-management", "reliability:staged-rollouts", "threat:software-supply-chain-compromise", "threat:faulty-updates-and-change-failures", "GUIDED_BY regulation:nist-sp-800-218", "course:software-supply-chain-security"]
+    last_verified: 2026-12-20
+
+  - slug: dns-resolution-path
+    name: DNS resolution path
+    category: Internet infrastructure
+    classification: public_educational
+    summary: How a recursive resolver walks the DNS hierarchy from the root through top-level domain servers to authoritative servers, how DNSSEC validation works and how secondary providers keep names resolving during an outage.
+    details:
+      purpose: Make the hierarchical, delegated and cached nature of DNS visible, and show where hijacking and outages can occur.
+      how_it_works: "A device asks its configured recursive resolver for a name. If the answer is not cached, the resolver asks a root server for the top-level domain's servers, asks those servers for the domain's authoritative servers, and asks an authoritative server for the record. With DNSSEC, each step returns signatures that the resolver validates up a chain of trust anchored at the root. The answer is cached for the time-to-live set by the domain owner. The domain's registration and delegation are managed through a registrar and registry."
+      failure_modes: [Authoritative provider outage makes names unresolvable once caches expire, Registrar account takeover lets an attacker change delegation, Route hijacking redirects traffic for DNS server addresses, Expired DNSSEC signatures cause validating resolvers to fail lookups, Very long or very short time-to-live values slow recovery or increase load]
+      resilience_patterns: [Use more than one authoritative DNS provider on independent networks, Choose time-to-live values that balance agility and resilience, Monitor resolution from multiple vantage points, Automate DNSSEC signing and key rollover with alerting]
+      security_controls: [Registry and registrar locks, Multifactor authentication on registrar accounts, DNSSEC signing and validation, Route origin validation for DNS server prefixes, Encrypted DNS transport between clients and resolvers where appropriate]
+      learning_points: [DNS is hierarchical and delegated, so trust flows from the root down, Caching gives DNS resilience but also delays recovery from errors, Protecting the registrar account is as important as protecting servers]
+    diagram:
+      nodes:
+        - {id: client, label: Client device, tier: client}
+        - {id: resolver, label: Recursive resolver, tier: network}
+        - {id: root, label: Root name servers, tier: external}
+        - {id: tld, label: Top-level domain servers, tier: external}
+        - {id: auth-1, label: Authoritative DNS (provider 1), tier: network}
+        - {id: auth-2, label: Authoritative DNS (provider 2), tier: network}
+        - {id: registrar, label: Registrar account, tier: external}
+        - {id: registry, label: Domain registry, tier: external}
+        - {id: signer, label: DNSSEC signing, tier: identity}
+      edges:
+        - {from: client, to: resolver, label: "query"}
+        - {from: resolver, to: root, label: "where is the TLD?"}
+        - {from: resolver, to: tld, label: "where is the domain?"}
+        - {from: resolver, to: auth-1, label: "what is the record?"}
+        - {from: resolver, to: auth-2, label: "what is the record?"}
+        - {from: registrar, to: registry, label: "delegation and DS record"}
+        - {from: registry, to: tld, label: "publishes delegation"}
+        - {from: signer, to: auth-1, label: "signed zone"}
+        - {from: signer, to: auth-2, label: "signed zone"}
+      flows:
+        - {name: Uncached lookup with validation, description: "The resolver walks from the root to the authoritative server, validating signatures at each step, then caches the answer.", steps: [client, resolver, root, tld, auth-1, resolver, client]}
+        - {name: Provider 1 unavailable, description: "Queries to the first authoritative provider time out and the resolver retries against the second provider listed in the delegation, so the name keeps resolving.", steps: [client, resolver, tld, auth-2, resolver, client]}
+        - {name: Delegation change, description: "A legitimate change to name servers is made through the protected registrar account and published by the registry in the TLD zone.", steps: [registrar, registry, tld]}
+    sources: [ietf-rfc, icann, manrs, applied-insight-editorial]
+    related: ["segment:digital-infrastructure", "component:domain-name-system", "component:bgp-routing", "component:public-key-infrastructure", "org:icann", "PROTECTED_BY control:dns-security", "PROTECTED_BY control:routing-security", "PROTECTED_BY control:multi-factor-authentication", "reliability:redundancy-and-failover", "threat:routing-and-dns-hijacking", "threat:denial-of-service", "incident:dyn-ddos-2016", "incident:facebook-outage-2021", "course:how-the-internet-works"]
+    last_verified: 2026-12-20

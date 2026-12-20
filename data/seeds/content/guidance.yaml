@@ -1,0 +1,552 @@
+table: guidance_topics
+# Protective principles and organisational checklists for physical security, emergency
+# preparedness and resilience in IT organisations and facilities. Educational only. Checklists
+# support discussion and planning; completing one does not demonstrate compliance with any law
+# or standard. Nothing here describes how to defeat security measures.
+sources:
+  - {slug: nist-sp-800-84, name: "SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/84/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-tabletop-packages, name: CISA Tabletop Exercise Packages, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ready-business, name: Ready Business, publisher: Federal Emergency Management Agency (Ready.gov), url: "https://www.ready.gov/business", license: U.S. Government work (public domain), access_method: manual}
+  # Repeated from threats.yaml / reliability.yaml / incidents.yaml (loader upserts by slug).
+  - {slug: nist-sp-800-193, name: "SP 800-193, Platform Firmware Resiliency Guidelines", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/193/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-160v2, name: "SP 800-160 Vol. 2 Rev. 1, Developing Cyber-Resilient Systems: A Systems Security Engineering Approach", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: crowdstrike-rca-cf291, name: "External Technical Root Cause Analysis, Channel File 291 (6 August 2024)", publisher: CrowdStrike, url: "https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: aws-pir-2021-12, name: "Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region", publisher: Amazon Web Services, url: "https://aws.amazon.com/message/12721/", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: meta-pir-2021-10, name: "More details about the October 4 outage", publisher: Meta (Engineering at Meta), url: "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: fastly-pir-2021-06, name: "Summary of June 8 outage", publisher: Fastly, url: "https://www.fastly.com/blog/summary-of-june-8-outage", license: Copyrighted (summarised only), access_method: manual}
+items:
+  # ---------------------------------------------------------------- physical security
+  - slug: data-center-physical-security
+    name: Data centre physical security
+    module: physical-security
+    category: Facility protection
+    summary: Layered physical protection for data centres and equipment rooms, so that only authorised people can reach the hardware that runs digital services.
+    details:
+      principles:
+        - Use concentric layers such as perimeter, building, data hall and cage or rack
+        - Base protection on a documented risk assessment of the site
+        - Coordinate physical security with cybersecurity and operations
+        - Design so that security measures do not prevent safe evacuation
+        - Clarify physical responsibilities between colocation providers and tenants
+      checklist:
+        - Is there a current physical security risk assessment for each facility?
+        - Are perimeter, building and data hall access separately controlled?
+        - Are cameras positioned to cover entrances and critical areas, with retention defined?
+        - Are racks and cages locked, with key or badge control?
+        - Are shared responsibilities with colocation providers documented in contracts?
+        - Are physical security events reviewed by security operations?
+      training_points:
+        - Why physical access can bypass logical security controls
+        - How to challenge or report unknown people politely and safely
+        - Tailgating awareness at secure doors
+    sources: [nist-sp-800-53, uptime-institute, iso-27001]
+    related:
+      - guidance:physical-access-control
+      - guidance:environmental-monitoring
+      - facility:hyperscale-data-center
+      - facility:colocation-data-center
+      - "GUIDED_BY regulation:iso-27001"
+    last_verified: 2026-12-20
+
+  - slug: physical-access-control
+    name: Physical access control
+    module: physical-security
+    category: Access
+    summary: Granting, reviewing and removing physical access to IT facilities in line with each person's role, and keeping reliable records of who entered sensitive areas.
+    details:
+      principles:
+        - Grant physical access on the basis of need, as with logical access
+        - Use multi-factor physical authentication for the most sensitive areas
+        - Remove access promptly when roles change or people leave
+        - Keep auditable logs of entry to sensitive areas
+      checklist:
+        - Is physical access approved by a named owner for each area?
+        - Are access rights reviewed at least quarterly?
+        - Are badges deactivated on the same day a person leaves?
+        - Are high-security areas protected by two factors, such as badge and PIN or biometric?
+        - Are access logs retained and reviewed for anomalies?
+        - Are emergency exits alarmed and monitored?
+      training_points:
+        - Never lending badges or holding doors for others in secure areas
+        - Reporting lost badges immediately
+        - Procedures for escorting authorised visitors
+    sources: [nist-sp-800-53, iso-27001]
+    related:
+      - guidance:data-center-physical-security
+      - guidance:visitor-and-contractor-management
+      - control:least-privilege
+    last_verified: 2026-12-20
+
+  - slug: environmental-monitoring
+    name: Environmental monitoring
+    module: physical-security
+    category: Facility protection
+    summary: Continuous monitoring of temperature, humidity, water, smoke, power quality and airflow in IT spaces, so that environmental problems are caught before equipment fails.
+    details:
+      principles:
+        - Environmental failures are a leading cause of hardware outages
+        - Monitor conditions at rack level, not only room level
+        - Route alerts to staff who can act around the clock
+        - Treat building management systems as networked assets that need cybersecurity
+      checklist:
+        - Are temperature and humidity monitored at rack inlets?
+        - Are water leak sensors installed under raised floors and near cooling equipment?
+        - Is early smoke detection in place, with suppression appropriate to IT equipment?
+        - Do alerts reach an on-call person at all hours?
+        - Are building management and monitoring systems segmented from corporate networks?
+        - Are alarm thresholds reviewed after equipment changes?
+      training_points:
+        - How to respond to environmental alarms
+        - Safe behaviour around fire suppression systems
+        - Who to contact for facilities emergencies
+    sources: [uptime-institute, doe-data-centers, nist-sp-800-53]
+    related:
+      - guidance:emergency-power-and-cooling
+      - guidance:data-center-physical-security
+      - material:cooling-water
+      - technology:liquid-cooling
+    last_verified: 2026-12-20
+
+  - slug: hardware-chain-of-custody
+    name: Hardware chain of custody
+    module: physical-security
+    category: Supply chain
+    summary: Tracking hardware from purchase through delivery, installation, repair and disposal, so that tampering, substitution or loss can be detected.
+    details:
+      principles:
+        - Buy from authorised manufacturers and distributors
+        - Record every hand-off of sensitive equipment
+        - Inspect deliveries against orders and expected characteristics
+        - Treat repair and return-to-vendor shipments as custody events
+      checklist:
+        - Are approved suppliers and distributors defined for critical hardware?
+        - Are deliveries checked against purchase orders, serial numbers and tamper-evident packaging?
+        - Is equipment tracked in the asset inventory from receipt?
+        - Are devices verified, for example through firmware and attestation checks, before deployment?
+        - Are storage devices removed or sanitised before equipment is sent for repair?
+      training_points:
+        - Recognising signs of tampered or counterfeit equipment
+        - Receiving and logging procedures
+        - Who to notify about discrepancies
+    sources: [nist-sp-800-161, nist-sp-800-193]
+    related:
+      - threat:firmware-and-hardware-threats
+      - control:supply-chain-risk-management
+      - control:asset-inventory
+      - guidance:media-sanitization
+    last_verified: 2026-12-20
+
+  - slug: media-sanitization
+    name: Media sanitisation
+    module: physical-security
+    category: Data protection
+    summary: Making data on storage devices unrecoverable before the devices are reused, returned, recycled or destroyed, using methods matched to the sensitivity of the data.
+    details:
+      principles:
+        - Follow NIST SP 800-88 categories of clear, purge and destroy
+        - Match the method to data sensitivity and media type
+        - Verify and document every sanitisation
+        - Use cryptographic erase where encryption has been used throughout the device's life
+      checklist:
+        - Is there a written media sanitisation procedure?
+        - Are methods defined for hard drives, solid-state drives, mobile devices and removable media?
+        - Are sanitisation actions recorded with serial numbers and verification results?
+        - Are disposal vendors vetted and certificates of destruction retained?
+        - Are cloud provider sanitisation commitments understood for cloud storage?
+      training_points:
+        - Why deleting files or formatting is not enough
+        - How to hand over devices for sanitisation
+        - Differences between solid-state and magnetic media
+    sources: [nist-sp-800-88]
+    related:
+      - guidance:hardware-chain-of-custody
+      - control:data-classification
+      - control:encryption-at-rest
+      - component:storage-devices
+    last_verified: 2026-12-20
+
+  - slug: visitor-and-contractor-management
+    name: Visitor and contractor management
+    module: physical-security
+    category: Access
+    summary: Controlling and recording access by visitors, contractors and vendors to IT facilities, and ensuring they are supervised and their access ends when their work does.
+    details:
+      principles:
+        - Verify identity and purpose before granting access
+        - Escort visitors in sensitive areas
+        - Time-limit contractor access to the duration of the work
+        - Apply equivalent rules to remote vendor access
+      checklist:
+        - Are visitors registered with identity checked and host recorded?
+        - Are visitor badges visually distinct and collected on exit?
+        - Are contractors' physical and remote access approved and time-limited?
+        - Are vendor tools and media checked before connection to systems?
+        - Are visitor logs retained and reviewed?
+      training_points:
+        - Responsibilities of hosts for their visitors
+        - Handling unexpected vendor or "technician" visits
+        - Reporting unescorted visitors
+    sources: [nist-sp-800-53, iso-27001]
+    related:
+      - guidance:physical-access-control
+      - control:third-party-risk-management
+      - threat:phishing-and-social-engineering
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- emergency preparedness
+  - slug: cyber-incident-exercises
+    name: Cyber incident exercises
+    module: emergency-preparedness
+    category: Exercises
+    summary: Regular tabletop and functional exercises that let leaders and technical teams practise their response to realistic cyber incidents and outages before a real one happens.
+    details:
+      principles:
+        - Exercise plans, people and decisions, not only technology
+        - Use realistic scenarios drawn from public incidents
+        - Include executives, legal, communications and key suppliers
+        - Turn findings into tracked improvement actions
+      checklist:
+        - Has a tabletop exercise been held in the last twelve months?
+        - Did scenarios include ransomware, a cloud provider outage and a faulty update?
+        - Were executives and communications staff involved?
+        - Were findings documented with owners and deadlines?
+        - Have improvement actions from the last exercise been completed?
+      training_points:
+        - Roles during an incident and decision rights
+        - How to use out-of-band communication
+        - Lessons from public post-incident reviews
+    sources: [nist-sp-800-84, cisa-tabletop-packages, nist-sp-800-61]
+    related:
+      - control:incident-response-plan
+      - control:resilience-testing
+      - reliability:chaos-engineering
+      - guidance:crisis-communications
+    last_verified: 2026-12-20
+
+  - slug: crisis-communications
+    name: Crisis communications
+    module: emergency-preparedness
+    category: Communications
+    summary: Planning how to communicate with employees, customers, partners, regulators and the public during a major outage or cyber incident, including when normal tools are unavailable.
+    details:
+      principles:
+        - Communicate early, accurately and regularly, even when facts are incomplete
+        - Keep communication tools independent of production systems
+        - Use one authoritative source of updates
+        - Warn stakeholders about fraud that exploits the incident
+      checklist:
+        - Are spokespeople and approval paths defined?
+        - Is the status page hosted independently of the main infrastructure?
+        - Are templates prepared for common incident types?
+        - Are offline contact lists available for key staff and partners?
+        - Is there a process to coordinate with regulators and law enforcement?
+      training_points:
+        - Who may speak externally about incidents
+        - Avoiding speculation about causes or attribution
+        - Using alternative communication channels
+    sources: [nist-sp-800-61, iso-22301, aws-pir-2021-12]
+    related:
+      - control:incident-communications
+      - guidance:public-private-coordination
+      - incident:aws-us-east-1-outage-2021
+    last_verified: 2026-12-20
+
+  - slug: business-continuity-planning
+    name: Business continuity planning
+    module: emergency-preparedness
+    category: Continuity
+    summary: Planning how critical business services continue, or are restored quickly, when people, facilities, technology or suppliers are disrupted.
+    details:
+      principles:
+        - Start from a business impact analysis of critical services
+        - Plan for loss of people, sites, technology and suppliers
+        - Include manual workarounds for when IT is unavailable
+        - Test and maintain plans regularly
+      checklist:
+        - Is there a current business impact analysis?
+        - Are recovery time and recovery point objectives defined for critical services?
+        - Do plans cover loss of a key supplier or cloud provider?
+        - Are manual workarounds documented and practised?
+        - Are plans tested at least annually and after major changes?
+      training_points:
+        - Each team's role in continuity plans
+        - How to operate during degraded IT conditions
+        - Where to find plans when systems are down
+    sources: [iso-22301, nist-sp-800-34, ready-business]
+    related:
+      - guidance:recovery-objectives
+      - control:disaster-recovery
+      - "GUIDED_BY regulation:iso-22301"
+      - guidance:operational-resilience
+    last_verified: 2026-12-20
+
+  - slug: emergency-power-and-cooling
+    name: Emergency power and cooling
+    module: emergency-preparedness
+    category: Facility resilience
+    summary: Ensuring IT facilities have backup power and cooling, such as uninterruptible power supplies, generators and redundant chillers, that are maintained, fuelled and tested.
+    details:
+      principles:
+        - Power and cooling failures cause many data centre outages
+        - Redundancy must be tested under load to be trusted
+        - Fuel supply and maintenance contracts are part of resilience
+        - Restarting large loads after outages needs care to avoid new failures
+      checklist:
+        - Is UPS and generator capacity sufficient for critical load with redundancy?
+        - Are generators tested under load on a regular schedule?
+        - Are fuel supplies and refuelling contracts adequate for extended outages?
+        - Is cooling redundant, and does it have backup power?
+        - Are procedures in place for controlled restart after a power event?
+      training_points:
+        - Emergency procedures for power and cooling failures
+        - Safety around electrical equipment and batteries
+        - Communication with utilities and facility providers
+    sources: [uptime-institute, doe-data-centers, meta-pir-2021-10]
+    related:
+      - guidance:environmental-monitoring
+      - material:electricity
+      - material:lithium-ion-batteries
+      - facility:hyperscale-data-center
+      - sector:energy
+    last_verified: 2026-12-20
+
+  - slug: workforce-continuity
+    name: Workforce continuity
+    module: emergency-preparedness
+    category: People
+    summary: Making sure that the people and skills needed to run and recover IT services remain available during pandemics, disasters, prolonged incidents or loss of key staff.
+    details:
+      principles:
+        - Avoid single points of failure in people and knowledge
+        - Plan for fatigue during long incidents
+        - Enable secure remote work as a continuity option
+        - Document critical knowledge so others can act
+      checklist:
+        - Are at least two people trained for every critical operational task?
+        - Are on-call rotations sustainable, with escalation and backup?
+        - Can critical staff work securely from alternative locations?
+        - Are incident shift handovers defined for multi-day events?
+        - Is critical knowledge captured in runbooks?
+      training_points:
+        - Cross-training and shadowing
+        - Recognising and managing fatigue during incidents
+        - Secure remote access procedures
+    sources: [iso-22301, ready-business, nist-nice]
+    related:
+      - reliability:runbooks-and-automation
+      - guidance:business-continuity-planning
+      - role:network-and-computer-systems-administrators
+      - course:it-workforce-pathways
+    last_verified: 2026-12-20
+
+  - slug: public-private-coordination
+    name: Public-private coordination
+    module: emergency-preparedness
+    category: Partnerships
+    summary: Building relationships in advance with CISA, the FBI, sector ISACs, peers and key suppliers, so that information and help flow quickly during significant incidents.
+    details:
+      principles:
+        - Relationships built before a crisis work better than those formed during one
+        - Share information under agreed handling rules such as the Traffic Light Protocol
+        - Report significant incidents to authorities
+        - Learn from independent reviews such as those of the Cyber Safety Review Board
+      checklist:
+        - Does the organisation know how to contact CISA and its local FBI field office?
+        - Is it a member of the IT-ISAC or another relevant information sharing body?
+        - Are information sharing agreements and handling rules in place?
+        - Are critical suppliers' incident contacts current?
+        - Has the organisation reviewed its reporting obligations, including CIRCIA?
+      training_points:
+        - What information can be shared and how
+        - Benefits of reporting to authorities
+        - Using official advisories during incidents
+    sources: [cisa-it-sector, cisa-circia, cisa-csrb]
+    related:
+      - org:cisa
+      - org:it-isac
+      - control:incident-reporting
+      - control:threat-intelligence
+      - "GUIDED_BY regulation:circia"
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- resilience
+  - slug: operational-resilience
+    name: Operational resilience
+    module: resilience
+    category: Strategy
+    summary: The ability to keep delivering important business services through disruption, by planning around the services customers depend on and setting tolerances for how much disruption is acceptable.
+    details:
+      principles:
+        - Identify important business services from the customer's point of view
+        - Set impact tolerances for how long and how severely each can be disrupted
+        - Map the people, processes, technology and suppliers each service depends on
+        - Test the ability to stay within tolerances under severe but plausible scenarios
+      checklist:
+        - Have important business services been identified and approved by leadership?
+        - Are impact tolerances defined for each?
+        - Are dependencies mapped end to end, including suppliers?
+        - Have severe but plausible scenarios been tested?
+        - Are remediation plans in place where tolerances could be exceeded?
+      training_points:
+        - Thinking in services rather than systems
+        - How cyber, IT and supplier risks combine
+        - Leadership accountability for resilience
+    sources: [nist-csf-2, iso-22301, nist-sp-800-160v2]
+    related:
+      - guidance:concentration-risk
+      - guidance:recovery-objectives
+      - reliability:dependency-mapping
+      - control:cyber-risk-management
+      - "GUIDED_BY regulation:nis2-directive"
+    last_verified: 2026-12-20
+
+  - slug: concentration-risk
+    name: Concentration risk
+    module: resilience
+    category: Strategy
+    summary: The risk that many services or organisations depend on the same provider, product or location, so that a single failure has very wide impact.
+    details:
+      principles:
+        - Concentration brings efficiency and security benefits as well as shared risk
+        - Make concentration visible through dependency mapping
+        - Decide deliberately where diversity is worth its cost
+        - Consider sector-wide effects, not only your own
+      checklist:
+        - Which providers or products would affect most critical services if they failed?
+        - Are DNS, identity, CDN, cloud and security agents provided by single vendors?
+        - Are mitigations in place, such as multi-region, secondary providers or manual fallbacks?
+        - Has leadership accepted the remaining concentration risk explicitly?
+        - Are vendor update and deployment practices reviewed for blast radius?
+      training_points:
+        - Lessons from the Dyn, Fastly and CrowdStrike incidents
+        - Trade-offs between standardisation and diversity
+        - How concentration risk appears in supplier assessments
+    sources: [nist-sp-800-161, crowdstrike-rca-cf291, fastly-pir-2021-06]
+    related:
+      - threat:third-party-service-outages
+      - reliability:dependency-mapping
+      - guidance:cloud-exit-planning
+      - incident:crowdstrike-channel-file-2024
+      - incident:fastly-outage-2021
+      - incident:dyn-ddos-2016
+    last_verified: 2026-12-20
+
+  - slug: cloud-exit-planning
+    name: Cloud exit planning
+    module: resilience
+    category: Supplier resilience
+    summary: Preparing how to move workloads and data away from a cloud or SaaS provider if needed because of failure, commercial change, regulation or security concerns.
+    details:
+      principles:
+        - Plan exit before you need it, as part of onboarding
+        - Keep data in formats and locations you can retrieve
+        - Understand contractual rights to data return and deletion
+        - Balance portability against the benefits of provider-specific services
+      checklist:
+        - Is there a documented exit strategy for each critical cloud or SaaS service?
+        - Can data be exported in a usable format within acceptable time?
+        - Are contractual terms for data return, deletion and transition support in place?
+        - Is infrastructure defined as code to ease redeployment?
+        - Has an exit or data-retrieval exercise been performed?
+      training_points:
+        - Lock-in risks and how to manage them
+        - Using infrastructure as code and open standards
+        - Regulatory expectations for exit plans in regulated sectors
+    sources: [csa-ccm, fedramp, applied-insight-editorial]
+    related:
+      - guidance:concentration-risk
+      - control:third-party-risk-management
+      - technology:sovereign-cloud
+      - ontology:cloud-provider
+    last_verified: 2026-12-20
+
+  - slug: open-source-sustainability
+    name: Open-source sustainability
+    module: resilience
+    category: Supply chain
+    summary: Supporting the health and security of the open-source projects that IT depends on, many of which are maintained by small volunteer teams.
+    details:
+      principles:
+        - Critical infrastructure often depends on thinly resourced open-source projects
+        - Organisations that benefit from open source should contribute back
+        - Maintainer changes and project health are security signals
+        - Community security initiatives multiply individual efforts
+      checklist:
+        - Do you know which open-source projects are critical to your products and services?
+        - Do you contribute code, funding or security reviews to those projects?
+        - Do you monitor project health signals such as maintainer activity and OpenSSF Scorecard results?
+        - Do your engineers follow responsible disclosure when they find vulnerabilities?
+        - Is there an open source programme office or equivalent owner?
+      training_points:
+        - How open-source projects are governed and maintained
+        - Responsible vulnerability disclosure to maintainers
+        - Lessons from Log4j and xz utils
+    sources: [openssf, cisa-csrb, nist-ssdf]
+    related:
+      - control:dependency-management
+      - incident:log4shell-2021
+      - incident:xz-utils-backdoor-2024
+      - org:openssf
+      - org:apache-software-foundation
+      - category:open-source-communities
+    last_verified: 2026-12-20
+
+  - slug: geographic-diversity
+    name: Geographic diversity
+    module: resilience
+    category: Infrastructure resilience
+    summary: Spreading facilities, data, network routes and suppliers across different locations so that a regional disaster, power failure or geopolitical event does not stop critical services.
+    details:
+      principles:
+        - Physical separation protects against regional hazards
+        - Network and power paths need diversity, not only buildings
+        - Semiconductor and hardware supply chains are geographically concentrated
+        - Data residency rules constrain where data can be placed
+      checklist:
+        - Are primary and recovery sites far enough apart to avoid shared hazards?
+        - Do network links follow physically diverse routes and carriers?
+        - Are critical hardware suppliers concentrated in one region?
+        - Do replication plans respect data residency requirements?
+        - Has the impact of a regional event been exercised?
+      training_points:
+        - Natural hazards and their regional patterns
+        - Physical diversity of network routes and submarine cables
+        - Geographic concentration in semiconductor manufacturing
+    sources: [nist-chips, uptime-institute, applied-insight-editorial]
+    related:
+      - reliability:multi-region-architecture
+      - component:submarine-cables
+      - facility:semiconductor-fab
+      - ontology:data-residency
+      - "REGULATED_BY regulation:chips-and-science-act"
+    last_verified: 2026-12-20
+
+  - slug: recovery-objectives
+    name: Recovery objectives
+    module: resilience
+    category: Continuity
+    summary: Recovery time objective (RTO) is how quickly a service must be restored, and recovery point objective (RPO) is how much data loss is acceptable. Together they drive backup, replication and recovery design.
+    details:
+      principles:
+        - Objectives come from business impact, not technical convenience
+        - Tighter objectives cost more and need stronger engineering
+        - Objectives must be proven by testing, not assumed
+        - Dependencies such as identity and DNS need objectives at least as tight as the services that rely on them
+      checklist:
+        - Are RTO and RPO defined and approved for each critical service?
+        - Do backup frequency and replication meet the RPO?
+        - Have restore tests demonstrated the RTO can be met?
+        - Are dependency objectives consistent with service objectives?
+        - Are objectives reviewed when services or business needs change?
+      training_points:
+        - Meaning of RTO, RPO and maximum tolerable downtime
+        - How objectives connect to SLOs and SLAs
+        - Why restoring at scale takes longer than expected
+    sources: [nist-sp-800-34, iso-22301]
+    related:
+      - control:disaster-recovery
+      - control:backup-restore-testing
+      - reliability:service-level-objectives
+      - guidance:business-continuity-planning
+      - course:databases-and-data-resilience
+    last_verified: 2026-12-20

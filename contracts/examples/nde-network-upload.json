@@ -1,0 +1,50 @@
+[
+ {
+  "text": "0 1\n0 2\n10 2\n2 3\n3 4\n4 5\n4 6\n5 7\n6 7\n5 8\n6 8\n8 9\n",
+  "name": "IT Atlas fictional blueprint: Web request path",
+  "directed": true,
+  "weighted": false
+ },
+ {
+  "text": "0 1\n1 2\n1 3\n2 4\n3 5\n4 6\n5 7\n6 7\n4 8\n5 8\n9 2\n9 3\n9 4\n9 5\n4 10\n5 10\n",
+  "name": "IT Atlas fictional blueprint: Cloud-native application platform",
+  "directed": true,
+  "weighted": false
+ },
+ {
+  "text": "0 1\n1 3\n0 3\n4 3\n3 5\n7 3\n6 3\n3 1\n3 2\n3 8\n",
+  "name": "IT Atlas fictional blueprint: Identity federation and single sign-on",
+  "directed": true,
+  "weighted": false
+ },
+ {
+  "text": "0 1\n1 2\n0 2\n2 3\n3 4\n4 5\n5 6\n7 5\n8 4\n8 5\n4 9\n1 9\n",
+  "name": "IT Atlas fictional blueprint: Data platform pipeline",
+  "directed": true,
+  "weighted": false
+ },
+ {
+  "text": "0 1\n1 2\n2 3\n3 4\n3 5\n3 6\n5 7\n6 7\n7 0\n8 5\n8 6\n7 9\n",
+  "name": "IT Atlas fictional blueprint: AI inference service",
+  "directed": true,
+  "weighted": false
+ },
+ {
+  "text": "0 1\n1 2\n1 3\n3 2\n3 4\n4 5\n7 5\n5 6\n6 8\n",
+  "name": "IT Atlas fictional blueprint: Email delivery path",
+  "directed": true,
+  "weighted": false
+ },
+ {
+  "text": "0 1\n1 4\n2 3\n3 4\n4 5\n5 6\n6 7\n7 8\n8 9\n9 10\n",
+  "name": "IT Atlas fictional blueprint: Software delivery pipeline",
+  "directed": true,
+  "weighted": false
+ },
+ {
+  "text": "0 1\n1 2\n1 3\n1 4\n1 5\n6 7\n7 3\n8 4\n8 5\n",
+  "name": "IT Atlas fictional blueprint: DNS resolution path",
+  "directed": true,
+  "weighted": false
+ }
+]

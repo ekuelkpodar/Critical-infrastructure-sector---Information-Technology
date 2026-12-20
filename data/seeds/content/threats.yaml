@@ -1,0 +1,906 @@
+table: threat_categories
+# Defensive threat education for the Information Technology sector (Sector 13).
+# Each entry explains a threat category in business terms and lists protective, detective,
+# response and recovery practices. Educational only: nothing here describes how to carry out,
+# conceal or improve an attack. Guidance names refer to public documents listed in `sources`.
+sources:
+  - {slug: nist-sp-800-193, name: "SP 800-193, Platform Firmware Resiliency Guidelines", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/193/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-phishing-guidance, name: "Phishing Guidance: Stopping the Attack Cycle at Phase One", publisher: "Cybersecurity and Infrastructure Security Agency, NSA, FBI and MS-ISAC", url: "https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fbi-ic3, name: Internet Crime Complaint Center (IC3), publisher: Federal Bureau of Investigation, url: "https://www.ic3.gov/", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- extortion and disruption
+  - slug: ransomware
+    name: Ransomware
+    category: Extortion and disruption
+    summary: Ransomware is malicious software that makes systems or data unusable, usually by encrypting them, so that criminals can demand payment. Many groups also steal data first and threaten to publish it, and some target IT service providers to reach many customers at once.
+    details:
+      business_consequences:
+        - Loss of business applications, customer-facing services and internal collaboration tools
+        - Disruption cascading to downstream customers when a managed service provider or software vendor is affected
+        - Recovery, investigation and legal costs, contractual penalties and lost revenue
+        - Exposure of customer, employee or proprietary data when information is stolen before encryption
+        - Regulatory notifications, disclosure duties and reputational harm
+      defensive_principles:
+        - Assume that any single system, including identity and backup systems, could be lost, and design recovery around that assumption
+        - Limit how far an intrusion can spread through segmentation, least privilege and separate administrative tiers
+        - Make recovery dependable through backups that an intruder cannot alter or delete
+        - Decide in advance who has authority to isolate networks, take services offline and engage outside help
+      prevention:
+        - Require phishing-resistant multifactor authentication for remote access, email and privileged accounts
+        - Remediate known exploited vulnerabilities on internet-facing systems first
+        - Restrict and monitor remote administration and remote monitoring and management tools
+        - Separate administrative accounts from everyday accounts and protect privileged credentials
+        - Keep golden images, infrastructure-as-code and configuration baselines so systems can be rebuilt quickly
+      detection:
+        - Centralise identity, endpoint and network logs and alert on unusual authentication and administrative activity
+        - Watch for disabling of security tools, mass file changes and unexpected large outbound transfers
+        - Use endpoint detection and response tooling on servers and workstations
+        - Monitor backup systems for deletion or retention-policy changes
+      incident_response:
+        - Activate the incident response plan and establish clear incident leadership early
+        - Isolate affected systems while preserving evidence for investigation
+        - Engage legal counsel, insurers and specialist responders according to the plan
+        - Report to CISA or the FBI and meet regulatory and contractual notification duties
+        - Communicate with customers through pre-agreed, out-of-band channels
+      recovery:
+        - Restore from immutable or offline, tested backups in a priority order agreed beforehand
+        - Rebuild identity infrastructure and reset credentials that may have been exposed
+        - Verify systems are clean before reconnecting them to production networks
+        - Review lessons learned, update plans and track remediation to completion
+      workforce_education:
+        - How to recognise and report suspicious messages and system behaviour
+        - What to do, and not do, when a ransom note or unexpected lockout appears
+        - Manual and fallback procedures for critical business processes
+      guidance:
+        - CISA #StopRansomware Guide
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-61 Rev. 3 incident response recommendations
+        - NIST Cybersecurity Framework 2.0
+    sources: [cisa-stopransomware, cisa-cpg, nist-sp-800-61, nist-csf-2]
+    related:
+      - threat:phishing-and-social-engineering
+      - threat:credential-abuse
+      - threat:unpatched-vulnerabilities
+      - threat:data-breaches
+      - "MITIGATED_BY control:immutable-backups"
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:privileged-access-management"
+      - "MITIGATED_BY control:incident-response-plan"
+      - "MITIGATED_BY control:backup-restore-testing"
+      - "MITIGATED_BY control:endpoint-detection-and-response"
+      - "ASSOCIATED_WITH incident:kaseya-vsa-2021"
+      - "ASSOCIATED_WITH incident:notpetya-2017"
+      - "ASSOCIATED_WITH incident:moveit-transfer-2023"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-20
+
+  - slug: denial-of-service
+    name: Denial of service
+    category: Extortion and disruption
+    summary: Denial-of-service attacks try to make a website, network or service unavailable by overwhelming it with traffic or requests. Distributed attacks use many compromised devices at once, and shared services such as DNS providers can become single points of failure for many organisations.
+    details:
+      business_consequences:
+        - Customer-facing websites, APIs and applications become slow or unreachable
+        - Shared dependencies such as DNS or content delivery providers can take down many unrelated services together
+        - Lost transactions, service-level penalties and support costs
+        - Distraction of operations staff, sometimes during other malicious activity
+      defensive_principles:
+        - Remove single points of failure in DNS, networking and hosting
+        - Absorb and filter traffic as close to its source as possible, usually through upstream providers
+        - Plan in advance with providers rather than negotiating during an attack
+        - Design services to degrade gracefully instead of failing completely
+      prevention:
+        - Use DDoS protection from network, cloud or content delivery providers for public services
+        - Use more than one authoritative DNS provider or an architecture that tolerates the loss of one
+        - Rate-limit and cache at the edge, and keep origin servers unreachable except through protective layers
+        - Keep internet-connected devices you own patched and free of default passwords so they cannot be recruited into botnets
+      detection:
+        - Monitor traffic baselines and alert on sudden changes in volume, source or request pattern
+        - Watch service-level indicators such as latency and error rates at the edge and origin
+        - Subscribe to provider alerts and status feeds
+      incident_response:
+        - Engage upstream and DDoS mitigation providers using pre-agreed contacts and runbooks
+        - Activate traffic filtering, scrubbing or failover according to the plan
+        - Communicate status to customers through channels that do not depend on the affected service
+        - Report significant attacks to CISA or the FBI
+      recovery:
+        - Return traffic to normal paths gradually and confirm capacity before removing protections
+        - Review what failed, including hidden dependencies discovered during the event
+        - Update capacity plans, provider contracts and runbooks
+      workforce_education:
+        - How the organisation's services depend on DNS, CDN and network providers
+        - Who can request emergency mitigation from providers
+        - How to tell an attack from a legitimate surge or an internal failure
+      guidance:
+        - CISA alert TA16-288A on DDoS threats posed by Mirai and other botnets
+        - MANRS routing security actions for network operators
+        - NIST Cybersecurity Framework 2.0
+    sources: [cisa-cpg, manrs, nist-csf-2, applied-insight-editorial]
+    related:
+      - threat:third-party-service-outages
+      - threat:routing-and-dns-hijacking
+      - "MITIGATED_BY control:dns-security"
+      - "MITIGATED_BY control:routing-security"
+      - "MITIGATED_BY control:anomaly-detection"
+      - "MITIGATED_BY control:resilience-testing"
+      - reliability:graceful-degradation
+      - reliability:redundancy-and-failover
+      - "ASSOCIATED_WITH incident:dyn-ddos-2016"
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- supply chain
+  - slug: software-supply-chain-compromise
+    name: Software supply chain compromise
+    category: Supply chain
+    summary: A software supply chain compromise happens when trusted software, an update mechanism, a build system or an open-source component is altered so that it carries malicious code to everyone who installs it. Because customers trust the source, the compromise can spread widely before anyone notices.
+    details:
+      business_consequences:
+        - Intrusions at many customers at once through a single trusted product or update
+        - Expensive investigations to determine whether an organisation was affected and what was accessed
+        - Loss of trust in vendors, update channels and open-source ecosystems
+        - Regulatory scrutiny of software procurement and secure development practices
+      defensive_principles:
+        - Treat build systems, signing keys and update infrastructure as critical assets
+        - Know what software and components you run, and where they came from
+        - Limit the privileges and network access of third-party software, especially management tools
+        - Prefer suppliers that publish secure development attestations and software bills of materials
+      prevention:
+        - Follow the NIST Secure Software Development Framework for your own software
+        - Harden and isolate build environments and require reviewed, reproducible builds where feasible
+        - Sign artifacts, verify signatures before deployment and protect signing keys in hardware
+        - Pin and review dependencies, and track their provenance with SLSA-style attestations
+        - Restrict outbound network access from servers that run monitoring and management software
+      detection:
+        - Monitor for unexpected network connections from trusted management software
+        - Compare deployed artifacts with expected hashes and build provenance
+        - Use software bills of materials to find affected components quickly when a compromise is announced
+        - Follow CISA, vendor and open-source security advisories
+      incident_response:
+        - Identify every instance of the affected product or component using asset and software inventories
+        - Follow official directives and vendor guidance on isolation and evidence preservation
+        - Assume credentials accessible to the compromised software may be exposed
+        - Coordinate disclosure with suppliers, customers and authorities
+      recovery:
+        - Rebuild affected systems from trusted sources and known-good versions
+        - Rotate credentials, tokens and keys that the software could reach
+        - Reassess supplier risk and contractual security requirements
+      workforce_education:
+        - Secure development and build practices for engineers
+        - Why unexpected changes to dependencies or maintainers deserve review
+        - How procurement teams evaluate supplier security attestations
+      guidance:
+        - NIST SP 800-218 Secure Software Development Framework
+        - NIST SP 800-161 Rev. 1 cybersecurity supply chain risk management
+        - SLSA framework and OpenSSF guidance
+        - OMB M-22-18 and Executive Order 14028
+    sources: [nist-ssdf, nist-sp-800-161, slsa, openssf, omb-m-22-18, whitehouse-eo-14028]
+    related:
+      - threat:advanced-persistent-threats
+      - threat:third-party-service-outages
+      - "MITIGATED_BY control:supply-chain-risk-management"
+      - "MITIGATED_BY control:secure-software-development"
+      - "MITIGATED_BY control:code-signing"
+      - "MITIGATED_BY control:dependency-management"
+      - "MITIGATED_BY control:software-inventory"
+      - "GUIDED_BY regulation:nist-sp-800-218"
+      - "GUIDED_BY regulation:nist-sp-800-161r1"
+      - "GUIDED_BY regulation:eo-14028"
+      - "ASSOCIATED_WITH incident:solarwinds-orion-2020"
+      - "ASSOCIATED_WITH incident:xz-utils-backdoor-2024"
+      - "ASSOCIATED_WITH incident:kaseya-vsa-2021"
+      - "ASSOCIATED_WITH incident:notpetya-2017"
+      - component:software-bill-of-materials
+      - component:ci-cd-pipelines
+    last_verified: 2026-12-20
+
+  - slug: firmware-and-hardware-threats
+    name: Firmware and hardware threats
+    category: Supply chain
+    summary: Firmware is the low-level software that starts and controls hardware. Weaknesses or unauthorised changes in firmware, or tampered and counterfeit components, can undermine every layer of security built on top of them and are hard to detect.
+    details:
+      business_consequences:
+        - Persistent compromise that survives operating-system reinstallation
+        - Devices that fail to boot or behave unpredictably after a faulty or malicious firmware change
+        - Costly hardware replacement and supply delays
+        - Loss of assurance in equipment from affected suppliers
+      defensive_principles:
+        - Protect, detect and recover firmware as described in NIST SP 800-193
+        - Buy from authorised channels and maintain chain of custody for hardware
+        - Use hardware roots of trust such as TPMs and secure boot where available
+        - Keep firmware in the patching and inventory programme, not only operating systems
+      prevention:
+        - Enable secure boot and measured boot, and restrict who can update firmware
+        - Apply vendor firmware updates through a tested, staged process
+        - Source components from authorised distributors and inspect deliveries
+        - Retire and sanitise hardware according to NIST SP 800-88
+      detection:
+        - Use platform attestation to compare boot measurements against known-good values
+        - Inventory firmware versions and compare them with vendor advisories
+        - Investigate unexplained device resets, configuration changes or boot failures
+      incident_response:
+        - Isolate affected devices and preserve them for analysis where appropriate
+        - Engage the hardware vendor and follow their recovery guidance
+        - Assess whether credentials or keys stored on the device are exposed
+      recovery:
+        - Restore firmware from trusted images or replace hardware when integrity cannot be confirmed
+        - Re-provision keys and certificates held by affected devices
+        - Review supplier and logistics controls
+      workforce_education:
+        - Why firmware updates need the same care as software changes
+        - How to recognise signs of tampered or counterfeit equipment
+        - Chain-of-custody steps for receiving and shipping hardware
+      guidance:
+        - NIST SP 800-193 Platform Firmware Resiliency Guidelines
+        - NIST SP 800-161 Rev. 1 supply chain risk management
+        - NIST SP 800-88 media sanitisation
+    sources: [nist-sp-800-193, nist-sp-800-161, nist-sp-800-88]
+    related:
+      - threat:software-supply-chain-compromise
+      - threat:faulty-updates-and-change-failures
+      - "MITIGATED_BY control:asset-inventory"
+      - "MITIGATED_BY control:supply-chain-risk-management"
+      - "MITIGATED_BY control:secure-configuration"
+      - "MITIGATED_BY control:patch-management"
+      - component:firmware-uefi
+      - component:trusted-platform-modules
+      - guidance:hardware-chain-of-custody
+      - guidance:media-sanitization
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- initial access
+  - slug: phishing-and-social-engineering
+    name: Phishing and social engineering
+    category: Initial access
+    summary: Phishing and social engineering trick people into revealing passwords, approving logins, opening malicious files or changing account settings. Messages arrive by email, text, phone, chat or collaboration tools and increasingly use convincing generated text, voice or video.
+    details:
+      business_consequences:
+        - Stolen credentials that open the door to email, cloud and administrative systems
+        - Malware infections that lead to ransomware or data theft
+        - Fraudulent help-desk resets that hand control of accounts to criminals
+        - Financial fraud and exposure of sensitive information
+      defensive_principles:
+        - Make the secure action the easy action, and do not rely on people never making mistakes
+        - Use authentication that cannot be phished, so a captured password is not enough
+        - Encourage fast reporting without blame
+        - Verify sensitive requests through a separate, known channel
+      prevention:
+        - Deploy phishing-resistant multifactor authentication such as FIDO2 security keys or passkeys
+        - Apply email authentication (SPF, DKIM, DMARC) and filtering for malicious links and attachments
+        - Require strong identity verification for help-desk password and MFA resets
+        - Limit macro execution and untrusted downloads
+        - Run regular, constructive awareness training
+      detection:
+        - Provide a one-click report button and triage reports quickly
+        - Alert on impossible travel, new MFA device registrations and unusual mailbox rules
+        - Monitor for look-alike domains that impersonate the organisation
+      incident_response:
+        - Reset affected credentials and revoke active sessions and tokens
+        - Search for and remove the same message from other mailboxes
+        - Check for follow-on activity such as forwarding rules or new devices
+      recovery:
+        - Restore any altered account settings and confirm ownership with the user
+        - Share sanitised examples with staff to strengthen awareness
+        - Tune filtering and detection based on what got through
+      workforce_education:
+        - Common signs of phishing across email, SMS, voice and chat
+        - Never approving MFA prompts you did not start
+        - How and where to report quickly, even after clicking
+      guidance:
+        - CISA, NSA, FBI and MS-ISAC Phishing Guidance
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-63B digital identity guidelines
+    sources: [cisa-phishing-guidance, cisa-cpg, nist-csf-2]
+    related:
+      - threat:credential-abuse
+      - threat:business-email-compromise
+      - threat:ransomware
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:email-security"
+      - "MITIGATED_BY control:security-awareness-training"
+      - component:email-infrastructure
+      - technology:passkeys
+    last_verified: 2026-12-20
+
+  - slug: credential-abuse
+    name: Credential abuse
+    category: Initial access
+    summary: Credential abuse is the use of stolen, guessed, leaked or default passwords, keys and tokens to log in as a legitimate user or service. Because the activity looks like normal access, it is one of the most common ways intruders get in and move around.
+    details:
+      business_consequences:
+        - Unauthorised access to email, cloud consoles, source code and customer data
+        - Escalation to administrative control when privileged or service credentials are exposed
+        - Fraudulent use of cloud resources and services billed to the organisation
+        - Difficult investigations because actions appear to come from real accounts
+      defensive_principles:
+        - No single secret should be enough to access important systems
+        - Grant the least privilege needed and remove it when no longer required
+        - Keep secrets out of code, tickets and chat, and rotate them regularly
+        - Watch how identities behave, not only whether they authenticate
+      prevention:
+        - Require multifactor authentication, preferably phishing-resistant, for all users and administrators
+        - Eliminate default and shared passwords and block known-breached passwords
+        - Store machine credentials in a secrets manager and prefer short-lived, federated credentials
+        - Scan repositories and build logs for exposed secrets before and after commit
+        - Disable dormant accounts and review access regularly
+      detection:
+        - Alert on logins from unusual locations, devices or times and on password-spraying patterns
+        - Monitor use of service accounts and API keys outside their expected scope
+        - Track creation of new credentials, tokens and federation trusts
+      incident_response:
+        - Revoke and rotate exposed credentials and invalidate sessions and tokens
+        - Determine what the credential could access and review activity during the exposure window
+        - Check for persistence such as new accounts, keys or application consents
+      recovery:
+        - Re-establish trusted administration paths and review privileged group membership
+        - Remediate the root cause, such as a leaked secret or reused password
+        - Improve monitoring for the access path that was abused
+      workforce_education:
+        - Using a password manager and unique passwords
+        - Why secrets must never be committed to source code
+        - Reporting suspected credential exposure immediately
+      guidance:
+        - NIST SP 800-63B digital identity guidelines
+        - CISA Zero Trust Maturity Model (Identity pillar)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [cisa-cpg, cisa-zero-trust, nist-sp-800-53]
+    related:
+      - threat:phishing-and-social-engineering
+      - threat:insider-threats
+      - threat:cloud-misconfiguration
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:secrets-management"
+      - "MITIGATED_BY control:privileged-access-management"
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:zero-trust-access"
+      - "ASSOCIATED_WITH incident:storm-0558-2023"
+      - component:identity-and-access-management
+    last_verified: 2026-12-20
+
+  - slug: unpatched-vulnerabilities
+    name: Unpatched vulnerabilities
+    category: Initial access
+    summary: A vulnerability is a weakness in software or hardware that an attacker could use. When fixes exist but are not applied, or when vulnerable components are buried inside other products, intruders can exploit them, especially on systems exposed to the internet.
+    details:
+      business_consequences:
+        - Intrusions through internet-facing applications, VPNs, file-transfer tools and edge devices
+        - Mass exploitation affecting many organisations within days of disclosure
+        - Data theft, ransomware and emergency outages to apply fixes
+        - Regulatory findings when known issues remain open
+      defensive_principles:
+        - You can only patch what you know you have, so inventory comes first
+        - Prioritise by real-world exploitation and exposure, not severity score alone
+        - Reduce attack surface so fewer systems are reachable from the internet
+        - Have a fast lane for emergency fixes with rollback options
+      prevention:
+        - Maintain asset and software inventories, including components inside products (SBOMs)
+        - Track the CISA Known Exploited Vulnerabilities catalog and remediate listed issues quickly
+        - Patch on a defined schedule and test updates before broad deployment
+        - Retire or isolate end-of-life systems that no longer receive fixes
+        - Apply vendor mitigations when a patch is not yet available
+      detection:
+        - Scan continuously for vulnerable versions and internet exposure
+        - Monitor vendor and CISA advisories and match them to inventory
+        - Watch logs of exposed services for signs of exploitation after disclosures
+      incident_response:
+        - Determine whether exploitation occurred before the fix was applied
+        - Follow official advisories for mitigation, hunting and reporting
+        - Isolate compromised systems and preserve evidence
+      recovery:
+        - Rebuild compromised systems rather than only patching them
+        - Rotate credentials and keys that may have been exposed
+        - Review why the issue was missed and close the process gap
+      workforce_education:
+        - How vulnerability severity and exploitation status are assessed
+        - Responsibilities for patching across infrastructure, application and product teams
+        - Secure coding practices that prevent common weakness classes
+      guidance:
+        - CISA Known Exploited Vulnerabilities catalog and BOD 22-01
+        - NIST SP 800-40 Rev. 4 enterprise patch management
+        - CISA Secure by Design principles
+    sources: [cisa-kev, cisa-secure-by-design, mitre-cwe, nist-csf-2]
+    related:
+      - threat:ransomware
+      - threat:data-breaches
+      - "MITIGATED_BY control:vulnerability-management"
+      - "MITIGATED_BY control:patch-management"
+      - "MITIGATED_BY control:asset-inventory"
+      - "MITIGATED_BY control:software-inventory"
+      - "MITIGATED_BY control:vulnerability-disclosure-program"
+      - "GUIDED_BY regulation:cisa-bod-22-01"
+      - "ASSOCIATED_WITH incident:log4shell-2021"
+      - "ASSOCIATED_WITH incident:heartbleed-2014"
+      - "ASSOCIATED_WITH incident:moveit-transfer-2023"
+      - "ASSOCIATED_WITH incident:equifax-breach-2017"
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- cloud and infrastructure
+  - slug: cloud-misconfiguration
+    name: Cloud misconfiguration
+    category: Cloud and infrastructure
+    summary: Cloud services are powerful and quick to set up, which makes it easy to leave storage public, permissions too broad, logging off or management interfaces exposed. Under the shared responsibility model, the customer remains responsible for configuring these settings correctly.
+    details:
+      business_consequences:
+        - Data exposure from publicly accessible storage or databases
+        - Account takeover through overly permissive identities or exposed keys
+        - Missing logs that prevent investigation after an incident
+        - Unexpected cloud costs from misused resources
+      defensive_principles:
+        - Understand which security tasks belong to the provider and which belong to you
+        - Define secure defaults centrally with guardrails and policy as code
+        - Make every change reviewable and repeatable through infrastructure as code
+        - Continuously compare actual configuration with intended configuration
+      prevention:
+        - Use organisation-level guardrails that block public data exposure and risky services by default
+        - Manage infrastructure through version-controlled templates with peer review
+        - Apply provider and CIS secure configuration baselines
+        - Grant workload identities only the permissions they use
+        - Enable audit logging in every account and region
+      detection:
+        - Run cloud security posture management to flag drift and risky settings
+        - Alert on changes to identity policies, network exposure and logging
+        - Periodically review externally reachable resources
+      incident_response:
+        - Restrict exposed resources immediately and preserve logs
+        - Determine what data was accessible and whether it was accessed
+        - Rotate exposed keys and review identity activity
+      recovery:
+        - Correct the template or guardrail that allowed the misconfiguration
+        - Notify affected parties as required
+        - Add automated tests to prevent recurrence
+      workforce_education:
+        - The shared responsibility model for IaaS, PaaS and SaaS
+        - Secure use of infrastructure-as-code and policy-as-code
+        - Cloud identity and permission basics
+      guidance:
+        - Cloud Security Alliance Cloud Controls Matrix
+        - NIST SP 800-145 cloud computing definition
+        - FedRAMP baselines
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [csa-ccm, nist-sp-800-145, fedramp, cisa-cpg]
+    related:
+      - threat:data-breaches
+      - threat:credential-abuse
+      - "MITIGATED_BY control:cloud-security-posture-management"
+      - "MITIGATED_BY control:secure-configuration"
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:centralized-logging"
+      - "GUIDED_BY regulation:csa-ccm"
+      - "GUIDED_BY regulation:fedramp"
+      - ontology:shared-responsibility
+      - component:infrastructure-as-code
+      - component:object-storage
+    last_verified: 2026-12-20
+
+  - slug: routing-and-dns-hijacking
+    name: Routing and DNS hijacking
+    category: Cloud and infrastructure
+    summary: The internet relies on BGP to decide where traffic goes and on DNS to translate names into addresses. If routes or DNS records are changed, whether by mistake or on purpose, users can be sent to the wrong place or services can disappear from the internet.
+    details:
+      business_consequences:
+        - Services become unreachable or traffic is diverted through unintended networks
+        - Users may be sent to impostor sites that collect credentials
+        - Fraudulent certificates may be issued if domain control is lost
+        - Wide-scale outages for providers and their customers
+      defensive_principles:
+        - Protect the accounts and processes that control domains and DNS
+        - Publish and validate cryptographic routing information
+        - Monitor how the rest of the internet sees your routes and records
+        - Avoid single points of failure in authoritative DNS
+      prevention:
+        - Lock domains at the registrar and require multifactor authentication for registrar and DNS accounts
+        - Sign zones with DNSSEC and validate signatures in resolvers
+        - Create RPKI Route Origin Authorizations and apply route origin validation
+        - Follow MANRS actions such as filtering, anti-spoofing and coordination
+        - Use certificate authority authorisation (CAA) records
+      detection:
+        - Monitor BGP announcements of your prefixes using public route collectors
+        - Watch DNS records and certificate transparency logs for unexpected changes
+        - Alert on registrar or DNS account changes
+      incident_response:
+        - Contact upstream providers, registrars and peers using pre-established contacts
+        - Restore correct records and routes and revoke mis-issued certificates
+        - Inform users about potential impostor sites
+      recovery:
+        - Review how the change happened and harden the relevant process or account
+        - Update contact lists and runbooks
+        - Share information with network operator communities
+      workforce_education:
+        - How DNS and BGP work and why they are trust-based
+        - Change control for routing and DNS configuration
+        - Who owns registrar and DNS accounts
+      guidance:
+        - MANRS actions for network operators
+        - IETF RFC 6480 (RPKI) and RFC 9364 (DNSSEC)
+        - ICANN security resources
+    sources: [manrs, ietf-rfc, icann]
+    related:
+      - threat:denial-of-service
+      - threat:third-party-service-outages
+      - "MITIGATED_BY control:dns-security"
+      - "MITIGATED_BY control:routing-security"
+      - "MITIGATED_BY control:change-management-control"
+      - "ASSOCIATED_WITH incident:facebook-outage-2021"
+      - component:bgp-routing
+      - component:domain-name-system
+      - org:icann
+    last_verified: 2026-12-20
+
+  - slug: third-party-service-outages
+    name: Third-party service outages
+    category: Cloud and infrastructure
+    summary: Most organisations depend on cloud platforms, content delivery networks, identity providers, SaaS tools and managed service providers. When one of these fails, many customers lose service at the same time even though their own systems are healthy.
+    details:
+      business_consequences:
+        - Simultaneous outages across many organisations that share a provider
+        - Loss of monitoring, communication or support tools that are needed to respond
+        - Missed service-level commitments to customers
+        - Concentration risk that is invisible until a failure occurs
+      defensive_principles:
+        - Map critical dependencies, including those of your providers
+        - Design for the failure of any single provider, region or zone where the business case supports it
+        - Keep incident communication and status tools independent of the services they report on
+        - Review provider resilience and transparency as part of procurement
+      prevention:
+        - Use multiple availability zones and, where justified, multiple regions or providers
+        - Agree resilience, notification and support terms in contracts
+        - Avoid hidden single points of failure such as one DNS or identity provider for everything
+        - Exercise failover regularly
+      detection:
+        - Monitor provider status feeds and your own synthetic checks from outside the provider
+        - Track dependency health in observability dashboards
+      incident_response:
+        - Invoke continuity plans and failover runbooks
+        - Communicate with customers using channels outside the affected provider
+        - Coordinate with the provider through pre-agreed support paths
+      recovery:
+        - Validate data consistency after failback
+        - Review provider post-incident reports and adjust architecture
+        - Reassess concentration risk and exit plans
+      workforce_education:
+        - Shared fate and concentration risk in cloud and SaaS
+        - How to read a provider post-incident review
+        - Manual workarounds for critical processes
+      guidance:
+        - NIST SP 800-34 Rev. 1 contingency planning
+        - ISO 22301 business continuity management
+        - NIST SP 800-161 Rev. 1 supply chain risk management
+    sources: [nist-sp-800-34, iso-22301, nist-sp-800-161, applied-insight-editorial]
+    related:
+      - threat:faulty-updates-and-change-failures
+      - threat:denial-of-service
+      - "MITIGATED_BY control:third-party-risk-management"
+      - "MITIGATED_BY control:disaster-recovery"
+      - "MITIGATED_BY control:resilience-testing"
+      - reliability:multi-region-architecture
+      - reliability:dependency-mapping
+      - guidance:concentration-risk
+      - guidance:cloud-exit-planning
+      - "ASSOCIATED_WITH incident:aws-us-east-1-outage-2021"
+      - "ASSOCIATED_WITH incident:fastly-outage-2021"
+      - "ASSOCIATED_WITH incident:dyn-ddos-2016"
+      - "ASSOCIATED_WITH incident:crowdstrike-channel-file-2024"
+    last_verified: 2026-12-20
+
+  - slug: faulty-updates-and-change-failures
+    name: Faulty updates and change failures
+    category: Cloud and infrastructure
+    summary: Not every major IT disruption is an attack. Faulty software updates, configuration changes and maintenance commands can take down systems worldwide in minutes, especially when changes reach every system at once without staged rollout or quick rollback.
+    details:
+      business_consequences:
+        - Widespread outages across devices, data centres or services from a single change
+        - Long recovery when affected systems cannot be fixed remotely
+        - Disruption to sectors that depend on the affected technology, such as transport and healthcare
+        - Opportunistic fraud and phishing that exploit the confusion
+      defensive_principles:
+        - Every change carries risk, including security content and configuration updates
+        - Expose changes gradually and watch for harm before going further
+        - Make rollback fast and tested
+        - Keep emergency access paths that do not depend on the systems being changed
+      prevention:
+        - Use staged or canary deployment rings with automated health checks
+        - Validate inputs and configuration against schemas and test with realistic data
+        - Give customers control over the timing of updates where possible
+        - Require peer review and automated checks for high-impact commands
+        - Maintain out-of-band management access
+      detection:
+        - Monitor error rates, crash reports and service-level indicators during rollout
+        - Halt rollout automatically when indicators degrade
+      incident_response:
+        - Stop the rollout and revert the change
+        - Publish clear, authoritative remediation guidance and warn about impostor "fixes"
+        - Prioritise restoration of the most critical systems
+      recovery:
+        - Restore affected systems, including those needing hands-on repair
+        - Publish a post-incident review with root cause and corrective actions
+        - Improve test coverage and deployment safeguards
+      workforce_education:
+        - Change management and staged rollout practices
+        - Blameless postmortems that focus on systems, not individuals
+        - Manual recovery procedures for endpoints and servers
+      guidance:
+        - Google Site Reliability Engineering book
+        - NIST SP 800-53 Rev. 5 configuration management (CM) family
+        - CISA Secure by Design principles
+    sources: [sre-book, nist-sp-800-53, cisa-secure-by-design]
+    related:
+      - threat:third-party-service-outages
+      - "MITIGATED_BY control:change-management-control"
+      - "MITIGATED_BY control:resilience-testing"
+      - "MITIGATED_BY control:post-incident-review"
+      - reliability:staged-rollouts
+      - reliability:change-management
+      - reliability:blameless-postmortems
+      - "ASSOCIATED_WITH incident:crowdstrike-channel-file-2024"
+      - "ASSOCIATED_WITH incident:facebook-outage-2021"
+      - "ASSOCIATED_WITH incident:fastly-outage-2021"
+      - "ASSOCIATED_WITH incident:aws-us-east-1-outage-2021"
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- data and people
+  - slug: data-breaches
+    name: Data breaches
+    category: Data and people
+    summary: A data breach is the unauthorised access to or disclosure of sensitive information, such as personal data, credentials, intellectual property or customer records. Breaches often follow other threats, such as unpatched systems, misconfiguration or stolen credentials.
+    details:
+      business_consequences:
+        - Harm to individuals whose information is exposed
+        - Notification, credit monitoring, legal and regulatory costs
+        - Loss of customer trust and competitive position
+        - Long-term misuse of stolen data for fraud
+      defensive_principles:
+        - Know what sensitive data you hold, where it is and who can reach it
+        - Collect and keep only what is needed
+        - Encrypt data and separate stores so one failure does not expose everything
+        - Detect unusual data access and movement early
+      prevention:
+        - Classify data and apply controls in proportion to sensitivity
+        - Encrypt data at rest and in transit and manage keys separately
+        - Segment databases and limit query and export rights
+        - Remove unencrypted credentials from data stores and scripts
+        - Patch and harden systems that hold sensitive data
+      detection:
+        - Monitor database queries, exports and outbound transfers for anomalies
+        - Keep inspection and monitoring tools healthy, including their certificates
+        - Use data loss prevention where appropriate
+      incident_response:
+        - Contain access, preserve logs and determine scope
+        - Engage legal counsel to meet notification duties
+        - Communicate clearly with affected individuals
+      recovery:
+        - Fix the contributing weaknesses and verify the fixes
+        - Offer support to affected individuals where appropriate
+        - Report progress to leadership and regulators
+      workforce_education:
+        - Handling sensitive data according to its classification
+        - Recognising and reporting suspected data exposure
+        - Privacy-by-design for developers and data engineers
+      guidance:
+        - NIST Cybersecurity Framework 2.0
+        - NIST SP 800-53 Rev. 5
+        - GAO report GAO-18-559 on the 2017 Equifax breach
+    sources: [nist-csf-2, nist-sp-800-53, gao]
+    related:
+      - threat:unpatched-vulnerabilities
+      - threat:cloud-misconfiguration
+      - threat:credential-abuse
+      - "MITIGATED_BY control:data-classification"
+      - "MITIGATED_BY control:encryption-at-rest"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:anomaly-detection"
+      - "MITIGATED_BY control:incident-reporting"
+      - "ASSOCIATED_WITH incident:equifax-breach-2017"
+      - "ASSOCIATED_WITH incident:moveit-transfer-2023"
+      - "REGULATED_BY regulation:sec-cyber-disclosure-rule"
+      - component:database-encryption
+    last_verified: 2026-12-20
+
+  - slug: insider-threats
+    name: Insider threats
+    category: Data and people
+    summary: Insider threats come from people with legitimate access, such as employees, contractors or partners, who misuse it deliberately or cause harm by mistake. Accidental actions, like misdirected data or careless configuration, are far more common than malicious ones.
+    details:
+      business_consequences:
+        - Theft of intellectual property, source code or customer data
+        - Sabotage of systems or data by a disgruntled insider
+        - Accidental exposure or outages caused by well-meaning staff
+        - Legal and employment complications during investigations
+      defensive_principles:
+        - Give people the access they need and no more, and review it regularly
+        - Separate critical duties so no single person can cause major harm unnoticed
+        - Treat people fairly and support a culture where concerns can be raised
+        - Balance monitoring with privacy, law and workforce trust
+      prevention:
+        - Apply least privilege and just-in-time access for administrators
+        - Require approvals for high-risk actions such as mass deletion or data export
+        - Promptly remove access when people change roles or leave
+        - Coordinate HR, legal, security and management in an insider risk programme
+      detection:
+        - Monitor privileged activity and large or unusual data movements
+        - Review access logs for activity outside normal duties
+        - Provide confidential channels for reporting concerns
+      incident_response:
+        - Involve HR and legal from the outset
+        - Preserve evidence under appropriate legal authority
+        - Contain access without tipping off when investigations require
+      recovery:
+        - Restore affected data and systems
+        - Address process gaps that enabled the harm
+        - Support affected staff and maintain trust
+      workforce_education:
+        - Acceptable use and data handling expectations
+        - How to report concerns safely
+        - Common accidental-exposure scenarios and how to avoid them
+      guidance:
+        - NIST SP 800-53 Rev. 5 (PS, AC and AU families)
+        - CISA insider threat mitigation resources
+        - NIST Cybersecurity Framework 2.0
+    sources: [nist-sp-800-53, nist-csf-2, applied-insight-editorial]
+    related:
+      - threat:credential-abuse
+      - threat:data-breaches
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:privileged-access-management"
+      - "MITIGATED_BY control:roles-and-responsibilities"
+      - "MITIGATED_BY control:security-monitoring"
+      - "MITIGATED_BY control:security-policies"
+    last_verified: 2026-12-20
+
+  - slug: business-email-compromise
+    name: Business email compromise
+    category: Data and people
+    summary: Business email compromise is fraud in which criminals impersonate or take over an executive, supplier or partner email account to trick staff into sending money, changing bank details or sharing sensitive information.
+    details:
+      business_consequences:
+        - Direct financial loss through fraudulent payments that may not be recoverable
+        - Diverted payroll or supplier payments
+        - Exposure of sensitive documents and contracts
+        - Damage to supplier and customer relationships
+      defensive_principles:
+        - Payment and banking changes need verification outside email
+        - Protect email accounts as high-value assets
+        - Make it easy and expected to question unusual requests, even from executives
+      prevention:
+        - Require call-back verification using known numbers for payment and bank-detail changes
+        - Enforce multifactor authentication on email and finance systems
+        - Publish DMARC with an enforcement policy and flag external senders
+        - Apply dual approval for large or unusual payments
+      detection:
+        - Alert on new mailbox forwarding or filtering rules
+        - Watch for look-alike domains and unusual login activity on finance accounts
+        - Encourage staff to report suspicious requests
+      incident_response:
+        - Contact the bank immediately to attempt to recall payments
+        - Report to the FBI Internet Crime Complaint Center (IC3)
+        - Secure compromised accounts and review mailbox activity
+      recovery:
+        - Notify affected suppliers or customers
+        - Strengthen payment verification procedures
+        - Share lessons with finance and procurement teams
+      workforce_education:
+        - Red flags such as urgency, secrecy and changed bank details
+        - Verification steps that must be followed every time
+        - Who to call when something looks wrong
+      guidance:
+        - FBI IC3 business email compromise resources
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - IETF RFC 7489 (DMARC)
+    sources: [fbi-ic3, cisa-cpg, ietf-rfc]
+    related:
+      - threat:phishing-and-social-engineering
+      - threat:credential-abuse
+      - "MITIGATED_BY control:email-security"
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:security-awareness-training"
+      - component:email-infrastructure
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- advanced and emerging
+  - slug: advanced-persistent-threats
+    name: Advanced persistent threats
+    category: Advanced and emerging
+    summary: Advanced persistent threats are well-resourced, patient intruders, often linked by governments to state interests, who seek long-term access for espionage or pre-positioning. They favour stealthy techniques such as abusing trusted software, identity systems and cloud tokens.
+    details:
+      business_consequences:
+        - Long-term theft of sensitive communications, intellectual property or government data
+        - Costly, disruptive eviction that may require rebuilding identity systems
+        - Exposure of customers when an IT provider is used as a stepping stone
+        - National security implications for critical infrastructure
+      defensive_principles:
+        - Assume breach and limit what any single foothold can reach
+        - Protect identity infrastructure and signing keys as crown jewels
+        - Retain enough logs, for long enough, to investigate quietly
+        - Share and use threat intelligence through trusted partnerships
+      prevention:
+        - Adopt zero trust principles for users, devices and workloads
+        - Harden identity providers, federation and token-signing systems
+        - Restrict and monitor administrative and management tools
+        - Patch edge devices promptly, as they are frequent targets
+      detection:
+        - Hunt for anomalies in identity and cloud audit logs against known baselines
+        - Use threat intelligence and MITRE ATT&CK to guide detection coverage
+        - Monitor for unusual token use, new federation trusts and mailbox access
+      incident_response:
+        - Plan operational security so responders do not alert the intruder
+        - Coordinate with CISA, the FBI and affected vendors
+        - Treat compromised identity systems as fully breached
+      recovery:
+        - Rebuild identity and trust services when required
+        - Rotate keys and credentials broadly
+        - Strengthen logging and detection based on findings
+      workforce_education:
+        - Why defenders need detailed logging and baselines
+        - Protecting privileged and executive accounts
+        - Reporting unusual system behaviour promptly
+      guidance:
+        - CISA Zero Trust Maturity Model and NIST SP 800-207
+        - MITRE ATT&CK (defensive knowledge base)
+        - CSRB report on the Summer 2023 Microsoft Exchange Online intrusion
+    sources: [cisa-zero-trust, nist-sp-800-207, mitre-attack, cisa-csrb]
+    related:
+      - threat:software-supply-chain-compromise
+      - threat:credential-abuse
+      - "MITIGATED_BY control:zero-trust-access"
+      - "MITIGATED_BY control:threat-intelligence"
+      - "MITIGATED_BY control:centralized-logging"
+      - "MITIGATED_BY control:key-management"
+      - "MITIGATED_BY control:forensic-readiness"
+      - "ASSOCIATED_WITH incident:storm-0558-2023"
+      - "ASSOCIATED_WITH incident:solarwinds-orion-2020"
+      - "GUIDED_BY regulation:nist-sp-800-207"
+    last_verified: 2026-12-20
+
+  - slug: ai-system-threats
+    name: AI system threats
+    category: Advanced and emerging
+    summary: AI systems introduce new risks, such as manipulated training data, prompts that make models ignore instructions, leaked sensitive data, tampered model files and over-trusted automated actions. They also make existing threats like phishing cheaper to run at scale.
+    details:
+      business_consequences:
+        - Incorrect or harmful outputs that affect customers or decisions
+        - Leakage of confidential data through model outputs or logs
+        - Unauthorised actions when AI agents have excessive permissions
+        - Compromise through untrusted models, datasets or plugins
+      defensive_principles:
+        - Govern AI risk across its life cycle using the NIST AI RMF (Govern, Map, Measure, Manage)
+        - Treat models, datasets and prompts as part of the software supply chain
+        - Keep humans in the loop for consequential decisions and limit agent permissions
+        - Evaluate systems before and after deployment
+      prevention:
+        - Source models and datasets from trusted providers and verify integrity
+        - Apply least privilege and allow-lists to tools that AI agents can call
+        - Separate untrusted content from system instructions and validate outputs before acting on them
+        - Protect training data and model weights with access control and encryption
+      detection:
+        - Log prompts, outputs and tool calls with privacy safeguards
+        - Monitor for anomalous usage, data leakage and policy violations
+        - Run ongoing evaluations and red-team exercises within authorised programmes
+      incident_response:
+        - Disable affected features or agent capabilities quickly
+        - Assess data exposure and notify as required
+        - Roll back to known-good models or configurations
+      recovery:
+        - Retrain or replace compromised models and datasets
+        - Update evaluations and guardrails
+        - Document lessons in AI governance records
+      workforce_education:
+        - Responsible and secure use of AI tools at work
+        - Recognising AI-generated phishing and impersonation
+        - Secure design of AI-enabled applications
+      guidance:
+        - NIST AI Risk Management Framework 1.0
+        - OWASP guidance for large language model applications
+        - CISA Secure by Design principles
+    sources: [nist-ai-rmf, owasp, cisa-secure-by-design]
+    related:
+      - threat:software-supply-chain-compromise
+      - threat:phishing-and-social-engineering
+      - "MITIGATED_BY control:supply-chain-risk-management"
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:api-security"
+      - "MITIGATED_BY control:data-classification"
+      - "GUIDED_BY regulation:nist-ai-rmf"
+      - "REGULATED_BY regulation:eu-ai-act"
+      - component:ai-model-supply-chain
+      - component:ai-evaluation-and-governance-tooling
+      - technology:ai-agents
+    last_verified: 2026-12-20

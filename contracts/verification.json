@@ -1,0 +1,156 @@
+{
+ "_verified_on": "2026-12-20",
+ "acip-ci-intelligence-indicators": {
+  "status": "passed",
+  "repo": {
+   "commit": "21fe5d5934bf10a1e31bd2c8d5bfaa1826f5809b",
+   "commit_date": "2026-12-20",
+   "remote": "https://github.com/ekuelkpodar/Autonomous-Cyber-Defense"
+  },
+  "check": "packages.aigov.integrations.read(document, tenant)",
+  "result": {
+   "integrations_version": "integration-contracts-2026.12.1",
+   "contract_version": "0.1",
+   "sector_known": true,
+   "received": 49,
+   "accepted": 49,
+   "rejected": [],
+   "stored": 0,
+   "tenant_guard": true,
+   "error": "AiError"
+  }
+ },
+ "aegis-framework-catalog": {
+  "status": "passed",
+  "repo": {
+   "commit": "65491f9a7926833802993a57496c4c3c9c4a8510",
+   "commit_date": "2026-12-20",
+   "remote": "https://github.com/ekuelkpodar/AEGIS-T2A"
+  },
+  "check": "framework.schema.json + `npm run catalog:validate` with the framework added",
+  "result": {
+   "exit_code": 0,
+   "schema_errors": [],
+   "controls": 54,
+   "output": "Catalog OK: 4 framework(s), 283 control(s), 50 mapped rule(s), 69 control reference(s)\n  it-atlas-controls-1  Information Technology Intelligence Atlas defensive control library 1.0.0: 54 control(s)\n  nist-800-171-r2  NIST SP 800-171 Revision 2: 124 control(s)\n  nist-ai-rmf-1.0  NIST AI Risk Management Framework 1.0: 95 control(s)\n  owasp-llm-top10-2025  OWASP Top 10 for LLM Applications 2025: 10 control(s)\n\u25c7 injected env (0) from .env"
+  }
+ },
+ "nde-network-upload": {
+  "status": "passed",
+  "repo": {
+   "commit": "1588dfdc84063fc3b31226ce82ebac772f381cec",
+   "commit_date": "2026-12-20",
+   "remote": "https://github.com/ekuelkpodar/Network-Dynamics-Engine"
+  },
+  "check": "unde.api.networks.parse_edgelist and POST /api/networks/upload (TestClient)",
+  "result": [
+   {
+    "name": "IT Atlas fictional blueprint: Web request path",
+    "parse_nodes": 11,
+    "parse_edges": 12,
+    "kept_own_numbers": true,
+    "http_status": 200,
+    "network_id": true,
+    "detail": null,
+    "expected_nodes": 11,
+    "expected_edges": 12
+   },
+   {
+    "name": "IT Atlas fictional blueprint: Cloud-native application platform",
+    "parse_nodes": 11,
+    "parse_edges": 16,
+    "kept_own_numbers": true,
+    "http_status": 200,
+    "network_id": true,
+    "detail": null,
+    "expected_nodes": 11,
+    "expected_edges": 16
+   },
+   {
+    "name": "IT Atlas fictional blueprint: Identity federation and single sign-on",
+    "parse_nodes": 9,
+    "parse_edges": 10,
+    "kept_own_numbers": true,
+    "http_status": 200,
+    "network_id": true,
+    "detail": null,
+    "expected_nodes": 9,
+    "expected_edges": 10
+   },
+   {
+    "name": "IT Atlas fictional blueprint: Data platform pipeline",
+    "parse_nodes": 10,
+    "parse_edges": 12,
+    "kept_own_numbers": true,
+    "http_status": 200,
+    "network_id": true,
+    "detail": null,
+    "expected_nodes": 10,
+    "expected_edges": 12
+   },
+   {
+    "name": "IT Atlas fictional blueprint: AI inference service",
+    "parse_nodes": 10,
+    "parse_edges": 12,
+    "kept_own_numbers": true,
+    "http_status": 200,
+    "network_id": true,
+    "detail": null,
+    "expected_nodes": 10,
+    "expected_edges": 12
+   },
+   {
+    "name": "IT Atlas fictional blueprint: Email delivery path",
+    "parse_nodes": 9,
+    "parse_edges": 9,
+    "kept_own_numbers": true,
+    "http_status": 200,
+    "network_id": true,
+    "detail": null,
+    "expected_nodes": 9,
+    "expected_edges": 9
+   },
+   {
+    "name": "IT Atlas fictional blueprint: Software delivery pipeline",
+    "parse_nodes": 11,
+    "parse_edges": 10,
+    "kept_own_numbers": true,
+    "http_status": 200,
+    "network_id": true,
+    "detail": null,
+    "expected_nodes": 11,
+    "expected_edges": 10
+   },
+   {
+    "name": "IT Atlas fictional blueprint: DNS resolution path",
+    "parse_nodes": 9,
+    "parse_edges": 9,
+    "kept_own_numbers": true,
+    "http_status": 200,
+    "network_id": true,
+    "detail": null,
+    "expected_nodes": 9,
+    "expected_edges": 9
+   }
+  ]
+ },
+ "cloud-ontology": {
+  "status": "passed",
+  "check": "rdflib Turtle parse",
+  "result": {
+   "triples": 306,
+   "classes": 36,
+   "subclass_links": 35,
+   "ontologies": 1
+  },
+  "expected_classes": 36,
+  "counterpart": "ekuelkpodar/Cloud-Ontologies",
+  "counterpart_status": "not_verified",
+  "counterpart_reason": "The repository holds only README.md: there is no schema, ontology or code to verify against.",
+  "counterpart_repo": {
+   "commit": "28b722fa4c27a46865af82f2f2293d186c81e14e",
+   "commit_date": "2026-12-20",
+   "remote": "https://github.com/ekuelkpodar/Cloud-Ontologies"
+  }
+ }
+}

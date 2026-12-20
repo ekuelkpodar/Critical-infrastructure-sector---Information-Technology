@@ -1,0 +1,2 @@
+Copied verbatim from ekuelkpodar/AEGIS-T2A@65491f9a7926833802993a57496c4c3c9c4a8510 (compliance/catalog/schema/framework.schema.json), retrieved 2026-12-20.
+Used by tests/api/test_contracts.py so the AEGIS shape is checked on every test run; contracts/VERIFICATION.md records the full check against the live repository.

@@ -1,0 +1,172 @@
+# Critical inputs to IT hardware manufacturing and IT operations. Category-level, educational
+# descriptions only; no statistics are stated here - quantitative data belongs in
+# statistical_observations with provenance. No specific mines, plants or suppliers are named.
+table: materials
+items:
+  - slug: silicon-wafers
+    name: Silicon wafers
+    category: Semiconductor materials
+    summary: Thin, polished discs of ultra-pure single-crystal silicon on which almost all chips are built. Their quality limits how small and reliable chip features can be.
+    details:
+      what_it_is: Wafers are sliced from large single crystals of silicon grown from extremely pure polysilicon, then polished and cleaned to near-perfect flatness. Some are given additional epitaxial or insulating layers before fabrication.
+      role_in_it_sector: Every logic, memory and most power chips start as a silicon wafer. Wafer size, purity and defect levels affect manufacturing yield and cost across the semiconductor industry.
+      typical_sources: [Polysilicon refiners, Crystal growers and wafer manufacturers, Specialised wafer reclaim and polishing services]
+      dependent_technologies: [Logic and memory chips, Analog and power devices, Image sensors, Silicon photonics]
+      resilience_considerations: Wafer manufacturing is concentrated among a small number of specialised producers and requires long qualification periods before a fab can switch suppliers. Fabs manage this with multi-year agreements, qualified second sources and inventory buffers.
+    sources: [semi, nist-chips, applied-insight-editorial]
+    related: ["USED_IN segment:semiconductors", "USED_IN component:wafer-fabrication", "USED_IN facility:semiconductor-fab", "material:high-purity-quartz", "category:semiconductor-fabrication", "guidance:concentration-risk"]
+    last_verified: 2026-12-20
+
+  - slug: rare-earth-elements
+    name: Rare earth elements
+    category: Critical minerals
+    summary: A group of seventeen metallic elements used in powerful permanent magnets, polishing compounds and specialised electronic materials.
+    details:
+      what_it_is: The fifteen lanthanides plus scandium and yttrium. They are mined and then separated and refined through complex chemical processing before being made into metals, alloys, magnets and compounds.
+      role_in_it_sector: Neodymium-based permanent magnets are used in hard disk drive motors and actuators, cooling fans and many electric motors. Cerium compounds are used for precision polishing of glass and wafers, and other rare earths appear in phosphors, lasers and specialised components.
+      typical_sources: [Mining and concentration, Separation and refining facilities, Metal and alloy makers, Magnet manufacturers, Recycling of magnets and electronics]
+      dependent_technologies: [Hard disk drives, Cooling fans and motors, Optical and laser components, Precision polishing]
+      resilience_considerations: The U.S. Geological Survey lists rare earth elements as critical minerals because mining and especially processing are geographically concentrated. Diversified processing, recycling and design changes that reduce rare earth content are the main mitigation paths.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["USED_IN segment:hardware", "USED_IN component:storage-devices", "category:computer-hardware-makers", "guidance:concentration-risk", "PROTECTED_BY control:supply-chain-risk-management"]
+    last_verified: 2026-12-20
+
+  - slug: gallium-and-germanium
+    name: Gallium and germanium
+    category: Critical minerals
+    summary: Two minor metals, usually recovered as by-products of other metal refining, that are essential for compound semiconductors, optical fibre and infrared optics.
+    details:
+      what_it_is: Gallium is mostly recovered during alumina production and germanium mostly from zinc refining and coal fly ash. Both are refined to very high purity for electronic use.
+      role_in_it_sector: Gallium is used in gallium nitride and gallium arsenide devices for power conversion, radio-frequency electronics and LEDs. Germanium is used in fibre optic cable, infrared optics and silicon-germanium chips.
+      typical_sources: [By-product recovery at alumina refineries, By-product recovery from zinc refining, Refining and purification, Recycling of manufacturing scrap]
+      dependent_technologies: [Power electronics and fast chargers, Radio-frequency and wireless components, Optical fibre networks, LEDs and laser diodes]
+      resilience_considerations: Both are listed by USGS as critical minerals. Primary production is highly concentrated, and export restrictions announced by a major producing country in 2023 showed how quickly supply can tighten. Because they are by-products, supply does not respond easily to higher demand.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["USED_IN segment:semiconductors", "USED_IN component:analog-and-power-chips", "USED_IN component:submarine-cables", "category:semiconductor-fabrication", "guidance:concentration-risk"]
+    last_verified: 2026-12-20
+
+  - slug: helium
+    name: Helium
+    category: Industrial gases
+    summary: An inert gas used in semiconductor manufacturing for cooling, inert atmospheres and leak detection. It has few substitutes in some fab processes.
+    details:
+      what_it_is: A light, chemically inert gas extracted from certain natural gas deposits, purified and supplied as compressed gas or liquid.
+      role_in_it_sector: Fabs use helium to transfer heat during wafer processing, to provide inert environments, and to detect leaks in vacuum equipment. Liquid helium is also used to cool superconducting systems, including many quantum computing experiments.
+      typical_sources: [Extraction from helium-rich natural gas, Industrial gas suppliers, On-site recovery and recycling systems]
+      dependent_technologies: [Semiconductor wafer processing, Vacuum and leak-testing equipment, Superconducting and quantum computing research]
+      resilience_considerations: Helium supply comes from a limited number of production sources and has experienced repeated shortages. Fabs reduce exposure through recovery and recycling systems, contracts with multiple suppliers and process changes that use less helium.
+    sources: [usgs-nmic, semi, applied-insight-editorial]
+    related: ["USED_IN segment:semiconductors", "USED_IN facility:semiconductor-fab", "technology:quantum-computing", "material:neon-and-noble-gases"]
+    last_verified: 2026-12-20
+
+  - slug: neon-and-noble-gases
+    name: Neon and other noble gases
+    category: Industrial gases
+    summary: Neon, argon, krypton and xenon are used in the lasers and processes that pattern and etch chips. Neon is especially important for deep-ultraviolet lithography lasers.
+    details:
+      what_it_is: Rare atmospheric gases separated from air in large air separation plants, often as by-products of oxygen and nitrogen production, and purified for electronic use.
+      role_in_it_sector: Excimer lasers used in deep-ultraviolet photolithography use gas mixtures containing neon with argon or krypton and fluorine. Argon is widely used as an inert process gas, and krypton and xenon are used in some etch and deposition processes.
+      typical_sources: [Air separation plants, Specialty gas purification and blending, Gas recycling systems at fabs]
+      dependent_technologies: [Deep-ultraviolet photolithography, Plasma etch and deposition, Lighting and laser equipment]
+      resilience_considerations: Purification capacity for semiconductor-grade neon has been geographically concentrated, and supply disruptions linked to conflict in a producing region have caused price spikes. The industry has responded with new purification capacity, neon recycling and reduced consumption.
+    sources: [semi, applied-insight-editorial]
+    related: ["USED_IN segment:semiconductors", "USED_IN component:photolithography", "USED_IN facility:semiconductor-fab", "material:helium", "guidance:concentration-risk"]
+    last_verified: 2026-12-20
+
+  - slug: high-purity-quartz
+    name: High-purity quartz
+    category: Critical minerals
+    summary: Exceptionally pure natural quartz used to make the crucibles in which silicon crystals are grown and other quartz parts used in chip manufacturing.
+    details:
+      what_it_is: Quartz sand with extremely low levels of impurities, processed into fused quartz crucibles, tubes and other components that can withstand high temperatures without contaminating silicon.
+      role_in_it_sector: Single-crystal silicon for wafers is grown from molten silicon held in high-purity quartz crucibles. Quartz components are also used inside furnaces and process chambers in fabs.
+      typical_sources: [Specialised quartz mining and beneficiation, Fused quartz and crucible manufacturers, Synthetic quartz producers]
+      dependent_technologies: [Silicon crystal growth and wafer production, Fab furnace and chamber components, Solar-grade silicon production]
+      resilience_considerations: Deposits suitable for the highest-purity grades are rare and production is concentrated in a few places, so a local disruption such as a natural disaster can affect the wafer supply chain. Synthetic alternatives exist for some uses but are costlier.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["USED_IN segment:semiconductors", "material:silicon-wafers", "USED_IN component:wafer-fabrication", "guidance:concentration-risk"]
+    last_verified: 2026-12-20
+
+  - slug: specialty-chemicals-and-photoresists
+    name: Specialty chemicals and photoresists
+    category: Semiconductor materials
+    summary: Ultra-pure acids, solvents, gases, slurries and light-sensitive photoresists used at almost every step of chip fabrication. They link the IT Sector directly to the Chemical Sector.
+    details:
+      what_it_is: Electronic-grade chemicals manufactured and handled to extremely high purity, including wet chemicals for cleaning and etching, specialty process gases, chemical-mechanical polishing slurries, precursors for deposition and photoresists that record circuit patterns during lithography.
+      role_in_it_sector: Fabs depend on a continuous supply of many chemicals, each qualified for specific processes. A missing or out-of-specification chemical can halt production or reduce yield.
+      typical_sources: [Electronic chemical manufacturers, Specialty gas producers, Photoresist developers, On-site chemical distribution and recycling]
+      dependent_technologies: [Photolithography, Etch and cleaning, Thin-film deposition, Chemical-mechanical planarisation]
+      resilience_considerations: Some materials, notably advanced photoresists, come from a small number of suppliers, and qualification of alternatives takes time. Fabs also manage hazardous material safety and environmental requirements, which connects their operations to chemical-sector regulation.
+    sources: [semi, applied-insight-editorial]
+    related: ["USED_IN segment:semiconductors", "USED_IN component:photolithography", "USED_IN facility:semiconductor-fab", "DEPENDS_ON_CATEGORY sector:chemical", "guidance:concentration-risk"]
+    last_verified: 2026-12-20
+
+  - slug: copper
+    name: Copper
+    category: Metals
+    summary: The highly conductive metal used for the wiring inside chips, the traces on circuit boards, network cabling and the power distribution systems of data centres.
+    details:
+      what_it_is: A widely mined and recycled base metal, refined to high purity for electrical uses.
+      role_in_it_sector: Copper forms the interconnect layers that wire transistors together in modern chips, the conductive patterns on printed circuit boards, short-reach network cables, power cables, busbars and transformers in data centres, and heat sinks and cold plates in cooling systems.
+      typical_sources: [Mining and smelting, Refining, Recycled scrap, Wire, foil and component manufacturers]
+      dependent_technologies: [Chip interconnects, Printed circuit boards, Data centre power distribution, Cooling hardware, Copper network cabling]
+      resilience_considerations: Copper is globally traded with substantial recycling, but demand growth from electrification and data centre construction can raise prices and lengthen lead times for electrical equipment. Electronic-grade materials such as high-purity copper foil have more concentrated supply.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["USED_IN segment:hardware", "USED_IN segment:semiconductors", "USED_IN facility:hyperscale-data-center", "category:electronics-manufacturing"]
+    last_verified: 2026-12-20
+
+  - slug: tantalum
+    name: Tantalum
+    category: Critical minerals
+    summary: A dense, corrosion-resistant metal used mainly in small, reliable capacitors found on almost every circuit board, and in thin barrier layers in chips.
+    details:
+      what_it_is: A refractory metal produced from tantalum-bearing ores such as coltan and from recycled material, processed into powder, wire and sputtering targets.
+      role_in_it_sector: Tantalum capacitors store charge in a small volume and are valued for stability in servers, network equipment and mobile devices. Tantalum and its compounds are also used as barrier layers in chip wiring.
+      typical_sources: [Mining of tantalum-bearing ores, Processing and refining, Capacitor and sputtering target manufacturers, Recycling]
+      dependent_technologies: [Capacitors on circuit boards, Chip interconnect barrier layers, Mobile and embedded devices]
+      resilience_considerations: Tantalum is a USGS critical mineral and, as one of the conflict minerals, is subject to supply chain due diligence and reporting expectations in the United States and elsewhere. Manufacturers manage both supply concentration and responsible sourcing through audited smelter programmes and recycling.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["USED_IN segment:hardware", "USED_IN segment:semiconductors", "category:electronics-manufacturing", "PROTECTED_BY control:supply-chain-risk-management"]
+    last_verified: 2026-12-20
+
+  - slug: electricity
+    name: Electricity
+    category: Energy and utilities
+    summary: The single most important operating input for data centres, fabs and networks. IT facilities need a continuous, high-quality power supply backed by on-site emergency systems.
+    details:
+      what_it_is: Power delivered from the electric grid or generated on site, conditioned and distributed through transformers, switchgear, uninterruptible power supplies and power distribution units.
+      role_in_it_sector: Servers, storage, network equipment, cooling systems and fab tools all run on electricity. Data centres and AI compute facilities are large, continuous loads, and semiconductor fabs need very stable power because brief interruptions can scrap work in progress.
+      typical_sources: [Utility grid supply, Power purchase agreements for renewable or other generation, On-site backup generators, On-site generation and storage]
+      dependent_technologies: [All computing and networking equipment, Cooling systems, Uninterruptible power supplies, Semiconductor process tools]
+      resilience_considerations: IT facilities depend on the Energy Sector. They protect against outages with redundant utility feeds, uninterruptible power supplies, generators with fuel contracts and regular testing. Rapid growth in AI-related demand has made grid connection capacity and timing a planning constraint, a subject studied by the Department of Energy.
+    sources: [doe-data-centers, uptime-institute, applied-insight-editorial]
+    related: ["USED_IN segment:ai-infrastructure", "USED_IN segment:cloud-computing", "USED_IN facility:hyperscale-data-center", "USED_IN facility:ai-compute-facility", "USED_IN facility:semiconductor-fab", "DEPENDS_ON_CATEGORY sector:energy", "guidance:emergency-power-and-cooling", "material:lithium-ion-batteries"]
+    last_verified: 2026-12-20
+
+  - slug: cooling-water
+    name: Cooling and process water
+    category: Energy and utilities
+    summary: Water used to remove heat from data centres and, after intensive purification, to rinse wafers in chip fabs.
+    details:
+      what_it_is: Municipal, reclaimed or on-site water used in evaporative cooling towers, chilled-water systems and liquid cooling loops, and water purified to ultrapure standards for semiconductor manufacturing.
+      role_in_it_sector: Many data centres reject heat through water-based cooling, and fabs use large volumes of ultrapure water to clean wafers between process steps. The choice of cooling design trades water use against electricity use.
+      typical_sources: [Municipal water supply, Reclaimed and recycled water, On-site wells where permitted, On-site purification and recycling plants]
+      dependent_technologies: [Evaporative and chilled-water cooling, Direct-to-chip and immersion liquid cooling, Ultrapure water systems in fabs]
+      resilience_considerations: Water supply links IT facilities to the Water and Wastewater Systems Sector and to local drought conditions. Operators reduce risk with water recycling, reclaimed water, air-cooled or closed-loop designs and on-site storage, and they report water use as part of sustainability programmes.
+    sources: [doe-data-centers, uptime-institute, applied-insight-editorial]
+    related: ["USED_IN segment:ai-infrastructure", "USED_IN facility:hyperscale-data-center", "USED_IN facility:semiconductor-fab", "technology:liquid-cooling", "DEPENDS_ON_CATEGORY sector:water-and-wastewater", "guidance:emergency-power-and-cooling"]
+    last_verified: 2026-12-20
+
+  - slug: lithium-ion-batteries
+    name: Lithium-ion batteries
+    category: Energy and utilities
+    summary: Rechargeable batteries used in uninterruptible power supplies, network equipment backup and portable devices. They bridge the gap between a power failure and backup generation.
+    details:
+      what_it_is: Battery cells and packs that store energy using lithium-ion chemistry, assembled into battery cabinets with management systems that monitor charge, temperature and health.
+      role_in_it_sector: Uninterruptible power supplies in data centres and network sites keep equipment running for the seconds or minutes until generators start or loads are transferred. Laptops, phones and other devices also depend on them.
+      typical_sources: [Cell manufacturers, Battery pack and UPS system integrators, Mined and refined lithium, nickel, cobalt and graphite, Battery recycling]
+      dependent_technologies: [Uninterruptible power supplies, Network and telecom backup power, Portable computing devices, On-site energy storage]
+      resilience_considerations: Lithium-ion batteries offer longer life and smaller footprint than older lead-acid batteries but require careful fire risk management, including battery monitoring, separation and suppression systems, and adherence to fire codes. Their raw material supply chains include several USGS critical minerals.
+    sources: [usgs-nmic, uptime-institute, applied-insight-editorial]
+    related: ["USED_IN facility:hyperscale-data-center", "USED_IN facility:colocation-data-center", "USED_IN facility:edge-data-center", "material:electricity", "guidance:emergency-power-and-cooling", "DEPENDS_ON_CATEGORY sector:energy"]
+    last_verified: 2026-12-20

@@ -1,0 +1,213 @@
+# NAICS 2022 industries used to describe the Information Technology Sector (CISA Sector 13).
+# Codes and titles checked on 2026-12-20 against the official "2-6 digit 2022 Codes" file
+# published at https://www.census.gov/naics/ . Descriptions and examples are editorial summaries,
+# not the official NAICS definitions.
+#
+# NAICS classifies establishments by their main activity, so no single code equals "the IT sector".
+# This list combines the hardware manufacturing (334), software publishing (513), computing
+# infrastructure (518), information services (519) and IT services (5415) industries that the atlas
+# uses for statistics. Where an intermediate NAICS level is not part of the atlas key list, the
+# parent points at the nearest listed ancestor (for example 334413 -> 3344 rather than 33441).
+system: NAICS2022
+source: census-naics
+last_verified: 2026-12-20
+industries:
+  # ---- 334 Computer and electronic products ----------------------------------------------------
+  - code: "334"
+    title: Computer and Electronic Product Manufacturing
+    level: 3
+    parent: null
+    description: Establishments that make computers, computer peripherals, communications equipment, semiconductors and other electronic components, instruments and magnetic and optical media. It is the main statistical home of IT hardware manufacturing, although much of the hardware used in the United States is made or assembled abroad.
+    examples: [Computers and servers, Storage devices, Networking and telephone equipment, Semiconductors and printed circuit boards, Measuring and control instruments, Magnetic and optical media]
+
+  - code: "3341"
+    title: Computer and Peripheral Equipment Manufacturing
+    level: 4
+    parent: "334"
+    description: Establishments that make or assemble electronic computers and computer peripheral equipment such as storage devices, terminals, printers and input devices.
+    examples: [Servers and personal computers, Storage arrays and drives, Printers and scanners, Keyboards and displays]
+  - code: "33411"
+    title: Computer and Peripheral Equipment Manufacturing
+    level: 5
+    parent: "3341"
+    description: Industry group equivalent to 3341, covering computers, storage devices and other peripheral equipment.
+    examples: [Computer manufacturing, Storage device manufacturing, Terminal and peripheral manufacturing]
+  - code: "334111"
+    title: Electronic Computer Manufacturing
+    level: 6
+    parent: "33411"
+    description: Establishments that make or assemble electronic computers, including servers, mainframes, personal computers, workstations and laptops.
+    examples: [Servers, Mainframe computers, Personal computers and laptops, Workstations, Rugged and embedded computers]
+  - code: "334112"
+    title: Computer Storage Device Manufacturing
+    level: 6
+    parent: "33411"
+    description: Establishments that make computer storage devices that store and retrieve data, such as disk drives, solid-state storage units and tape drives.
+    examples: [Hard disk drives, Solid-state storage devices, Tape drives and libraries, Storage subsystems]
+  - code: "334118"
+    title: Computer Terminal and Other Computer Peripheral Equipment Manufacturing
+    level: 6
+    parent: "33411"
+    description: Establishments that make computer terminals and other peripheral equipment such as printers, monitors, keyboards, scanners and point-of-sale terminals.
+    examples: [Computer terminals, Printers, Monitors, Keyboards and pointing devices, Scanners, Point-of-sale terminals]
+
+  - code: "3342"
+    title: Communications Equipment Manufacturing
+    level: 4
+    parent: "334"
+    description: Establishments that make equipment used to transmit voice, data and video signals, including telephone and data networking apparatus, broadcast and wireless equipment, and alarm and other communications equipment.
+    examples: [Network switches and routers, Telephone and data communications apparatus, Wireless and broadcast equipment, Alarm and signalling equipment]
+  - code: "334210"
+    title: Telephone Apparatus Manufacturing
+    level: 6
+    parent: "3342"
+    description: Establishments that make wire telephone and data communications equipment. In NAICS this includes many data networking products, such as routers, switches and gateways, as well as telephone sets and switching equipment.
+    examples: [Routers and switches, Network gateways and bridges, Telephone switching equipment, Telephone sets, Modems and data communications equipment]
+  - code: "334220"
+    title: Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing
+    level: 6
+    parent: "3342"
+    description: Establishments that make radio and television broadcast equipment and wireless communications equipment, such as cellular base station equipment, antennas and satellite communications gear.
+    examples: [Cellular base station equipment, Wireless networking equipment, Broadcast transmitters, Antennas, Satellite communications equipment]
+  - code: "334290"
+    title: Other Communications Equipment Manufacturing
+    level: 6
+    parent: "3342"
+    description: Establishments that make communications equipment not classified elsewhere, such as fire and burglar alarm systems and traffic signalling equipment.
+    examples: [Alarm system equipment, Signalling equipment, Intercom systems]
+
+  - code: "3344"
+    title: Semiconductor and Other Electronic Component Manufacturing
+    level: 4
+    parent: "334"
+    description: Establishments that make semiconductors, printed circuit boards and assemblies, and other electronic components such as capacitors, resistors and connectors.
+    examples: [Integrated circuits and memory chips, Bare printed circuit boards, Printed circuit assemblies, Capacitors and resistors, Connectors]
+  - code: "334412"
+    title: Bare Printed Circuit Board Manufacturing
+    level: 6
+    parent: "3344"
+    description: Establishments that make bare (unloaded) printed circuit boards, the laminated boards with conductive copper patterns on which electronic components are later mounted.
+    examples: [Single- and multi-layer circuit boards, Flexible circuit boards, Substrates for electronic assemblies]
+  - code: "334413"
+    title: Semiconductor and Related Device Manufacturing
+    level: 6
+    parent: "3344"
+    description: Establishments that make semiconductors and related solid-state devices, such as integrated circuits, memory chips, microprocessors, diodes, transistors, solar cells and light-emitting diodes. Wafer fabrication plants and many assembly and test operations are classified here.
+    examples: [Microprocessors and logic chips, Memory chips, Analog and power semiconductors, Diodes and transistors, Light-emitting diodes, Semiconductor wafers processed into devices]
+  - code: "334418"
+    title: Printed Circuit Assembly (Electronic Assembly) Manufacturing
+    level: 6
+    parent: "3344"
+    description: Establishments that load components onto printed circuit boards, producing finished circuit assemblies used inside computers, networking gear and other electronic products. Contract electronics manufacturers are often classified here.
+    examples: [Server motherboards, Network interface cards, Plug-in boards and modules, Assembled circuit boards for many industries]
+
+  - code: "3345"
+    title: Navigational, Measuring, Electromedical, and Control Instruments Manufacturing
+    level: 4
+    parent: "334"
+    description: Establishments that make navigation, measuring, electromedical and control instruments, including the test and measurement equipment used to develop and verify electronic and semiconductor products.
+    examples: [Electronic test and measurement instruments, Process control instruments, Navigation systems, Electromedical equipment]
+  - code: "3346"
+    title: Manufacturing and Reproducing Magnetic and Optical Media
+    level: 4
+    parent: "334"
+    description: Establishments that make blank magnetic and optical recording media and that mass-reproduce audio, video, software and other data on such media.
+    examples: [Blank magnetic tape and optical discs, Mass reproduction of software and data on physical media]
+
+  # ---- 513 Publishing (software) ---------------------------------------------------------------
+  - code: "513"
+    title: Publishing Industries
+    level: 3
+    parent: null
+    description: Establishments that publish newspapers, periodicals, books, directories and software. In NAICS 2022 software publishing sits in this subsector; only the software part (5132) is used by the atlas for the IT sector.
+    examples: [Software publishing, Book and periodical publishing, Directory publishing]
+  - code: "5132"
+    title: Software Publishers
+    level: 4
+    parent: "513"
+    description: Establishments that publish software, whether delivered on physical media, by download or as an online service. Publishers usually design, document, support and sell the software as well as distribute it.
+    examples: [Operating systems, Enterprise applications, Database software, Developer tools, Security software, Software delivered as a service]
+  - code: "513210"
+    title: Software Publishers
+    level: 6
+    parent: "5132"
+    description: The six-digit industry for software publishing. It covers operating systems, business and productivity applications, games and other software, including software offered by subscription over the internet.
+    examples: [Operating system software, Business applications, Database management software, Game software, Software-as-a-service applications]
+
+  # ---- 518 Computing infrastructure ------------------------------------------------------------
+  - code: "518"
+    title: Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services
+    level: 3
+    parent: null
+    description: Establishments that provide the infrastructure for hosting or data processing, including cloud computing, web hosting, colocation and data processing services. NAICS 2022 renamed this group to reflect cloud and computing infrastructure.
+    examples: [Cloud computing providers, Web and application hosting, Colocation and data centre services, Data processing and payroll processing services]
+  - code: "5182"
+    title: Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services
+    level: 4
+    parent: "518"
+    description: Industry group equivalent to 518. It covers providers of computing infrastructure such as cloud platforms and hosting, and providers of data processing and related services.
+    examples: [Infrastructure-as-a-service and platform-as-a-service providers, Hosting and colocation, Data processing services]
+  - code: "518210"
+    title: Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services
+    level: 6
+    parent: "5182"
+    description: The six-digit industry for computing infrastructure, data processing and hosting. It includes cloud storage and computing, web and application hosting, colocation and data processing services.
+    examples: [Cloud computing and storage services, Web hosting, Colocation facilities, Application hosting, Data processing and optical scanning services]
+
+  # ---- 519 Other information services ----------------------------------------------------------
+  - code: "519"
+    title: Web Search Portals, Libraries, Archives, and Other Information Services
+    level: 3
+    parent: null
+    description: Establishments that operate web search portals and other information services, together with libraries and archives. Only the web search portal and other information service part (5192, excluding libraries) is relevant to the IT sector.
+    examples: [Web search portals, Online information services, Libraries and archives]
+  - code: "5192"
+    title: Web Search Portals, Libraries, Archives, and Other Information Services
+    level: 4
+    parent: "519"
+    description: Industry group equivalent to 519, covering web search portals, libraries and archives, and all other information services.
+    examples: [Web search portals, Libraries and archives, Other information services]
+  - code: "519290"
+    title: Web Search Portals and All Other Information Services
+    level: 6
+    parent: "5192"
+    description: Establishments that operate web sites using a search engine to build and maintain large databases of internet addresses and content, and establishments that provide other information services not classified elsewhere.
+    examples: [Web search portals, Internet information services, Other information services not classified elsewhere]
+
+  # ---- 5415 Computer systems design --------------------------------------------------------------
+  - code: "5415"
+    title: Computer Systems Design and Related Services
+    level: 4
+    parent: null
+    description: Establishments that provide expertise in information technology, such as writing, modifying, testing and supporting software for clients, planning and designing computer systems, managing clients' computer facilities, and other professional IT services.
+    examples: [Custom software development, Systems integration, IT consulting, Managed IT and facilities services, Cybersecurity and IT support services]
+  - code: "54151"
+    title: Computer Systems Design and Related Services
+    level: 5
+    parent: "5415"
+    description: Industry equivalent to 5415, broken down into custom programming, systems design, facilities management and other computer related services.
+    examples: [Custom programming, Systems design and integration, Facilities management, Other computer services]
+  - code: "541511"
+    title: Custom Computer Programming Services
+    level: 6
+    parent: "54151"
+    description: Establishments that write, modify, test and support software to meet the needs of a particular customer.
+    examples: [Custom application development, Web site and application programming, Software maintenance for clients]
+  - code: "541512"
+    title: Computer Systems Design Services
+    level: 6
+    parent: "54151"
+    description: Establishments that plan and design computer systems that integrate hardware, software and communication technologies, often including installation, training and support. Systems integrators and many IT consultancies are classified here.
+    examples: [Systems integration, Information systems planning and design, Network and infrastructure design, Enterprise architecture consulting]
+  - code: "541513"
+    title: Computer Facilities Management Services
+    level: 6
+    parent: "54151"
+    description: Establishments that provide on-site management and operation of clients' computer systems and data processing facilities.
+    examples: [Computer facilities management, Outsourced data centre operations, On-site systems operation]
+  - code: "541519"
+    title: Other Computer Related Services
+    level: 6
+    parent: "54151"
+    description: Establishments that provide computer related services not classified elsewhere, such as disaster recovery services and software installation.
+    examples: [Computer disaster recovery services, Software installation services, Computer and peripheral setup services]

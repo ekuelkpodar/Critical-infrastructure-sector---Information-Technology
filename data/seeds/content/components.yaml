@@ -1,0 +1,2403 @@
+table: it_components
+sources:
+  - {slug: nist-sp-800-147, name: "SP 800-147, BIOS Protection Guidelines", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/147/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-193, name: "SP 800-193, Platform Firmware Resiliency Guidelines", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/193/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-fips-140-3, name: "FIPS 140-3, Security Requirements for Cryptographic Modules", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/fips/140-3/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: tcg-tpm-library, name: TPM 2.0 Library Specification, publisher: Trusted Computing Group, url: "https://trustedcomputinggroup.org/resource/tpm-library-specification/", license: TCG specification license (summarised only), access_method: manual}
+  - {slug: nist-sp-800-57, name: "SP 800-57 Part 1 Rev. 5, Recommendation for Key Management", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-88r2, name: "SP 800-88 Rev. 2, Guidelines for Media Sanitization", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/88/r2/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-125, name: "SP 800-125, Guide to Security for Full Virtualization Technologies", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/125/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-190, name: "SP 800-190, Application Container Security Guide", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/190/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-204, name: "SP 800-204, Security Strategies for Microservices-based Application Systems", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/204/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-209, name: "SP 800-209, Security Guidelines for Storage Infrastructure", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/209/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-81r3, name: "SP 800-81 Rev. 3, Secure Domain Name System (DNS) Deployment Guide", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/81/r3/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-189, name: "SP 800-189, Resilient Interdomain Traffic Exchange (BGP Security and DDoS Mitigation)", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/189/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-177, name: "SP 800-177 Rev. 1, Trustworthy Email", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/177/r1/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-63-4, name: "SP 800-63-4, Digital Identity Guidelines", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/63/4/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-218a, name: "SP 800-218A, Secure Software Development Practices for Generative AI and Dual-Use Foundation Models", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/218/a/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-ai-600-1, name: "NIST AI 600-1, AI Risk Management Framework: Generative Artificial Intelligence Profile", publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-ai-100-2, name: "NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/ai/100/2/e2025/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: kubernetes-docs, name: Kubernetes documentation, publisher: The Kubernetes Authors (CNCF), url: "https://kubernetes.io/docs/home/", license: CC BY 4.0, access_method: manual}
+  - {slug: cncf, name: Cloud Native Computing Foundation, publisher: Cloud Native Computing Foundation (Linux Foundation), url: "https://www.cncf.io/", license: Website terms of use, access_method: manual}
+items:
+  - slug: processors-cpus
+    name: Processors (CPUs)
+    category: Hardware
+    domain: hardware
+    summary: The central processing unit executes the instructions of operating systems and applications. Every server, laptop, phone and network appliance depends on one or more processors.
+    details:
+      what_it_is: A general-purpose integrated circuit that fetches, decodes and executes program instructions. Modern processors contain many cores, multiple levels of on-chip cache, memory controllers and dedicated units for tasks such as vector maths, encryption and virtualization.
+      how_it_works: Programs are compiled into the instruction set architecture (ISA) the processor understands, such as x86-64, Arm or RISC-V. Each core pipelines instructions, predicts branches, executes work out of order where it is safe to do so and writes results back to registers, caches and memory. Microcode and firmware initialise the chip at power-on and can be updated after shipment.
+      where_it_is_used:
+        - Data center servers that host cloud, enterprise and AI workloads
+        - Personal computers, phones and tablets
+        - Network switches, routers, firewalls and storage controllers
+        - Embedded and industrial devices across every critical infrastructure sector
+      dependencies:
+        - Leading-edge logic chip fabrication and advanced packaging
+        - Firmware and microcode supplied by the processor vendor and platform maker
+        - Memory (DRAM) and high-speed interconnects
+        - Reliable electricity and cooling
+      resilience_considerations: Processor supply depends on a small number of design houses and an even smaller number of leading-edge fabrication sites, so disruption in one place can ripple widely. Operators plan hardware refresh cycles, keep spare capacity and qualify more than one platform where practical so a supply gap or a platform-wide defect does not halt service.
+      security_considerations: Processors have been affected by hardware-level weaknesses such as speculative-execution side channels, which can let one workload infer data from another sharing the same core. Protections include timely microcode and firmware updates, operating system and hypervisor mitigations, disabling unneeded features, and isolating sensitive workloads on dedicated hardware where the risk warrants it.
+      standards:
+        - NIST SP 800-193 (Platform Firmware Resiliency Guidelines)
+        - NIST SP 800-53 Rev. 5 (SI-2 flaw remediation, SC-39 process isolation)
+        - RISC-V International ISA specifications
+      industries: ["334413", "334111", "5415"]
+    sources: [nist-sp-800-193, nist-sp-800-53, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:hardware"
+      - "DEPENDS_ON_CATEGORY component:logic-chips"
+      - "DEPENDS_ON_CATEGORY component:advanced-packaging"
+      - "DEPENDS_ON_CATEGORY component:firmware-uefi"
+      - component:memory-dram
+      - component:servers
+      - threat:firmware-and-hardware-threats
+      - "PROTECTED_BY control:patch-management"
+      - "PROTECTED_BY control:asset-inventory"
+      - material:silicon-wafers
+      - facility:semiconductor-fab
+      - ontology:compute-resource
+    last_verified: 2026-12-20
+
+  - slug: memory-dram
+    name: Memory (DRAM)
+    category: Hardware
+    domain: hardware
+    summary: Dynamic random-access memory holds the data and instructions a processor is actively working on. It is fast but volatile, so its contents disappear when power is removed.
+    details:
+      what_it_is: Main system memory built from DRAM chips mounted on modules (such as DIMMs) or stacked beside accelerators as high-bandwidth memory (HBM). Each bit is stored as charge in a tiny capacitor that must be refreshed many times per second.
+      how_it_works: The processor's memory controller reads and writes rows and columns of DRAM cells over a memory bus defined by standards such as DDR5 or LPDDR5. Server memory usually adds error-correcting code (ECC) so that single-bit errors are corrected and multi-bit errors are detected and reported.
+      where_it_is_used:
+        - Servers, where memory capacity often limits how many virtual machines or containers can run
+        - AI accelerators, which rely on high-bandwidth memory to feed their compute units
+        - Personal and mobile devices
+        - Caching layers and in-memory databases
+      dependencies:
+        - Memory chip fabrication, concentrated in a small number of manufacturers
+        - Processor memory controllers and platform firmware for training and configuration
+        - Advanced packaging for stacked high-bandwidth memory
+      resilience_considerations: Memory errors grow more likely as density increases, so ECC, error logging and predictive replacement of failing modules are standard reliability practice. Concentrated manufacturing means memory pricing and availability can swing sharply, which affects capacity planning for cloud and AI build-outs.
+      security_considerations: Research has shown that repeatedly accessing certain DRAM rows can disturb neighbouring cells (the Rowhammer class of issues), and that data can persist briefly after power loss. Mitigations include ECC, vendor refresh-management features, memory encryption offered by some platforms, and sanitising memory and media before hardware leaves an organisation's control.
+      standards:
+        - JEDEC DDR5 SDRAM standard (JESD79-5 series)
+        - JEDEC LPDDR5 and High Bandwidth Memory (HBM) standards
+        - NIST SP 800-88 Rev. 2 (media sanitization)
+      industries: ["334413", "33411", "334112"]
+    sources: [nist-sp-800-88r2, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:hardware"
+      - "DEPENDS_ON_CATEGORY component:memory-chips"
+      - "DEPENDS_ON_CATEGORY component:advanced-packaging"
+      - component:processors-cpus
+      - component:gpu-accelerators
+      - threat:firmware-and-hardware-threats
+      - "PROTECTED_BY control:encryption-at-rest"
+      - org:jedec
+      - material:silicon-wafers
+    last_verified: 2026-12-20
+
+  - slug: storage-devices
+    name: Storage devices (SSDs and HDDs)
+    category: Hardware
+    domain: hardware
+    summary: Solid-state drives and hard disk drives keep data when power is off. They hold operating systems, databases, backups and the objects stored in cloud services.
+    details:
+      what_it_is: Persistent storage media, chiefly NAND flash solid-state drives (SSDs) and magnetic hard disk drives (HDDs), plus tape for long-term archives. Drives are grouped into arrays, storage servers and distributed storage systems.
+      how_it_works: SSDs store data as charge in flash cells managed by a controller that spreads writes evenly (wear levelling) and corrects errors. HDDs record data magnetically on spinning platters. Host interfaces such as NVMe, SAS and SATA connect drives to servers, and software layers such as RAID, erasure coding and replication protect against drive failure.
+      where_it_is_used:
+        - Server boot and local data volumes
+        - Storage arrays, storage area networks and network-attached storage
+        - Object and block storage services in cloud data centers
+        - Backup and archive systems
+      dependencies:
+        - Memory chip fabrication for NAND flash
+        - Drive firmware and controllers
+        - Storage networking and servers
+      resilience_considerations: All drives eventually fail, so durability comes from redundancy across drives, servers and sites rather than from any single device. Teams monitor drive health telemetry, replace failing units early and keep at least one copy of important data offline or immutable so a single failure or malicious deletion cannot destroy every copy.
+      security_considerations: Drives that leave an organisation can expose data unless they are encrypted or properly sanitised. Self-encrypting drives, full-disk encryption with well-managed keys, signed drive firmware and documented sanitisation or destruction at end of life are the core protections.
+      standards:
+        - NVM Express (NVMe) specifications
+        - TCG Storage Opal and Enterprise security subsystem class specifications
+        - NIST SP 800-88 Rev. 2 (media sanitization)
+        - NIST SP 800-209 (storage infrastructure security)
+      industries: ["334112", "334413", "518210"]
+    sources: [nist-sp-800-209, nist-sp-800-88r2, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:hardware"
+      - "DEPENDS_ON_CATEGORY component:memory-chips"
+      - component:object-storage
+      - component:backup-and-replication
+      - threat:data-breaches
+      - threat:ransomware
+      - "PROTECTED_BY control:encryption-at-rest"
+      - "PROTECTED_BY control:immutable-backups"
+      - guidance:media-sanitization
+      - ontology:storage-resource
+    last_verified: 2026-12-20
+
+  - slug: servers
+    name: Servers
+    category: Hardware
+    domain: hardware
+    summary: Servers are computers built to run continuously and serve many users or applications at once. Racks of servers are the basic building block of every data center and cloud region.
+    details:
+      what_it_is: Rack-mounted or blade computers combining processors, memory, storage, network interfaces, redundant power supplies and a baseboard management controller (BMC) for out-of-band administration. Accelerated servers add GPUs or other AI accelerators.
+      how_it_works: Servers boot through platform firmware into an operating system or hypervisor, then run workloads such as web applications, databases or virtual machines. The BMC lets administrators power-cycle, monitor and reinstall the machine remotely, even when the main operating system is down.
+      where_it_is_used:
+        - Hyperscale, colocation, enterprise and edge data centers
+        - AI training and inference clusters
+        - On-premises systems in hospitals, factories, banks and government offices
+      dependencies:
+        - Processors, memory, storage and network interface cards
+        - Platform firmware and BMC firmware
+        - Data center power, cooling and network connectivity
+        - Hardware supply chains spanning design, assembly and logistics
+      resilience_considerations: Services stay available by spreading workloads across many servers, racks and sites so that any single machine can fail without user impact. Spare inventory, vendor support agreements and tested rebuild automation shorten recovery after hardware faults or a faulty firmware update.
+      security_considerations: Management controllers and firmware are high-value targets because they sit below the operating system. Isolating management networks, changing default credentials, keeping firmware current, verifying hardware provenance and using measured or secure boot reduce risk.
+      standards:
+        - DMTF Redfish (server management API)
+        - NIST SP 800-193 (Platform Firmware Resiliency Guidelines)
+        - NIST SP 800-147 (BIOS Protection Guidelines)
+      industries: ["334111", "518210", "541513"]
+    sources: [nist-sp-800-193, nist-sp-800-147, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:hardware"
+      - "DEPENDS_ON_CATEGORY component:processors-cpus"
+      - "DEPENDS_ON_CATEGORY component:memory-dram"
+      - "DEPENDS_ON_CATEGORY component:storage-devices"
+      - "DEPENDS_ON_CATEGORY component:firmware-uefi"
+      - component:trusted-platform-modules
+      - facility:hyperscale-data-center
+      - facility:colocation-data-center
+      - threat:firmware-and-hardware-threats
+      - "PROTECTED_BY control:secure-configuration"
+      - "PROTECTED_BY control:network-segmentation"
+      - guidance:hardware-chain-of-custody
+      - org:dmtf
+      - material:electricity
+      - ontology:compute-resource
+    last_verified: 2026-12-20
+
+  - slug: network-switches-routers
+    name: Network switches and routers
+    category: Hardware
+    domain: hardware
+    summary: Switches connect devices inside a network, and routers move traffic between networks. Together they carry every packet that crosses a data center, a campus or the internet.
+    details:
+      what_it_is: Specialised appliances with high-speed forwarding chips (ASICs), a control-plane processor and a network operating system. Switches forward frames within local networks; routers choose paths between networks using routing protocols.
+      how_it_works: The data plane looks up each packet's destination in hardware forwarding tables at line rate. The control plane runs protocols such as BGP and OSPF to learn routes and programs those tables. Operators configure devices by command line, APIs or centralised software-defined controllers.
+      where_it_is_used:
+        - Data center leaf-and-spine fabrics
+        - Enterprise campus and branch networks
+        - Internet service provider backbones and internet exchange points
+        - Cloud provider networks and edge sites
+      dependencies:
+        - Networking ASICs and processors
+        - Optical transceivers and cabling
+        - Network operating system software and firmware
+        - Routing protocols and address registries
+      resilience_considerations: Networks are built with redundant links and devices and with routing that converges around failures. Configuration errors are a common cause of large outages, so staged rollouts, automated validation, out-of-band management access and the ability to roll back quickly matter as much as hardware redundancy.
+      security_considerations: Network devices are attractive targets because they see and steer traffic. Removing exposed management interfaces, applying vendor updates promptly, enforcing strong administrator authentication, logging configuration changes and segmenting management traffic all lower risk.
+      standards:
+        - IEEE 802.1 and 802.3 (bridging and Ethernet)
+        - IETF RFC 4271 (BGP-4)
+        - NIST SP 800-189 (Resilient Interdomain Traffic Exchange)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      industries: ["334210", "334290", "518210"]
+    sources: [nist-sp-800-189, ietf-rfc, cisa-cpg]
+    related:
+      - "BELONGS_TO segment:hardware"
+      - "DEPENDS_ON_CATEGORY component:logic-chips"
+      - "DEPENDS_ON_CATEGORY component:firmware-uefi"
+      - component:bgp-routing
+      - component:high-speed-interconnects
+      - technology:software-defined-networking
+      - threat:denial-of-service
+      - threat:unpatched-vulnerabilities
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:patch-management"
+      - "PROTECTED_BY control:routing-security"
+      - facility:internet-exchange-point
+      - ontology:network-resource
+    last_verified: 2026-12-20
+
+  - slug: firmware-uefi
+    name: Firmware and UEFI
+    category: Hardware
+    domain: hardware
+    summary: Firmware is the low-level software built into hardware that starts a device and controls its components. UEFI is the modern standard firmware interface that boots most PCs and servers.
+    details:
+      what_it_is: Code stored in non-volatile memory on motherboards, drives, network cards, BMCs and other components. The Unified Extensible Firmware Interface (UEFI) defines how platform firmware initialises hardware and hands control to an operating system loader.
+      how_it_works: At power-on, firmware tests and configures the processor, memory and devices, then loads a boot loader. UEFI Secure Boot checks digital signatures on boot components against trusted keys, and measured boot records hashes of each stage into a TPM so the platform's state can later be verified.
+      where_it_is_used:
+        - Servers, PCs and laptops
+        - Storage drives, network interface cards and GPUs
+        - Baseboard management controllers
+        - Network and embedded devices
+      dependencies:
+        - Platform and component vendors that develop and sign firmware
+        - Trusted Platform Modules and signing key infrastructure
+        - Update delivery tools and processes
+      resilience_considerations: A faulty firmware update can render devices unbootable, so platforms increasingly include protected recovery images and the ability to roll back. NIST describes firmware resiliency as protecting, detecting corruption and recovering to a known-good state.
+      security_considerations: Malicious or vulnerable firmware runs beneath the operating system and can survive reinstallation. Signed updates, Secure Boot, write protection, measured boot with attestation, inventorying firmware versions and applying vendor updates are the main defences.
+      standards:
+        - UEFI Specification (UEFI Forum)
+        - NIST SP 800-147 (BIOS Protection Guidelines)
+        - NIST SP 800-193 (Platform Firmware Resiliency Guidelines)
+        - TCG PC Client Platform Firmware Profile Specification
+      industries: ["334111", "334418", "541511"]
+    sources: [nist-sp-800-147, nist-sp-800-193, tcg-tpm-library]
+    related:
+      - "BELONGS_TO segment:hardware"
+      - "DEPENDS_ON_CATEGORY component:trusted-platform-modules"
+      - component:servers
+      - component:processors-cpus
+      - threat:firmware-and-hardware-threats
+      - threat:faulty-updates-and-change-failures
+      - "PROTECTED_BY control:code-signing"
+      - "PROTECTED_BY control:patch-management"
+      - "PROTECTED_BY control:software-inventory"
+      - guidance:hardware-chain-of-custody
+    last_verified: 2026-12-20
+
+  - slug: hardware-security-modules
+    name: Hardware security modules (HSMs)
+    category: Hardware
+    domain: hardware
+    summary: A hardware security module is a tamper-resistant device that creates, stores and uses cryptographic keys without exposing them. Banks, certificate authorities and cloud key services rely on HSMs.
+    details:
+      what_it_is: A dedicated cryptographic appliance, card or cloud-hosted service that keeps secret and private keys inside a hardened boundary. Keys can be used for signing, encryption and decryption, but are designed never to leave the module in plaintext.
+      how_it_works: Applications send requests over interfaces such as PKCS#11 or KMIP. The HSM checks the caller's authorisation, performs the operation internally and returns only the result. Physical tamper detection can erase keys if the device is opened, and administrative actions often require multiple custodians.
+      where_it_is_used:
+        - Certificate authorities and public key infrastructure
+        - Payment processing and card issuance
+        - Cloud key management services
+        - Code-signing and firmware-signing systems
+        - Database and storage encryption key protection
+      dependencies:
+        - Validated cryptographic implementations
+        - Key ceremony procedures and trained custodians
+        - Network and application integration
+      resilience_considerations: If an HSM and its backups are lost, the keys and everything they protect may be unrecoverable. Organisations run clustered HSMs across sites, keep securely wrapped key backups and rehearse recovery under dual control.
+      security_considerations: An HSM is only as strong as the controls on who may ask it to use a key. Strict role separation, multi-person approval for sensitive actions, audit logging and monitoring of signing activity help prevent misuse of otherwise well-protected keys.
+      standards:
+        - FIPS 140-3 (Security Requirements for Cryptographic Modules)
+        - NIST SP 800-57 Part 1 Rev. 5 (key management)
+        - OASIS PKCS#11 and KMIP specifications
+        - PCI PIN Transaction Security (PTS) HSM requirements
+      industries: ["334118", "541512", "518210"]
+    sources: [nist-fips-140-3, nist-sp-800-57]
+    related:
+      - "BELONGS_TO segment:hardware"
+      - component:public-key-infrastructure
+      - component:database-encryption
+      - component:trusted-platform-modules
+      - "PROTECTED_BY control:key-management"
+      - "PROTECTED_BY control:privileged-access-management"
+      - control:code-signing
+      - threat:credential-abuse
+      - org:oasis-open
+      - "GUIDED_BY regulation:pci-dss"
+    last_verified: 2026-12-20
+
+  - slug: trusted-platform-modules
+    name: Trusted Platform Modules (TPMs)
+    category: Hardware
+    domain: hardware
+    summary: A Trusted Platform Module is a small security chip or firmware function that protects keys and records how a device booted. It underpins disk encryption, device identity and platform attestation.
+    details:
+      what_it_is: A standardised cryptographic coprocessor, implemented as a discrete chip, integrated into the processor or emulated in firmware. It provides protected key storage, a hardware random number generator and Platform Configuration Registers (PCRs) for recording boot measurements.
+      how_it_works: During measured boot each firmware and software stage is hashed into PCRs before it runs. Keys can be sealed so they are released only if the PCR values match an expected state, and the TPM can sign a quote of those values so a remote verifier can check that the device booted trusted code.
+      where_it_is_used:
+        - Full-disk encryption on laptops and servers
+        - Device identity for zero trust and network access
+        - Remote attestation of servers and cloud hosts
+        - Virtual TPMs presented to virtual machines
+      dependencies:
+        - Platform firmware that performs measured boot
+        - Operating system and attestation services
+        - Manufacturer endorsement certificates
+      resilience_considerations: Firmware updates change boot measurements, so organisations need procedures to update expected values and recovery keys so that legitimate changes do not lock users or servers out.
+      security_considerations: TPMs are designed to resist software attack but are not tamper-proof against determined physical attack. Using them with strong policies, keeping firmware current and pairing attestation with other zero trust signals provides layered assurance.
+      standards:
+        - TCG TPM 2.0 Library Specification
+        - ISO/IEC 11889 (TPM library)
+        - IETF RFC 9334 (Remote ATtestation procedureS architecture)
+      industries: ["334413", "334111"]
+    sources: [tcg-tpm-library, nist-sp-800-193, ietf-rfc]
+    related:
+      - "BELONGS_TO segment:hardware"
+      - component:firmware-uefi
+      - component:servers
+      - component:hardware-security-modules
+      - component:zero-trust-architecture
+      - technology:confidential-computing
+      - "PROTECTED_BY control:key-management"
+      - control:encryption-at-rest
+      - threat:firmware-and-hardware-threats
+    last_verified: 2026-12-20
+
+  - slug: logic-chips
+    name: Logic chips
+    category: Semiconductors
+    domain: semiconductors
+    summary: Logic chips perform computation and control. Processors, GPUs, networking ASICs and microcontrollers are all logic chips.
+    details:
+      what_it_is: Integrated circuits made of billions of transistors arranged into logic gates, registers and functional blocks. Categories include CPUs, GPUs and AI accelerators, application-specific integrated circuits (ASICs), field-programmable gate arrays (FPGAs) and microcontrollers.
+      how_it_works: Designers describe circuits in hardware description languages, verify them extensively and convert them into physical layouts using EDA software. Foundries manufacture the layouts on silicon wafers at a given process node, after which dies are tested, packaged and shipped.
+      where_it_is_used:
+        - Servers, PCs and mobile devices
+        - Network equipment and storage controllers
+        - AI training and inference systems
+        - Vehicles, medical devices and industrial control equipment
+      dependencies:
+        - Electronic design automation tools and semiconductor IP cores
+        - Wafer fabrication and photolithography
+        - Advanced packaging and test
+        - Ultra-pure materials, specialty chemicals and gases
+      resilience_considerations: Leading-edge logic manufacturing is geographically concentrated, and mature-node chips used in everyday equipment can be just as hard to source in a shortage. Diversifying suppliers, qualifying alternative parts and maintaining buffer inventory for critical components reduce exposure.
+      security_considerations: Risks include counterfeit or recycled parts, undocumented design changes and weaknesses introduced anywhere from design to test. Buying through authorised channels, verifying provenance, and using design and test assurance practices help manage these supply chain risks.
+      standards:
+        - NIST SP 800-161 Rev. 1 (cybersecurity supply chain risk management)
+        - SAE AS6171 (counterfeit electronic part detection)
+        - JEDEC JESD47 (stress-test-driven qualification of integrated circuits)
+      industries: ["334413", "3344"]
+    sources: [nist-chips, nist-sp-800-161, semi]
+    related:
+      - "BELONGS_TO segment:semiconductors"
+      - "DEPENDS_ON_CATEGORY component:electronic-design-automation"
+      - "DEPENDS_ON_CATEGORY component:wafer-fabrication"
+      - "DEPENDS_ON_CATEGORY component:photolithography"
+      - "DEPENDS_ON_CATEGORY component:semiconductor-ip-cores"
+      - component:processors-cpus
+      - component:gpu-accelerators
+      - material:silicon-wafers
+      - material:specialty-chemicals-and-photoresists
+      - facility:semiconductor-fab
+      - "PROTECTED_BY control:supply-chain-risk-management"
+      - "GUIDED_BY regulation:chips-and-science-act"
+      - category:semiconductor-design
+    last_verified: 2026-12-20
+
+  - slug: memory-chips
+    name: Memory chips
+    category: Semiconductors
+    domain: semiconductors
+    summary: Memory chips store data, either temporarily (DRAM) or persistently (NAND flash). They are produced in enormous volumes and are essential to every computing device.
+    details:
+      what_it_is: Semiconductor devices whose main purpose is storing bits. The two dominant types are DRAM for working memory and NAND flash for persistent storage, with NOR flash and other types used for firmware and specialised roles.
+      how_it_works: DRAM stores charge in capacitors that must be refreshed; NAND flash traps charge in cells stacked in many vertical layers (3D NAND). Memory production relies on highly repetitive cell arrays, extremely tight process control and high-volume manufacturing.
+      where_it_is_used:
+        - Server and PC memory modules and SSDs
+        - High-bandwidth memory beside AI accelerators
+        - Phones, vehicles and embedded devices
+      dependencies:
+        - Specialised memory fabs and photolithography
+        - Advanced packaging, especially die stacking
+        - Silicon wafers, gases and specialty chemicals
+      resilience_considerations: Memory manufacturing is concentrated among few companies and regions, and the market is cyclical, alternating between shortage and oversupply. Demand from AI systems for high-bandwidth memory has added pressure on capacity, so long-term supply agreements and design flexibility matter.
+      security_considerations: Supply chain integrity, counterfeit parts and firmware embedded in flash controllers are the main concerns. Provenance checks and secure firmware handling on storage controllers are typical safeguards.
+      standards:
+        - JEDEC memory standards (DDR, LPDDR, HBM)
+        - ONFI (Open NAND Flash Interface) specifications
+        - NIST SP 800-161 Rev. 1
+      industries: ["334413", "3344"]
+    sources: [nist-chips, semi, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:semiconductors"
+      - "DEPENDS_ON_CATEGORY component:wafer-fabrication"
+      - "DEPENDS_ON_CATEGORY component:advanced-packaging"
+      - component:memory-dram
+      - component:storage-devices
+      - component:gpu-accelerators
+      - material:silicon-wafers
+      - material:neon-and-noble-gases
+      - facility:semiconductor-fab
+      - org:jedec
+      - category:semiconductor-fabrication
+    last_verified: 2026-12-20
+
+  - slug: analog-and-power-chips
+    name: Analog and power chips
+    category: Semiconductors
+    domain: semiconductors
+    summary: Analog and power chips handle real-world signals and electricity, such as converting voltages, managing batteries and reading sensors. Every server and device needs many of them.
+    details:
+      what_it_is: Integrated circuits and discrete devices for power conversion and regulation, signal conditioning, data conversion (analog-to-digital and digital-to-analog), radio frequency and sensing. Many use mature process nodes and materials such as silicon carbide or gallium nitride for power handling.
+      how_it_works: Voltage regulators step power down to the precise levels processors need; power management chips sequence power-up and protect against faults; data converters translate between physical signals and digital values.
+      where_it_is_used:
+        - Server power supplies and voltage regulator modules
+        - Uninterruptible power supplies and data center power distribution
+        - Network optics and radio equipment
+        - Consumer, automotive and industrial electronics
+      dependencies:
+        - Mature-node and specialty fabs
+        - Compound semiconductor materials such as gallium
+        - Packaging and test capacity
+      resilience_considerations: Analog and power parts are often single-sourced in a specific board design, so a shortage of an inexpensive part can stop production of an expensive system. Qualifying alternates and tracking end-of-life notices are important.
+      security_considerations: The main risks are counterfeit parts and quality escapes that cause failures. Authorised sourcing and incoming inspection are the usual safeguards.
+      standards:
+        - JEDEC JESD47 (IC qualification)
+        - AEC-Q100 (automotive IC qualification, often used as a reliability reference)
+        - SAE AS6171 (counterfeit detection)
+      industries: ["334413", "3344", "334418"]
+    sources: [nist-chips, semi, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:semiconductors"
+      - "DEPENDS_ON_CATEGORY component:wafer-fabrication"
+      - material:gallium-and-germanium
+      - material:silicon-wafers
+      - material:electricity
+      - component:servers
+      - facility:semiconductor-fab
+      - "PROTECTED_BY control:supply-chain-risk-management"
+    last_verified: 2026-12-20
+
+  - slug: electronic-design-automation
+    name: Electronic design automation (EDA)
+    category: Semiconductors
+    domain: semiconductors
+    summary: Electronic design automation software is used to design, simulate and verify chips before they are manufactured. Modern chips cannot be built without it.
+    details:
+      what_it_is: A family of software tools for writing hardware descriptions, simulating behaviour, synthesising logic, placing and routing circuits, checking timing, power and manufacturing rules, and preparing data for photomasks.
+      how_it_works: Engineers describe a design in languages such as Verilog, SystemVerilog or VHDL. Tools synthesise it into gates for a target foundry process using that process's design kit, then place and route the layout and run sign-off checks before tape-out.
+      where_it_is_used:
+        - Chip design companies and in-house silicon teams
+        - Foundries, which supply process design kits to EDA flows
+        - Printed circuit board and system design
+      dependencies:
+        - Foundry process design kits (PDKs)
+        - Semiconductor IP cores
+        - Large compute clusters, increasingly in the cloud
+        - Specialised engineering talent
+      resilience_considerations: The EDA market is concentrated among a few suppliers and designs are tightly coupled to specific toolchains and foundry kits, so switching is slow. Export controls on design software can also affect access.
+      security_considerations: Design databases are highly valuable intellectual property. Access control, encryption, logging and careful handling of design data in shared or cloud environments protect against theft and tampering.
+      standards:
+        - IEEE 1800 (SystemVerilog)
+        - IEEE 1076 (VHDL)
+        - IEEE 1735 (encryption and management of electronic design IP)
+      industries: ["5132", "513210", "541512"]
+    sources: [nist-chips, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:semiconductors"
+      - component:logic-chips
+      - component:semiconductor-ip-cores
+      - "DEPENDS_ON_CATEGORY component:ai-training-clusters"
+      - threat:data-breaches
+      - threat:insider-threats
+      - "PROTECTED_BY control:data-classification"
+      - org:ieee
+      - category:semiconductor-design
+    last_verified: 2026-12-20
+
+  - slug: wafer-fabrication
+    name: Wafer fabrication
+    category: Semiconductors
+    domain: semiconductors
+    summary: Wafer fabrication is the factory process that builds transistors and wiring onto silicon wafers. It takes place in fabs, among the most complex factories ever built.
+    details:
+      what_it_is: The front-end manufacturing sequence of deposition, lithography, etching, doping, cleaning and metrology repeated hundreds of times to build layers of a chip on a wafer.
+      how_it_works: Wafers travel through clean rooms between process tools in carefully controlled sequences. Each step is measured and adjusted using statistical process control and fab-wide automation software. Yield depends on controlling contamination, materials and tool performance.
+      where_it_is_used:
+        - Leading-edge logic foundries
+        - Memory fabs
+        - Mature-node, analog, power and specialty fabs
+      dependencies:
+        - Photolithography and other process tools
+        - Silicon wafers, ultra-pure water, gases and specialty chemicals
+        - Stable, high-quality electricity
+        - Highly skilled technicians and engineers
+      resilience_considerations: Fabs take years to build and cannot be relocated quickly. Interruptions to power, water, gases or chemicals, natural hazards and geopolitical events can halt output. Public programmes such as CHIPS for America aim to broaden manufacturing locations.
+      security_considerations: Fabs rely on networked equipment and operational technology, and some industry incidents have involved malware disrupting tools. Segmenting fab networks, controlling tool software updates and protecting recipes and process data are key practices; SEMI publishes equipment cybersecurity standards for this purpose.
+      standards:
+        - SEMI E187 (specification for cybersecurity of fab equipment)
+        - SEMI E188 (malware-free equipment integration)
+        - ISO 14644 (clean rooms)
+      industries: ["334413", "3344"]
+    sources: [nist-chips, semi]
+    related:
+      - "BELONGS_TO segment:semiconductors"
+      - "DEPENDS_ON_CATEGORY component:photolithography"
+      - component:logic-chips
+      - component:memory-chips
+      - facility:semiconductor-fab
+      - material:silicon-wafers
+      - material:specialty-chemicals-and-photoresists
+      - material:helium
+      - material:neon-and-noble-gases
+      - material:cooling-water
+      - material:electricity
+      - "PROTECTED_BY control:network-segmentation"
+      - "GUIDED_BY regulation:chips-and-science-act"
+      - org:semi
+      - category:semiconductor-fabrication
+    last_verified: 2026-12-20
+
+  - slug: photolithography
+    name: Photolithography
+    category: Semiconductors
+    domain: semiconductors
+    summary: Photolithography uses light to print circuit patterns onto wafers. The smallest chip features are only possible with extreme ultraviolet (EUV) lithography machines.
+    details:
+      what_it_is: The process of projecting a pattern from a photomask onto a light-sensitive photoresist on the wafer, which is then developed and used to guide etching or deposition. Deep ultraviolet (DUV) and extreme ultraviolet (EUV) are the main production technologies.
+      how_it_works: A scanner aligns the wafer with nanometre precision and exposes it through optics. Resolution depends on wavelength and optics, so advanced nodes use EUV light or multiple DUV exposures per layer.
+      where_it_is_used:
+        - Every wafer fab, at many process steps per chip
+        - Photomask production
+      dependencies:
+        - A very small number of lithography tool suppliers
+        - Photomasks and photoresists
+        - Specialty gases, optics and precision components
+      resilience_considerations: Advanced lithography tools come from very few suppliers and are subject to export controls, making them a strategic chokepoint. Service, spare parts and skilled field engineers are as important as the tools themselves.
+      security_considerations: Lithography tools and masks embody valuable intellectual property, and tools are networked for monitoring. Controlled remote service access and protection of mask data are core safeguards.
+      standards:
+        - SEMI standards for lithography equipment and photomasks
+        - SEMI E187 (fab equipment cybersecurity)
+      industries: ["334413", "3344"]
+    sources: [semi, nist-chips]
+    related:
+      - "BELONGS_TO segment:semiconductors"
+      - component:wafer-fabrication
+      - material:specialty-chemicals-and-photoresists
+      - material:neon-and-noble-gases
+      - material:high-purity-quartz
+      - facility:semiconductor-fab
+      - org:semi
+    last_verified: 2026-12-20
+
+  - slug: advanced-packaging
+    name: Advanced packaging
+    category: Semiconductors
+    domain: semiconductors
+    summary: Advanced packaging connects one or more chips into a single module with very short, dense connections. It is now central to AI accelerators and high-bandwidth memory.
+    details:
+      what_it_is: Back-end techniques such as 2.5D interposers, 3D die stacking, fan-out wafer-level packaging and hybrid bonding that combine multiple dies (chiplets, logic and memory) into one package.
+      how_it_works: Dies are placed on silicon or organic interposers or stacked on top of each other and connected with microbumps or through-silicon vias. This shortens wiring, increases bandwidth and lets different process technologies be combined.
+      where_it_is_used:
+        - AI accelerators with stacked high-bandwidth memory
+        - High-end server processors built from chiplets
+        - Mobile system-on-chip packages
+      dependencies:
+        - Packaging and test facilities (OSATs and foundries)
+        - Substrates, interposers and bonding materials
+        - Die-to-die interface standards
+      resilience_considerations: Advanced packaging capacity has been a bottleneck for AI hardware, and it is geographically concentrated. Building packaging capacity in more regions is a stated goal of programmes such as CHIPS for America.
+      security_considerations: Combining dies from several sources raises questions of provenance and trust between dies. Supply chain verification and emerging die-to-die security features help address them.
+      standards:
+        - UCIe (Universal Chiplet Interconnect Express) specification
+        - JEDEC HBM standards
+        - JEDEC and IPC packaging reliability standards
+      industries: ["334413", "3344"]
+    sources: [nist-chips, semi]
+    related:
+      - "BELONGS_TO segment:semiconductors"
+      - component:logic-chips
+      - component:memory-chips
+      - component:gpu-accelerators
+      - technology:chiplets
+      - facility:assembly-and-test-facility
+      - material:copper
+      - "GUIDED_BY regulation:chips-and-science-act"
+    last_verified: 2026-12-20
+
+  - slug: semiconductor-ip-cores
+    name: Semiconductor IP cores
+    category: Semiconductors
+    domain: semiconductors
+    summary: IP cores are reusable, pre-designed building blocks such as processor cores, memory controllers and interfaces that chip designers license instead of building from scratch.
+    details:
+      what_it_is: Verified designs delivered as synthesisable code (soft IP) or as physical layouts for a specific process (hard IP). Examples include CPU cores, PCIe and Ethernet controllers, memory interfaces and security blocks.
+      how_it_works: Designers integrate licensed or open-source IP into a system-on-chip alongside their own logic, then verify the whole design. Instruction set architectures may be licensed (such as Arm) or open (such as RISC-V).
+      where_it_is_used:
+        - Systems-on-chip for phones, servers and embedded devices
+        - Custom accelerators and networking ASICs
+      dependencies:
+        - EDA tools and foundry process design kits
+        - Licensing agreements or open-source communities
+      resilience_considerations: Reliance on a single ISA or IP supplier creates licensing and export-control exposure. Open ISAs such as RISC-V give some organisations an additional option.
+      security_considerations: Flaws or hidden functions in third-party IP propagate into every chip that uses it. Design reviews, verification, IP provenance tracking and encryption of IP under IEEE 1735 are common protections.
+      standards:
+        - IEEE 1735 (IP encryption and rights management)
+        - RISC-V International specifications
+        - PCI-SIG PCI Express specifications
+      industries: ["334413", "5132", "541512"]
+    sources: [nist-chips, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:semiconductors"
+      - component:electronic-design-automation
+      - component:logic-chips
+      - technology:chiplets
+      - "PROTECTED_BY control:supply-chain-risk-management"
+      - category:semiconductor-design
+    last_verified: 2026-12-20
+
+  - slug: infrastructure-as-a-service
+    name: Infrastructure as a Service (IaaS)
+    category: Cloud computing
+    domain: cloud-computing
+    summary: IaaS lets customers rent virtual servers, storage and networks on demand. The customer manages the operating system and applications; the provider runs the physical infrastructure.
+    details:
+      what_it_is: The NIST service model in which the consumer can provision processing, storage, networks and other fundamental computing resources and run arbitrary software, without managing the underlying physical infrastructure.
+      how_it_works: Customers use a console or API to create virtual machines, block volumes, virtual networks and load balancers. The provider's control plane schedules these onto shared physical servers through hypervisors and meters usage for billing.
+      where_it_is_used:
+        - Hosting migrated enterprise applications
+        - Elastic compute for analytics and batch processing
+        - Development and test environments
+        - GPU instances for AI workloads
+      dependencies:
+        - Hypervisors and virtualization
+        - Servers, storage, networks and data center facilities
+        - Provider identity, API and control-plane services
+      resilience_considerations: Providers organise infrastructure into regions and availability zones; customers must still design applications to use more than one zone or region and to tolerate control-plane disruption. Exit and portability planning reduces concentration risk.
+      security_considerations: Under the shared responsibility model the customer secures operating systems, identities, network rules and data. Misconfigured access permissions and exposed storage or management ports are frequent causes of incidents, so posture management, least privilege and logging are essential.
+      standards:
+        - NIST SP 800-145 (definition of cloud computing)
+        - NIST SP 500-292 (cloud reference architecture)
+        - CSA Cloud Controls Matrix
+        - FedRAMP baselines (based on NIST SP 800-53)
+      industries: ["518210", "518"]
+    sources: [nist-sp-800-145, nist-sp-500-292, csa-ccm, fedramp]
+    related:
+      - "BELONGS_TO segment:cloud-computing"
+      - "DEPENDS_ON_CATEGORY component:hypervisors-virtualization"
+      - "DEPENDS_ON_CATEGORY component:servers"
+      - "DEPENDS_ON_CATEGORY component:identity-and-access-management"
+      - ontology:onto-iaas
+      - ontology:shared-responsibility
+      - threat:cloud-misconfiguration
+      - "PROTECTED_BY control:cloud-security-posture-management"
+      - "PROTECTED_BY control:least-privilege"
+      - "GUIDED_BY regulation:fedramp"
+      - "GUIDED_BY regulation:nist-sp-800-145"
+      - facility:hyperscale-data-center
+      - category:cloud-and-hosting-providers
+    last_verified: 2026-12-20
+
+  - slug: platform-as-a-service
+    name: Platform as a Service (PaaS)
+    category: Cloud computing
+    domain: cloud-computing
+    summary: PaaS gives developers a managed platform to deploy their code without running servers or operating systems themselves. Managed databases and application hosting are common examples.
+    details:
+      what_it_is: The NIST service model in which the consumer deploys applications built with provider-supported languages, libraries and tools onto cloud infrastructure, controlling the application and some configuration but not the underlying servers, operating systems or storage.
+      how_it_works: Developers push code or containers; the platform builds, deploys, scales and patches the runtime. Managed services such as databases, message queues and identity are consumed through APIs.
+      where_it_is_used:
+        - Web and API application hosting
+        - Managed databases, queues and analytics services
+        - Internal developer platforms
+      dependencies:
+        - IaaS, containers or serverless runtimes underneath
+        - Provider identity and network services
+        - Language runtimes and frameworks
+      resilience_considerations: Platforms simplify operations but can increase lock-in through proprietary APIs. Understanding the platform's availability commitments, regional failover options and data export paths is part of resilience planning.
+      security_considerations: The provider patches the platform, while the customer remains responsible for application code, secrets, data access and configuration. Secure defaults, secrets management and monitoring of platform audit logs are key.
+      standards:
+        - NIST SP 800-145
+        - NIST SP 500-292
+        - CSA Cloud Controls Matrix
+      industries: ["518210", "5132"]
+    sources: [nist-sp-800-145, nist-sp-500-292, csa-ccm]
+    related:
+      - "BELONGS_TO segment:cloud-computing"
+      - "DEPENDS_ON_CATEGORY component:infrastructure-as-a-service"
+      - "DEPENDS_ON_CATEGORY component:containers"
+      - component:relational-databases
+      - ontology:onto-paas
+      - ontology:shared-responsibility
+      - threat:cloud-misconfiguration
+      - "PROTECTED_BY control:secrets-management"
+      - "PROTECTED_BY control:secure-configuration"
+      - guidance:cloud-exit-planning
+    last_verified: 2026-12-20
+
+  - slug: software-as-a-service
+    name: Software as a Service (SaaS)
+    category: Cloud computing
+    domain: cloud-computing
+    summary: SaaS delivers complete applications over the internet, such as email, collaboration, payroll or CRM. Customers use the software; the provider runs everything underneath.
+    details:
+      what_it_is: The NIST service model in which the consumer uses the provider's applications running on cloud infrastructure, accessed through a browser, client or API, with only limited user-specific configuration under the consumer's control.
+      how_it_works: A single application instance usually serves many tenants, with logical separation of each customer's data. Users sign in, often through federated identity, and the provider handles updates, scaling and backups of the platform.
+      where_it_is_used:
+        - Email, office productivity and collaboration
+        - Customer relationship management and enterprise resource planning
+        - Human resources and payroll
+        - Security tooling delivered as a service
+      dependencies:
+        - The provider's PaaS and IaaS layers
+        - Identity federation and single sign-on
+        - Internet connectivity and DNS
+      resilience_considerations: SaaS outages affect many customers at once and customers have little control over recovery. Organisations keep independent exports or backups of critical SaaS data, maintain manual workarounds and assess provider continuity commitments.
+      security_considerations: Customers remain responsible for who has access and how data is shared. Strong authentication, careful management of third-party integrations and OAuth grants, audit logging and data loss prevention address common risks.
+      standards:
+        - NIST SP 800-145
+        - SOC 2 reports from providers
+        - ISO/IEC 27001 and ISO/IEC 27017 (cloud security controls)
+        - CSA Cloud Controls Matrix
+      industries: ["513210", "518210"]
+    sources: [nist-sp-800-145, aicpa-soc2, csa-ccm]
+    related:
+      - "BELONGS_TO segment:cloud-computing"
+      - "DEPENDS_ON_CATEGORY component:platform-as-a-service"
+      - "DEPENDS_ON_CATEGORY component:identity-and-access-management"
+      - ontology:onto-saas
+      - ontology:tenant
+      - threat:third-party-service-outages
+      - threat:credential-abuse
+      - "PROTECTED_BY control:multi-factor-authentication"
+      - "PROTECTED_BY control:third-party-risk-management"
+      - "GUIDED_BY regulation:soc-2"
+      - service:identity-federation
+    last_verified: 2026-12-20
+
+  - slug: hypervisors-virtualization
+    name: Hypervisors and virtualization
+    category: Cloud computing
+    domain: cloud-computing
+    summary: A hypervisor lets one physical server run many isolated virtual machines. Virtualization is the foundation of most cloud infrastructure and modern data centers.
+    details:
+      what_it_is: Software (sometimes assisted by firmware and hardware) that abstracts physical CPU, memory, storage and network resources and presents them as separate virtual machines, each with its own operating system.
+      how_it_works: Type 1 hypervisors run directly on hardware, while Type 2 hypervisors run on a host operating system. Processor virtualization extensions let guest code run at near-native speed while the hypervisor enforces isolation, schedules resources and emulates or passes through devices.
+      where_it_is_used:
+        - Public cloud IaaS
+        - Enterprise private clouds and server consolidation
+        - Virtual desktop infrastructure
+        - Network function virtualization in telecom networks
+      dependencies:
+        - Processors with virtualization extensions
+        - Platform firmware and management controllers
+        - Cluster management and storage systems
+      resilience_considerations: Live migration, high-availability clusters and snapshots make it easier to survive host failures and maintenance. However, the hypervisor management plane is a single point of control, so it must itself be protected and recoverable.
+      security_considerations: Isolation between virtual machines is the core security promise; a hypervisor flaw could undermine it. Keeping hypervisors patched, restricting management interfaces, separating management networks and monitoring administrative activity are key protections. Ransomware operators have targeted hypervisor management to encrypt many systems at once.
+      standards:
+        - NIST SP 800-125 (Guide to Security for Full Virtualization Technologies)
+        - DMTF Open Virtualization Format (OVF)
+        - CSA Cloud Controls Matrix
+      industries: ["5132", "518210", "541513"]
+    sources: [nist-sp-800-125, csa-ccm]
+    related:
+      - "BELONGS_TO segment:cloud-computing"
+      - "DEPENDS_ON_CATEGORY component:processors-cpus"
+      - "DEPENDS_ON_CATEGORY component:servers"
+      - component:infrastructure-as-a-service
+      - component:containers
+      - threat:ransomware
+      - threat:unpatched-vulnerabilities
+      - "PROTECTED_BY control:patch-management"
+      - "PROTECTED_BY control:privileged-access-management"
+      - "PROTECTED_BY control:network-segmentation"
+      - ontology:compute-resource
+      - org:dmtf
+    last_verified: 2026-12-20
+
+  - slug: containers
+    name: Containers
+    category: Cloud computing
+    domain: cloud-computing
+    summary: Containers package an application with everything it needs to run so it behaves the same everywhere. They start quickly and share the host operating system kernel.
+    details:
+      what_it_is: Lightweight, isolated runtime environments created from container images. Images bundle application code, libraries and configuration and are stored in registries.
+      how_it_works: A container runtime uses operating system features such as namespaces and control groups to isolate processes and limit resources. Images are built in layers, pulled from registries and run on any compatible host.
+      where_it_is_used:
+        - Microservice applications
+        - CI/CD build and test environments
+        - Machine learning training and serving
+        - Edge and on-premises deployments
+      dependencies:
+        - Host operating system kernel
+        - Container registries and image build pipelines
+        - Orchestration platforms such as Kubernetes
+      resilience_considerations: Containers make it easy to replace failed instances and roll back to earlier images. Reliance on public registries means mirroring critical images internally can protect against registry outages or removed images.
+      security_considerations: Because containers share a kernel, isolation is weaker than between virtual machines. Using minimal trusted base images, scanning and signing images, running as non-root, limiting privileges and keeping hosts patched are recommended in NIST SP 800-190.
+      standards:
+        - Open Container Initiative (OCI) image, runtime and distribution specifications
+        - NIST SP 800-190 (Application Container Security Guide)
+        - CIS Benchmarks for container platforms
+      industries: ["5132", "518210", "541511"]
+    sources: [nist-sp-800-190, cncf]
+    related:
+      - "BELONGS_TO segment:cloud-computing"
+      - component:kubernetes
+      - component:microservices
+      - component:ci-cd-pipelines
+      - component:open-source-dependencies
+      - threat:software-supply-chain-compromise
+      - "PROTECTED_BY control:code-signing"
+      - "PROTECTED_BY control:vulnerability-management"
+      - "PROTECTED_BY control:least-privilege"
+      - org:cncf
+      - org:linux-foundation
+      - ontology:workload
+    last_verified: 2026-12-20
+
+  - slug: kubernetes
+    name: Kubernetes
+    category: Cloud computing
+    domain: cloud-computing
+    summary: Kubernetes is an open-source system that runs and manages containers across a cluster of machines. It has become a common platform for cloud-native applications.
+    details:
+      what_it_is: A container orchestration platform, originally developed at Google and now a graduated project of the Cloud Native Computing Foundation. It schedules containers, restarts failed ones, scales workloads and manages networking and configuration.
+      how_it_works: Users declare a desired state (for example, three replicas of a service) in API objects. Controllers in the control plane continually reconcile actual state with desired state, scheduling pods onto worker nodes and managing services, storage and secrets.
+      where_it_is_used:
+        - Cloud-native application platforms in public and private clouds
+        - Managed Kubernetes services offered by cloud providers
+        - AI and data workloads
+        - Edge and telecom deployments
+      dependencies:
+        - Container runtimes and images
+        - The etcd key-value store for cluster state
+        - Underlying compute, network and storage
+        - Identity and certificate management
+      resilience_considerations: Kubernetes self-healing helps applications survive node failures, but the control plane and etcd must be run redundantly and backed up. Many organisations run multiple clusters across zones or regions to limit the impact of a cluster-wide misconfiguration.
+      security_considerations: Clusters are complex and defaults may not be secure. Role-based access control with least privilege, network policies, admission controls, protection of secrets, audit logging and regular upgrades are central practices described in Kubernetes and government hardening guidance.
+      standards:
+        - Kubernetes documentation and API conventions
+        - CIS Kubernetes Benchmark
+        - NSA/CISA Kubernetes Hardening Guide
+        - NIST SP 800-190
+      industries: ["5132", "518210"]
+    sources: [kubernetes-docs, cncf, nist-sp-800-190]
+    related:
+      - "BELONGS_TO segment:cloud-computing"
+      - "DEPENDS_ON_CATEGORY component:containers"
+      - component:microservices
+      - component:infrastructure-as-code
+      - component:observability-tooling
+      - service:cloud-native-platform
+      - threat:cloud-misconfiguration
+      - "PROTECTED_BY control:least-privilege"
+      - "PROTECTED_BY control:secrets-management"
+      - "PROTECTED_BY control:secure-configuration"
+      - org:cncf
+      - ontology:workload
+    last_verified: 2026-12-20
+
+  - slug: serverless-functions
+    name: Serverless functions
+    category: Cloud computing
+    domain: cloud-computing
+    summary: Serverless functions run small pieces of code in response to events, with the provider handling all servers and scaling. Customers pay only when the code runs.
+    details:
+      what_it_is: Function as a Service (FaaS), an execution model in which developers deploy individual functions that the platform runs on demand, often scaling to zero when idle.
+      how_it_works: Events such as HTTP requests, file uploads or queue messages trigger the platform to start a function instance, pass in the event and return results. Instances are short-lived and stateless, so persistent data lives in external services.
+      where_it_is_used:
+        - Event-driven data processing
+        - Lightweight APIs and webhooks
+        - Automation and glue code between services
+      dependencies:
+        - Provider runtimes and event sources
+        - Managed storage, databases and queues
+        - Identity roles granted to each function
+      resilience_considerations: Serverless platforms scale automatically but can hit concurrency limits, and functions depend heavily on other managed services. Retries, dead-letter queues and idempotent design help functions tolerate partial failures.
+      security_considerations: Each function's permissions should be narrowly scoped, since over-privileged functions are a common weakness. Input validation, dependency management, secrets management and monitoring of function logs remain the customer's job.
+      standards:
+        - CloudEvents specification (CNCF)
+        - OWASP Serverless Top 10 (community guidance)
+        - NIST SP 800-145 (service model context)
+      industries: ["518210", "5132"]
+    sources: [cncf, owasp, nist-sp-800-145]
+    related:
+      - "BELONGS_TO segment:cloud-computing"
+      - "DEPENDS_ON_CATEGORY component:platform-as-a-service"
+      - component:application-programming-interfaces
+      - component:stream-processing
+      - ontology:onto-faas
+      - threat:cloud-misconfiguration
+      - "PROTECTED_BY control:least-privilege"
+      - "PROTECTED_BY control:dependency-management"
+    last_verified: 2026-12-20
+
+  - slug: object-storage
+    name: Object storage
+    category: Cloud computing
+    domain: cloud-computing
+    summary: Object storage keeps files as objects in buckets, reachable over HTTP APIs. It scales to very large amounts of data and is the default home for backups, data lakes and web assets.
+    details:
+      what_it_is: A storage architecture that manages data as objects with metadata and a unique key, rather than as files in a hierarchy or blocks on a volume. Many products implement an S3-compatible API.
+      how_it_works: Objects are written via API, split and protected across many drives and servers using replication or erasure coding, and retrieved by key. Features include versioning, lifecycle rules, storage classes and object lock for write-once retention.
+      where_it_is_used:
+        - Backups and archives
+        - Data lakes and analytics
+        - Static website and media hosting
+        - AI training datasets and model artefacts
+      dependencies:
+        - Storage devices and servers
+        - Network and identity services
+        - Encryption key management
+      resilience_considerations: Object storage is designed for high durability within a region, but regional outages and accidental or malicious deletion still occur. Cross-region replication, versioning and object lock protect against these.
+      security_considerations: Publicly exposed buckets have been the source of many data exposures. Blocking public access by default, enforcing least-privilege policies, encrypting data, logging access and using posture management tools reduce risk.
+      standards:
+        - SNIA Cloud Data Management Interface (CDMI, ISO/IEC 17826)
+        - NIST SP 800-209 (storage security)
+        - CSA Cloud Controls Matrix
+      industries: ["518210"]
+    sources: [nist-sp-800-209, csa-ccm]
+    related:
+      - "BELONGS_TO segment:cloud-computing"
+      - "DEPENDS_ON_CATEGORY component:storage-devices"
+      - component:data-lakes
+      - component:backup-and-replication
+      - ontology:storage-resource
+      - threat:cloud-misconfiguration
+      - threat:data-breaches
+      - "PROTECTED_BY control:encryption-at-rest"
+      - "PROTECTED_BY control:immutable-backups"
+      - "PROTECTED_BY control:cloud-security-posture-management"
+    last_verified: 2026-12-20
+
+  - slug: version-control
+    name: Version control systems
+    category: Software engineering
+    domain: software-engineering
+    summary: Version control records every change to source code and configuration, who made it and why. Git is the most widely used system today.
+    details:
+      what_it_is: Tools and hosted platforms that store the history of files in repositories, support branching and merging, and enable code review through pull or merge requests.
+      how_it_works: Developers commit changes locally and push them to a shared repository. Distributed systems such as Git store content-addressed snapshots, so every clone has full history. Hosting platforms add access control, review workflows and integration with CI/CD.
+      where_it_is_used:
+        - Application and infrastructure code
+        - Configuration and policy as code
+        - Documentation and data science notebooks
+      dependencies:
+        - Repository hosting platforms or self-hosted servers
+        - Identity and access management
+        - Signing keys for commits and tags
+      resilience_considerations: Distributed version control means many copies exist, but hosted platforms also hold issues, reviews and pipeline configuration. Mirroring critical repositories and backing up platform metadata limit the impact of an outage or account loss.
+      security_considerations: Repositories can leak secrets and are a route to tampering with software. Branch protection, required reviews, signed commits, secret scanning, strong authentication and least-privilege access for automation tokens are recommended practices.
+      standards:
+        - NIST SP 800-218 (Secure Software Development Framework)
+        - SLSA source track (OpenSSF)
+        - OpenSSF Scorecard checks
+      industries: ["541511", "5132"]
+    sources: [nist-ssdf, slsa, openssf]
+    related:
+      - "BELONGS_TO segment:software-engineering"
+      - component:ci-cd-pipelines
+      - component:infrastructure-as-code
+      - service:software-delivery-pipeline
+      - threat:software-supply-chain-compromise
+      - threat:credential-abuse
+      - "PROTECTED_BY control:secrets-management"
+      - "PROTECTED_BY control:secure-software-development"
+      - "PROTECTED_BY control:multi-factor-authentication"
+      - "GUIDED_BY regulation:nist-sp-800-218"
+    last_verified: 2026-12-20
+
+  - slug: ci-cd-pipelines
+    name: CI/CD pipelines
+    category: Software engineering
+    domain: software-engineering
+    summary: Continuous integration and continuous delivery pipelines automatically build, test and release software. They turn code changes into running services quickly and repeatably.
+    details:
+      what_it_is: Automated workflows that run on every change, compiling code, running tests and security checks, producing artefacts and deploying them to environments.
+      how_it_works: A commit triggers a pipeline on build runners. Steps fetch dependencies, build artefacts such as container images, run unit, integration and security tests, sign and store artefacts, and promote them through staging to production, often with progressive rollout.
+      where_it_is_used:
+        - Software products and cloud services
+        - Infrastructure and configuration changes
+        - Machine learning model training and release
+      dependencies:
+        - Version control and build runners
+        - Package registries and artefact repositories
+        - Secrets for deploying to target environments
+      resilience_considerations: Pipelines are the path for both new features and urgent fixes, so their availability matters during incidents. Staged rollouts with automated rollback limit the impact of bad changes reaching production.
+      security_considerations: Build systems hold powerful credentials and can be abused to insert malicious code into trusted releases. Isolated and ephemeral build environments, least-privilege tokens, pinned dependencies, provenance attestation and artefact signing are core protections described by SLSA and the SSDF.
+      standards:
+        - SLSA build track (OpenSSF)
+        - NIST SP 800-218 (SSDF)
+        - NIST SP 800-204D (software supply chain security in DevSecOps CI/CD pipelines)
+      industries: ["541511", "5132"]
+    sources: [slsa, nist-ssdf]
+    related:
+      - "BELONGS_TO segment:software-engineering"
+      - "DEPENDS_ON_CATEGORY component:version-control"
+      - "DEPENDS_ON_CATEGORY component:open-source-dependencies"
+      - component:software-bill-of-materials
+      - component:containers
+      - service:software-delivery-pipeline
+      - threat:software-supply-chain-compromise
+      - threat:faulty-updates-and-change-failures
+      - "PROTECTED_BY control:code-signing"
+      - "PROTECTED_BY control:secrets-management"
+      - "PROTECTED_BY control:change-management-control"
+      - reliability:staged-rollouts
+      - incident:solarwinds-orion-2020
+    last_verified: 2026-12-20
+
+  - slug: software-bill-of-materials
+    name: Software bill of materials (SBOM)
+    category: Software engineering
+    domain: software-engineering
+    summary: An SBOM is a machine-readable list of the components inside a piece of software. It helps organisations quickly find out whether they are affected by a newly disclosed vulnerability.
+    details:
+      what_it_is: A formal, structured inventory of software components, their versions, suppliers and relationships, produced in standard formats such as SPDX or CycloneDX.
+      how_it_works: Build tools or scanners generate an SBOM as part of the release process. Consumers ingest SBOMs into inventory and vulnerability tools, matching components against advisories; VEX (Vulnerability Exploitability eXchange) statements can indicate whether a listed vulnerability actually affects the product.
+      where_it_is_used:
+        - Software procurement and supplier risk management
+        - Vulnerability response, such as determining exposure to a widely used library flaw
+        - Licence compliance
+      dependencies:
+        - Build systems and package managers
+        - Component identifiers such as package URLs and CPEs
+        - Vulnerability databases
+      resilience_considerations: SBOMs speed up response when a critical flaw is disclosed in a widely used component, reducing the time systems remain exposed.
+      security_considerations: SBOMs are only useful if accurate and kept current. They should be generated automatically, linked to specific releases, protected against tampering and combined with vulnerability management processes.
+      standards:
+        - SPDX (ISO/IEC 5962)
+        - CycloneDX (ECMA-424)
+        - Executive Order 14028 and OMB M-22-18
+        - CISA SBOM minimum elements guidance
+      industries: ["541511", "5132"]
+    sources: [spdx, cyclonedx, whitehouse-eo-14028]
+    related:
+      - "BELONGS_TO segment:software-engineering"
+      - component:open-source-dependencies
+      - component:ci-cd-pipelines
+      - threat:software-supply-chain-compromise
+      - threat:unpatched-vulnerabilities
+      - "PROTECTED_BY control:software-inventory"
+      - control:dependency-management
+      - "GUIDED_BY regulation:eo-14028"
+      - "GUIDED_BY regulation:eu-cyber-resilience-act"
+      - incident:log4shell-2021
+    last_verified: 2026-12-20
+
+  - slug: open-source-dependencies
+    name: Open-source dependencies
+    category: Software engineering
+    domain: software-engineering
+    summary: Most modern software is assembled from open-source libraries and packages written by others. These dependencies speed up development but also import their risks.
+    details:
+      what_it_is: Third-party open-source components pulled into applications directly or transitively through package managers such as npm, PyPI, Maven or crates.io.
+      how_it_works: A project declares dependencies in a manifest; a package manager resolves versions, downloads packages from registries and records exact versions in a lockfile. Each dependency may have its own dependencies, forming a deep tree.
+      where_it_is_used:
+        - Nearly all commercial and government software
+        - Operating systems, container images and firmware
+        - AI frameworks and tooling
+      dependencies:
+        - Public package registries
+        - Volunteer and company-supported maintainers
+        - Foundations such as the Linux Foundation and Apache Software Foundation
+      resilience_considerations: Critical projects can depend on very few maintainers. Supporting maintainers, mirroring packages internally and having plans for unmaintained components improve sustainability.
+      security_considerations: Risks include known vulnerabilities, typosquatted or malicious packages, compromised maintainer accounts and deliberate backdoors. Dependency pinning, vetting new packages, monitoring advisories, using SBOMs and preferring well-maintained projects (for example using OpenSSF Scorecard) reduce exposure.
+      standards:
+        - OpenSSF Scorecard and Concise Guide for Evaluating Open Source Software
+        - NIST SP 800-161 Rev. 1
+        - SLSA
+      industries: ["541511", "5132"]
+    sources: [openssf, nist-sp-800-161, slsa]
+    related:
+      - "BELONGS_TO segment:software-engineering"
+      - component:software-bill-of-materials
+      - component:ci-cd-pipelines
+      - threat:software-supply-chain-compromise
+      - threat:unpatched-vulnerabilities
+      - "PROTECTED_BY control:dependency-management"
+      - "PROTECTED_BY control:vulnerability-management"
+      - guidance:open-source-sustainability
+      - incident:xz-utils-backdoor-2024
+      - incident:log4shell-2021
+      - incident:heartbleed-2014
+      - org:openssf
+      - category:open-source-communities
+    last_verified: 2026-12-20
+
+  - slug: application-programming-interfaces
+    name: Application programming interfaces (APIs)
+    category: Software engineering
+    domain: software-engineering
+    summary: APIs are defined ways for software systems to talk to each other. Nearly every app, cloud service and partner integration runs on APIs.
+    details:
+      what_it_is: Contracts that specify requests, responses and behaviour between software components, commonly exposed over HTTP as REST, GraphQL or gRPC interfaces.
+      how_it_works: A client authenticates, sends a request to an endpoint and receives structured data such as JSON. API gateways handle routing, authentication, rate limiting and logging; specifications such as OpenAPI describe the interface.
+      where_it_is_used:
+        - Mobile and web applications talking to back ends
+        - Cloud provider control planes
+        - Business-to-business integrations and open banking
+        - AI model serving
+      dependencies:
+        - Identity and token services (OAuth 2.0, OpenID Connect)
+        - API gateways and load balancers
+        - DNS and TLS certificates
+      resilience_considerations: Dependency on external APIs creates hidden coupling. Timeouts, retries with backoff, circuit breakers, versioning and rate limits protect both providers and consumers.
+      security_considerations: Broken authorisation at the object level is among the most common API weaknesses. API inventories, strong authentication, per-object authorisation checks, input validation, rate limiting and monitoring follow guidance such as the OWASP API Security Top 10.
+      standards:
+        - OpenAPI Specification
+        - IETF RFC 6749 (OAuth 2.0) and RFC 9700 (OAuth 2.0 security best current practice)
+        - OWASP API Security Top 10
+      industries: ["541511", "5132", "518210"]
+    sources: [owasp, ietf-rfc]
+    related:
+      - "BELONGS_TO segment:software-engineering"
+      - component:microservices
+      - component:enterprise-integration
+      - component:identity-and-access-management
+      - service:web-request-path
+      - threat:data-breaches
+      - threat:credential-abuse
+      - "PROTECTED_BY control:api-security"
+      - "PROTECTED_BY control:encryption-in-transit"
+    last_verified: 2026-12-20
+
+  - slug: microservices
+    name: Microservices
+    category: Software engineering
+    domain: software-engineering
+    summary: Microservices architecture splits an application into small, independently deployable services that communicate over the network.
+    details:
+      what_it_is: An architectural style in which each service owns a specific business capability and its own data, and is developed, deployed and scaled independently.
+      how_it_works: Services communicate through APIs or messages. Supporting infrastructure includes service discovery, API gateways, service meshes for mutual TLS and traffic control, and distributed tracing.
+      where_it_is_used:
+        - Large-scale web and mobile platforms
+        - Cloud-native enterprise applications
+        - Platforms built on Kubernetes
+      dependencies:
+        - Containers and orchestration
+        - APIs, messaging and stream processing
+        - Observability tooling
+      resilience_considerations: Independent services can fail independently, but many network hops increase the risk of cascading failures. Timeouts, bulkheads, circuit breakers, graceful degradation and dependency mapping are essential.
+      security_considerations: More services mean more interfaces to secure. NIST SP 800-204 recommends authentication and authorisation between services, mutual TLS, centralised policy, secure service discovery and monitoring.
+      standards:
+        - NIST SP 800-204 (security strategies for microservices)
+        - NIST SP 800-204A and 800-204B (service mesh guidance)
+      industries: ["541511", "5132"]
+    sources: [nist-sp-800-204]
+    related:
+      - "BELONGS_TO segment:software-engineering"
+      - "DEPENDS_ON_CATEGORY component:containers"
+      - "DEPENDS_ON_CATEGORY component:application-programming-interfaces"
+      - component:kubernetes
+      - component:observability-tooling
+      - service:cloud-native-platform
+      - reliability:graceful-degradation
+      - reliability:dependency-mapping
+      - "PROTECTED_BY control:zero-trust-access"
+      - "PROTECTED_BY control:encryption-in-transit"
+    last_verified: 2026-12-20
+
+  - slug: infrastructure-as-code
+    name: Infrastructure as code (IaC)
+    category: Software engineering
+    domain: software-engineering
+    summary: Infrastructure as code defines servers, networks and cloud resources in text files that can be versioned, reviewed and applied automatically.
+    details:
+      what_it_is: The practice of managing infrastructure through declarative or procedural code, using tools such as Terraform or OpenTofu, cloud-native templates, Ansible or Kubernetes manifests.
+      how_it_works: Engineers write definitions in version control; a pipeline previews the planned changes, runs policy checks and applies them through provider APIs. State files track what has been deployed.
+      where_it_is_used:
+        - Cloud environment provisioning
+        - Kubernetes and platform configuration
+        - Network and security policy management
+      dependencies:
+        - Version control and CI/CD
+        - Cloud provider APIs and credentials
+        - Policy-as-code engines
+      resilience_considerations: IaC makes environments reproducible, enabling rebuilds after disasters. Detecting drift and testing changes before applying them help prevent configuration-induced outages.
+      security_considerations: A single change can expose many resources, and state files may contain secrets. Scanning templates for misconfigurations, peer review, protected state storage and least-privilege deployment credentials are recommended.
+      standards:
+        - CIS Benchmarks (for target configurations)
+        - NIST SP 800-53 Rev. 5 (CM configuration management family)
+        - CSA Cloud Controls Matrix
+      industries: ["541511", "541513"]
+    sources: [nist-sp-800-53, csa-ccm]
+    related:
+      - "BELONGS_TO segment:software-engineering"
+      - "DEPENDS_ON_CATEGORY component:version-control"
+      - component:ci-cd-pipelines
+      - component:configuration-management-database
+      - threat:cloud-misconfiguration
+      - "PROTECTED_BY control:secure-configuration"
+      - "PROTECTED_BY control:change-management-control"
+      - "PROTECTED_BY control:cloud-security-posture-management"
+      - reliability:runbooks-and-automation
+    last_verified: 2026-12-20
+
+  - slug: observability-tooling
+    name: Observability tooling
+    category: Software engineering
+    domain: software-engineering
+    summary: Observability tools collect metrics, logs and traces so engineers can understand what complex systems are doing and why they fail.
+    details:
+      what_it_is: Instrumentation libraries, collectors, storage back ends and dashboards for telemetry. OpenTelemetry has become a common vendor-neutral standard for instrumentation.
+      how_it_works: Applications and infrastructure emit metrics, structured logs and distributed traces. Collectors forward data to time-series databases and log stores, where engineers query it, build service-level indicators and set alerts.
+      where_it_is_used:
+        - Site reliability engineering and incident response
+        - Performance tuning and capacity planning
+        - Security monitoring through shared log pipelines
+      dependencies:
+        - Instrumentation in application code
+        - Storage and stream processing
+        - Time synchronization for correlating events
+      resilience_considerations: Observability systems must stay available during the incidents they help diagnose, so they are often hosted separately from the systems they watch.
+      security_considerations: Telemetry may contain sensitive data and is valuable evidence. Redacting secrets and personal data, controlling access, protecting log integrity and retaining logs per policy are important.
+      standards:
+        - OpenTelemetry specification (CNCF)
+        - NIST SP 800-92 (log management)
+        - OMB M-21-31 (federal logging maturity)
+      industries: ["5132", "541511", "541513"]
+    sources: [cncf, sre-book]
+    related:
+      - "BELONGS_TO segment:software-engineering"
+      - component:network-time-synchronization
+      - component:stream-processing
+      - reliability:observability
+      - reliability:service-level-objectives
+      - "PROTECTED_BY control:centralized-logging"
+      - control:security-monitoring
+      - org:cncf
+    last_verified: 2026-12-20
+
+  - slug: domain-name-system
+    name: Domain Name System (DNS)
+    category: Digital infrastructure
+    domain: digital-infrastructure
+    summary: DNS translates human-readable names like example.com into the IP addresses computers use. Almost every internet connection begins with a DNS lookup.
+    details:
+      what_it_is: A hierarchical, distributed naming system made up of the root zone, top-level domains, authoritative name servers for each domain and recursive resolvers operated by ISPs, enterprises and public services.
+      how_it_works: A recursive resolver answers a client query by following referrals from the root to the top-level domain to the authoritative server, then caches the answer for the record's time-to-live. DNSSEC adds digital signatures so resolvers can verify answers have not been altered; encrypted transports protect queries from observation.
+      where_it_is_used:
+        - Websites, email and nearly all internet applications
+        - Service discovery inside cloud and enterprise networks
+        - Certificate validation and email authentication records
+      dependencies:
+        - Root and TLD operators coordinated through ICANN and IANA
+        - Registrars and registries
+        - Anycast networks and BGP routing
+      resilience_considerations: DNS outages make otherwise healthy services unreachable. Using multiple authoritative DNS providers or anycast networks, sensible TTLs, and protecting registrar accounts improve resilience; the 2016 Dyn attack showed the impact of concentrated DNS dependency.
+      security_considerations: Threats include domain hijacking via registrar account takeover, cache poisoning and abuse of DNS for malware communication. Registrar locks and strong authentication, DNSSEC signing and validation, protective DNS filtering and monitoring are recommended in NIST SP 800-81 Rev. 3.
+      standards:
+        - IETF RFC 1034 and RFC 1035 (DNS)
+        - IETF RFC 4033-4035 (DNSSEC)
+        - IETF RFC 7858 (DNS over TLS) and RFC 8484 (DNS over HTTPS)
+        - NIST SP 800-81 Rev. 3 (Secure DNS Deployment Guide)
+      industries: ["518210", "519290", "5182"]
+    sources: [nist-sp-800-81r3, ietf-rfc, icann]
+    related:
+      - "BELONGS_TO segment:digital-infrastructure"
+      - "DEPENDS_ON_CATEGORY component:bgp-routing"
+      - component:content-delivery-networks
+      - component:email-infrastructure
+      - service:dns-resolution-path
+      - threat:routing-and-dns-hijacking
+      - threat:denial-of-service
+      - "PROTECTED_BY control:dns-security"
+      - incident:dyn-ddos-2016
+      - incident:facebook-outage-2021
+      - org:icann
+      - org:ietf
+      - category:internet-infrastructure-operators
+    last_verified: 2026-12-20
+
+  - slug: bgp-routing
+    name: BGP routing
+    category: Digital infrastructure
+    domain: digital-infrastructure
+    summary: The Border Gateway Protocol is how the tens of thousands of networks that make up the internet tell each other which addresses they can reach.
+    details:
+      what_it_is: The inter-domain routing protocol used between autonomous systems (ASes), such as ISPs, cloud providers, content networks and large enterprises.
+      how_it_works: Routers in neighbouring networks establish BGP sessions and exchange announcements of IP prefixes along with path attributes. Each network applies its own policy to select best paths. Historically BGP trusted announcements by default, which is why route origin validation and filtering are now promoted.
+      where_it_is_used:
+        - Internet service provider and backbone networks
+        - Cloud provider and content delivery network edges
+        - Internet exchange points
+        - Large enterprise and data center networks
+      dependencies:
+        - IP address allocations from regional internet registries
+        - Network routers and peering arrangements
+        - Resource Public Key Infrastructure (RPKI)
+      resilience_considerations: Route leaks and mistaken withdrawals have caused major outages, including the 2021 Facebook outage. Diverse upstream connectivity, careful change procedures and out-of-band access protect against self-inflicted and external routing failures.
+      security_considerations: Malicious or mistaken announcements can redirect or black-hole traffic. RPKI route origin validation, prefix filtering, MANRS practices and monitoring of announcements for one's own prefixes are the main defences.
+      standards:
+        - IETF RFC 4271 (BGP-4)
+        - IETF RFC 6480 (RPKI infrastructure) and RFC 6811 (origin validation)
+        - NIST SP 800-189
+        - MANRS actions
+      industries: ["5182", "518210", "519290"]
+    sources: [nist-sp-800-189, manrs, ietf-rfc]
+    related:
+      - "BELONGS_TO segment:digital-infrastructure"
+      - "DEPENDS_ON_CATEGORY component:ip-address-registries"
+      - "DEPENDS_ON_CATEGORY component:network-switches-routers"
+      - component:domain-name-system
+      - component:submarine-cables
+      - threat:routing-and-dns-hijacking
+      - "PROTECTED_BY control:routing-security"
+      - incident:facebook-outage-2021
+      - facility:internet-exchange-point
+      - org:arin
+    last_verified: 2026-12-20
+
+  - slug: ip-address-registries
+    name: IP address registries
+    category: Digital infrastructure
+    domain: digital-infrastructure
+    summary: Internet registries allocate IP addresses and autonomous system numbers and keep public records of who holds them. They are a quiet foundation of internet routing.
+    details:
+      what_it_is: The system formed by IANA and the five regional internet registries (AFRINIC, APNIC, ARIN, LACNIC and RIPE NCC) that distribute IPv4 and IPv6 address space and AS numbers and publish registration data.
+      how_it_works: IANA allocates large blocks to RIRs, which allocate to ISPs and organisations under community-developed policies. RIRs publish registration data through RDAP and WHOIS and operate RPKI trust anchors for signing route authorisations.
+      where_it_is_used:
+        - Network operators obtaining address space
+        - Route filtering and RPKI validation
+        - Abuse handling and incident investigation
+      dependencies:
+        - ICANN/IANA coordination
+        - Community policy processes
+        - Accurate registration data
+      resilience_considerations: IPv4 exhaustion has pushed operators toward IPv6 and address transfer markets; keeping registration and RPKI records accurate avoids reachability problems.
+      security_considerations: Hijacked or stale registrations can enable route hijacking. Organisations should secure their registry accounts, keep contact data current and publish Route Origin Authorizations.
+      standards:
+        - IETF RFC 7020 (Internet Numbers Registry System)
+        - IETF RFC 9082 and RFC 9083 (RDAP)
+        - IETF RFC 6480 (RPKI)
+      industries: ["519290", "5182"]
+    sources: [icann, ietf-rfc, manrs]
+    related:
+      - "BELONGS_TO segment:digital-infrastructure"
+      - component:bgp-routing
+      - threat:routing-and-dns-hijacking
+      - "PROTECTED_BY control:routing-security"
+      - org:arin
+      - org:icann
+    last_verified: 2026-12-20
+
+  - slug: content-delivery-networks
+    name: Content delivery networks (CDNs)
+    category: Digital infrastructure
+    domain: digital-infrastructure
+    summary: CDNs cache and serve web content from servers close to users, making sites faster and absorbing traffic spikes and attacks.
+    details:
+      what_it_is: Globally distributed networks of edge servers that cache static and dynamic content, terminate TLS, and often provide web application firewalls and DDoS protection.
+      how_it_works: DNS or anycast routing directs users to a nearby edge location. The edge serves cached content or fetches it from the origin, applying security rules and edge compute logic. Configuration changes propagate across the global network.
+      where_it_is_used:
+        - Websites, streaming media and software updates
+        - API acceleration and protection
+        - DDoS mitigation for critical services
+      dependencies:
+        - DNS, BGP and internet exchange connectivity
+        - Edge data centers
+        - TLS certificates and PKI
+      resilience_considerations: A few large CDNs serve a large share of web traffic, so a CDN-wide configuration error can make many sites unavailable at once, as the 2021 Fastly outage demonstrated. Multi-CDN strategies and staged configuration rollout reduce this risk.
+      security_considerations: CDNs protect origins but hold TLS keys and routing control. Locking origins to accept traffic only from the CDN, protecting CDN account access and reviewing edge rules are important.
+      standards:
+        - IETF RFC 9111 (HTTP caching)
+        - IETF RFC 8446 (TLS 1.3)
+        - OWASP guidance on web application firewalls
+      industries: ["518210", "5182"]
+    sources: [ietf-rfc, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:digital-infrastructure"
+      - "DEPENDS_ON_CATEGORY component:domain-name-system"
+      - "DEPENDS_ON_CATEGORY component:public-key-infrastructure"
+      - service:web-request-path
+      - threat:denial-of-service
+      - threat:third-party-service-outages
+      - incident:fastly-outage-2021
+      - facility:edge-data-center
+      - guidance:concentration-risk
+    last_verified: 2026-12-20
+
+  - slug: submarine-cables
+    name: Submarine cables
+    category: Digital infrastructure
+    domain: digital-infrastructure
+    summary: Undersea fibre-optic cables carry the great majority of intercontinental internet traffic, linking continents through cable landing stations.
+    details:
+      what_it_is: Fibre-optic cable systems laid on the seabed, with powered repeaters that amplify light signals, connecting landing stations on different coasts.
+      how_it_works: Light pulses carry data through multiple fibre pairs. Repeaters spaced along the cable are powered through a conductor from shore. Landing stations connect the cable to terrestrial networks and data centers.
+      where_it_is_used:
+        - Intercontinental internet and cloud connectivity
+        - Financial and government communications
+        - Connectivity for island nations
+      dependencies:
+        - Cable landing stations and terrestrial backhaul
+        - Specialised cable ships for laying and repair
+        - Electricity at landing stations
+      resilience_considerations: Cable faults happen regularly, often from fishing and anchors, and repairs depend on a limited fleet of repair ships. Route diversity, multiple landing points and capacity on several cable systems are key resilience measures.
+      security_considerations: Physical damage, whether accidental or deliberate, and protection of landing stations are the main concerns. Encryption of traffic in transit protects data confidentiality regardless of the path taken.
+      standards:
+        - ITU-T G.97x series recommendations for submarine optical systems
+        - International Cable Protection Committee recommendations
+      industries: ["5182", "334210"]
+    sources: [applied-insight-editorial, cisa-it-sector]
+    related:
+      - "BELONGS_TO segment:digital-infrastructure"
+      - facility:cable-landing-station
+      - component:bgp-routing
+      - "PROTECTED_BY control:encryption-in-transit"
+      - guidance:geographic-diversity
+      - material:copper
+      - sector:communications
+    last_verified: 2026-12-20
+
+  - slug: public-key-infrastructure
+    name: Public key infrastructure (PKI)
+    category: Digital infrastructure
+    domain: digital-infrastructure
+    summary: PKI issues and manages digital certificates that let systems prove their identity and set up encrypted connections, such as HTTPS.
+    details:
+      what_it_is: The combination of certificate authorities, registration processes, certificate policies, revocation services and trust stores that bind public keys to identities.
+      how_it_works: An entity proves control of a name or identity, and a certificate authority signs a certificate containing its public key. Clients validate the chain to a trusted root, check validity and revocation, and use the key in protocols such as TLS. Certificate Transparency logs publicly record issued web certificates.
+      where_it_is_used:
+        - HTTPS websites and APIs
+        - Code and firmware signing
+        - Device and workload identity, including mutual TLS
+        - Email signing and encryption
+      dependencies:
+        - Hardware security modules for CA keys
+        - Domain validation via DNS
+        - Accurate time for validity checks
+      resilience_considerations: Expired certificates are a frequent cause of outages. Automated issuance and renewal (for example via ACME) and inventories of certificates reduce this risk. Shorter certificate lifetimes make automation increasingly necessary.
+      security_considerations: Compromise of CA or signing keys can undermine trust broadly. Strong key protection, monitoring of Certificate Transparency logs, planned crypto-agility and preparing for post-quantum algorithms are central.
+      standards:
+        - IETF RFC 5280 (X.509 certificate profile)
+        - IETF RFC 8555 (ACME)
+        - IETF RFC 9162 (Certificate Transparency 2.0)
+        - CA/Browser Forum Baseline Requirements
+      industries: ["541512", "518210"]
+    sources: [ietf-rfc, nist-sp-800-57]
+    related:
+      - "BELONGS_TO segment:digital-infrastructure"
+      - "DEPENDS_ON_CATEGORY component:hardware-security-modules"
+      - "DEPENDS_ON_CATEGORY component:network-time-synchronization"
+      - component:domain-name-system
+      - technology:post-quantum-cryptography
+      - "PROTECTED_BY control:key-management"
+      - control:encryption-in-transit
+      - control:code-signing
+      - incident:storm-0558-2023
+      - incident:heartbleed-2014
+    last_verified: 2026-12-20
+
+  - slug: network-time-synchronization
+    name: Network time synchronization
+    category: Digital infrastructure
+    domain: digital-infrastructure
+    summary: Computers need to agree on the time to validate certificates, order transactions and correlate logs. Time is distributed through protocols like NTP and PTP, often traced back to GPS.
+    details:
+      what_it_is: Protocols and services that synchronise clocks across systems, including the Network Time Protocol (NTP), Precision Time Protocol (PTP) and reference sources such as GNSS receivers and national time laboratories.
+      how_it_works: Clients exchange timestamped packets with servers to estimate offset and delay and gradually correct their clocks. Stratum hierarchies trace back to reference clocks. PTP uses hardware timestamping for sub-microsecond precision.
+      where_it_is_used:
+        - Certificate and token validity checks
+        - Financial trading and transaction ordering
+        - Log correlation and forensics
+        - Telecom networks and distributed databases
+      dependencies:
+        - GNSS signals and national time standards such as NIST time services
+        - Network connectivity
+      resilience_considerations: Over-reliance on GNSS creates a single point of failure; using multiple independent time sources and holdover oscillators helps. Leap-second handling has caused outages in the past.
+      security_considerations: Spoofed time can break authentication and logging. Network Time Security (NTS), multiple sources, and monitoring for clock anomalies mitigate this.
+      standards:
+        - IETF RFC 5905 (NTPv4)
+        - IETF RFC 8915 (Network Time Security)
+        - IEEE 1588 (Precision Time Protocol)
+      industries: ["518210", "334290"]
+    sources: [ietf-rfc, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:digital-infrastructure"
+      - component:public-key-infrastructure
+      - component:observability-tooling
+      - component:relational-databases
+      - "PROTECTED_BY control:centralized-logging"
+      - org:nist
+      - org:ieee
+    last_verified: 2026-12-20
+
+  - slug: email-infrastructure
+    name: Email infrastructure
+    category: Digital infrastructure
+    domain: digital-infrastructure
+    summary: Email systems relay messages between organisations using decades-old protocols, now strengthened with authentication standards to resist spoofing.
+    details:
+      what_it_is: Mail transfer agents, mailbox services, DNS records and authentication mechanisms that deliver email between domains.
+      how_it_works: Sending servers look up the recipient domain's MX records and relay messages via SMTP. Receivers check SPF, DKIM and DMARC to decide whether a message really comes from the claimed domain, and TLS protects messages in transit between servers.
+      where_it_is_used:
+        - Business and government communication
+        - Account recovery and notifications
+        - Automated system alerts
+      dependencies:
+        - DNS
+        - PKI and TLS
+        - Mail service providers
+      resilience_considerations: Email is often the channel for incident communications, so organisations should have alternative communication paths if email is unavailable or compromised.
+      security_considerations: Email is a leading vector for phishing and business email compromise. SPF, DKIM and DMARC enforcement, filtering, user awareness training and strong authentication for mailboxes are core defences, as described in NIST SP 800-177 Rev. 1.
+      standards:
+        - IETF RFC 5321 (SMTP)
+        - IETF RFC 7208 (SPF), RFC 6376 (DKIM), RFC 7489 (DMARC)
+        - IETF RFC 8461 (MTA-STS)
+        - NIST SP 800-177 Rev. 1 (Trustworthy Email)
+      industries: ["518210", "5132"]
+    sources: [nist-sp-800-177, ietf-rfc]
+    related:
+      - "BELONGS_TO segment:digital-infrastructure"
+      - "DEPENDS_ON_CATEGORY component:domain-name-system"
+      - service:email-delivery-path
+      - threat:phishing-and-social-engineering
+      - threat:business-email-compromise
+      - "PROTECTED_BY control:email-security"
+      - "PROTECTED_BY control:security-awareness-training"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-20
+
+  - slug: relational-databases
+    name: Relational databases
+    category: Databases and data platforms
+    domain: databases
+    summary: Relational databases store data in tables with defined relationships and use SQL for queries. They run banking ledgers, inventories, patient records and countless business systems.
+    details:
+      what_it_is: Database management systems such as PostgreSQL, MySQL and commercial equivalents that organise data into tables of rows and columns, enforce schemas and constraints and provide transactions.
+      how_it_works: Applications send SQL queries; the database parses, plans and executes them using indexes. Transactions follow ACID properties (atomicity, consistency, isolation, durability), with a write-ahead log ensuring committed data survives crashes and enabling replication.
+      where_it_is_used:
+        - Financial, healthcare, government and retail systems of record
+        - SaaS application back ends
+        - Enterprise resource planning and customer systems
+      dependencies:
+        - Servers or managed cloud database services
+        - Storage with reliable write semantics
+        - Backup and replication tooling
+      resilience_considerations: Systems of record need clearly defined recovery point and recovery time objectives. Synchronous or asynchronous replicas, point-in-time recovery from logs and regular restore tests underpin resilience.
+      security_considerations: Databases are prime targets for data theft and ransomware. Least-privilege accounts, parameterised queries to prevent SQL injection, encryption at rest and in transit, activity monitoring and protected backups are core controls.
+      standards:
+        - ISO/IEC 9075 (SQL)
+        - NIST SP 800-53 Rev. 5 (AC, AU, SC and CP control families)
+        - CIS Benchmarks for database platforms
+        - OWASP SQL Injection Prevention Cheat Sheet
+      industries: ["5132", "518210", "541511"]
+    sources: [nist-sp-800-53, owasp, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:databases"
+      - "DEPENDS_ON_CATEGORY component:storage-devices"
+      - "DEPENDS_ON_CATEGORY component:backup-and-replication"
+      - component:database-encryption
+      - component:caching-layers
+      - threat:data-breaches
+      - threat:ransomware
+      - "PROTECTED_BY control:least-privilege"
+      - "PROTECTED_BY control:encryption-at-rest"
+      - "PROTECTED_BY control:immutable-backups"
+      - guidance:recovery-objectives
+      - incident:equifax-breach-2017
+    last_verified: 2026-12-20
+
+  - slug: nosql-databases
+    name: NoSQL databases
+    category: Databases and data platforms
+    domain: databases
+    summary: NoSQL databases store data in flexible forms such as documents, key-value pairs, wide columns or graphs, and often scale horizontally across many servers.
+    details:
+      what_it_is: A broad family of non-relational data stores, including document, key-value, wide-column and graph databases, many of them open source.
+      how_it_works: Data is partitioned (sharded) across nodes and replicated. Many systems let developers trade consistency for availability and latency, following designs such as eventual or tunable consistency.
+      where_it_is_used:
+        - High-scale web and mobile applications
+        - User profiles, sessions and catalogues
+        - Internet of Things and time-series data
+        - Knowledge graphs and relationship analysis
+      dependencies:
+        - Distributed clusters of servers
+        - Network reliability between replicas
+        - Backup tooling suited to distributed data
+      resilience_considerations: Replication across zones provides availability, but consistency choices affect what happens during network partitions. Backup and restore of distributed databases need deliberate testing.
+      security_considerations: Databases exposed to the internet without authentication have repeatedly led to data exposure and ransom-style wiping. Enabling authentication, binding to private networks, encryption and access logging are essential.
+      standards:
+        - NIST SP 800-53 Rev. 5
+        - CIS Benchmarks for NoSQL platforms
+        - W3C RDF and SPARQL (for graph and semantic stores)
+      industries: ["5132", "518210"]
+    sources: [nist-sp-800-53, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:databases"
+      - component:caching-layers
+      - component:vector-databases
+      - threat:cloud-misconfiguration
+      - threat:data-breaches
+      - "PROTECTED_BY control:secure-configuration"
+      - "PROTECTED_BY control:network-segmentation"
+      - org:apache-software-foundation
+      - org:w3c
+    last_verified: 2026-12-20
+
+  - slug: data-warehouses
+    name: Data warehouses
+    category: Databases and data platforms
+    domain: databases
+    summary: Data warehouses combine data from many systems into a structured store designed for reporting and analysis.
+    details:
+      what_it_is: Analytical databases, often columnar and massively parallel, that hold cleaned and modelled historical data for business intelligence.
+      how_it_works: Pipelines extract data from operational systems, transform and load it (ETL or ELT) into dimensional models. Columnar storage and parallel processing speed up large aggregate queries.
+      where_it_is_used:
+        - Business intelligence and dashboards
+        - Financial and regulatory reporting
+        - Feature preparation for machine learning
+      dependencies:
+        - Source systems and data pipelines
+        - Cloud or on-premises compute and storage
+        - Data governance and catalogues
+      resilience_considerations: Warehouses often become critical for reporting deadlines; documenting lineage and having reprocessing procedures helps recover from bad loads.
+      security_considerations: Warehouses concentrate sensitive data from many sources. Data classification, fine-grained access controls, masking, and monitoring of large exports are key.
+      standards:
+        - ISO/IEC 9075 (SQL)
+        - DAMA-DMBOK (data management body of knowledge)
+        - NIST Privacy Framework
+      industries: ["518210", "5132", "541511"]
+    sources: [applied-insight-editorial, nist-sp-800-53]
+    related:
+      - "BELONGS_TO segment:databases"
+      - component:data-lakes
+      - component:stream-processing
+      - service:data-platform-pipeline
+      - threat:data-breaches
+      - threat:insider-threats
+      - "PROTECTED_BY control:data-classification"
+      - "PROTECTED_BY control:least-privilege"
+    last_verified: 2026-12-20
+
+  - slug: data-lakes
+    name: Data lakes
+    category: Databases and data platforms
+    domain: databases
+    summary: A data lake stores large volumes of raw data in many formats, usually on object storage, for later analysis and machine learning.
+    details:
+      what_it_is: A storage-centric data platform holding structured, semi-structured and unstructured data in open file formats. Lakehouse designs add table formats with transactions on top.
+      how_it_works: Data lands in object storage in formats such as Parquet. Open table formats such as Apache Iceberg, Delta Lake or Apache Hudi add schemas, versioning and transactions; query engines and ML frameworks read the data directly.
+      where_it_is_used:
+        - AI and machine learning training data
+        - Log and security analytics
+        - Large-scale scientific and business analytics
+      dependencies:
+        - Object storage
+        - Metadata catalogues
+        - Distributed query and processing engines
+      resilience_considerations: Without governance, lakes can become disorganised and hard to trust. Versioned table formats help roll back bad writes, and replication protects against regional loss.
+      security_considerations: Broad storage permissions can expose large datasets. Catalog-based access control, encryption, data classification and audit logging help manage risk; AI training data also needs integrity protection.
+      standards:
+        - Apache Parquet and Apache Iceberg specifications
+        - NIST SP 800-209 (storage security)
+      industries: ["518210", "5132"]
+    sources: [nist-sp-800-209, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:databases"
+      - "DEPENDS_ON_CATEGORY component:object-storage"
+      - component:data-warehouses
+      - component:ml-pipelines
+      - service:data-platform-pipeline
+      - threat:data-breaches
+      - threat:cloud-misconfiguration
+      - "PROTECTED_BY control:data-classification"
+      - "PROTECTED_BY control:encryption-at-rest"
+      - org:apache-software-foundation
+    last_verified: 2026-12-20
+
+  - slug: backup-and-replication
+    name: Backup and replication
+    category: Databases and data platforms
+    domain: databases
+    summary: Backups keep recoverable copies of data, and replication keeps live copies in sync elsewhere. Together they are the last line of defence against failure, error and ransomware.
+    details:
+      what_it_is: Processes and tools that copy data to separate storage, sites or media on a schedule (backup) or continuously (replication), with retention policies and restore procedures.
+      how_it_works: Backups capture full or incremental copies, often to object storage or tape, with versioning and immutability. Replication sends changes synchronously or asynchronously to standby systems. Restore testing proves that recovery actually works within target times.
+      where_it_is_used:
+        - Databases, file systems and virtual machines
+        - SaaS data protection
+        - Disaster recovery sites
+      dependencies:
+        - Storage, network bandwidth and separate locations
+        - Encryption keys that are themselves recoverable
+        - Documented recovery objectives
+      resilience_considerations: Replication protects against hardware failure but faithfully copies deletions and corruption; only point-in-time backups protect against those. The common guidance is multiple copies on different media with at least one offline or immutable.
+      security_considerations: Ransomware operators target backups first. Separate credentials, immutable or offline copies, encryption, monitoring of backup deletion and regular restore tests are recommended by CISA's StopRansomware guidance.
+      standards:
+        - NIST SP 800-34 Rev. 1 (contingency planning)
+        - ISO 22301 (business continuity)
+        - CISA #StopRansomware Guide
+      industries: ["518210", "541513"]
+    sources: [nist-sp-800-34, cisa-stopransomware, iso-22301]
+    related:
+      - "BELONGS_TO segment:databases"
+      - "DEPENDS_ON_CATEGORY component:storage-devices"
+      - component:object-storage
+      - component:relational-databases
+      - threat:ransomware
+      - "PROTECTED_BY control:immutable-backups"
+      - "PROTECTED_BY control:backup-restore-testing"
+      - control:disaster-recovery
+      - guidance:recovery-objectives
+      - "GUIDED_BY regulation:iso-22301"
+      - incident:notpetya-2017
+    last_verified: 2026-12-20
+
+  - slug: caching-layers
+    name: Caching layers
+    category: Databases and data platforms
+    domain: databases
+    summary: Caches keep frequently used data in fast memory so applications respond quickly and databases are not overwhelmed.
+    details:
+      what_it_is: In-memory key-value stores and caching services placed in front of databases, APIs and web content.
+      how_it_works: Applications check the cache first and fall back to the source on a miss, storing the result with an expiry time. Strategies include cache-aside, write-through and write-behind; eviction policies decide what to remove when memory is full.
+      where_it_is_used:
+        - Session storage and user profiles
+        - Database query results and API responses
+        - Rate limiting and leaderboards
+      dependencies:
+        - Memory-rich servers
+        - Source databases
+        - Network connectivity with low latency
+      resilience_considerations: A cache outage or mass expiry can suddenly overload the backing database (a thundering herd). Capacity planning, staggered expirations and graceful degradation protect the source system.
+      security_considerations: Caches sometimes run without authentication on internal networks and may hold sensitive data. Authentication, network isolation, encryption in transit and avoiding caching of sensitive responses are advised.
+      standards:
+        - IETF RFC 9111 (HTTP caching)
+        - CIS Benchmarks for in-memory data stores
+      industries: ["5132", "518210"]
+    sources: [ietf-rfc, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:databases"
+      - "DEPENDS_ON_CATEGORY component:memory-dram"
+      - component:relational-databases
+      - component:nosql-databases
+      - reliability:graceful-degradation
+      - reliability:capacity-planning
+      - "PROTECTED_BY control:network-segmentation"
+    last_verified: 2026-12-20
+
+  - slug: stream-processing
+    name: Stream processing
+    category: Databases and data platforms
+    domain: databases
+    summary: Stream processing systems move and analyse data continuously as events happen, rather than in periodic batches.
+    details:
+      what_it_is: Event streaming platforms and processing engines, such as Apache Kafka, Apache Flink and Apache Spark Structured Streaming, that handle ordered streams of events.
+      how_it_works: Producers publish events to durable, partitioned logs; consumers read and process them, maintaining state and offsets. Processing engines join, aggregate and window streams and write results to databases or other streams.
+      where_it_is_used:
+        - Fraud detection and payments
+        - Telemetry, logging and security analytics
+        - Change data capture between databases
+        - Real-time features for AI systems
+      dependencies:
+        - Clusters of brokers and processing nodes
+        - Storage for logs and state
+        - Schema registries
+      resilience_considerations: Replicated logs survive broker failures, and replay enables reprocessing after bugs. Monitoring consumer lag and planning capacity for traffic spikes are key.
+      security_considerations: Streams often carry sensitive events between many systems. Authentication, topic-level authorisation, encryption in transit and schema validation prevent unauthorised access and poisoning of downstream systems.
+      standards:
+        - CloudEvents specification
+        - Apache Kafka protocol documentation
+        - NIST SP 800-53 Rev. 5
+      industries: ["5132", "518210"]
+    sources: [cncf, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:databases"
+      - component:data-warehouses
+      - component:data-lakes
+      - component:observability-tooling
+      - component:enterprise-integration
+      - service:data-platform-pipeline
+      - "PROTECTED_BY control:encryption-in-transit"
+      - org:apache-software-foundation
+    last_verified: 2026-12-20
+
+  - slug: database-encryption
+    name: Database encryption
+    category: Databases and data platforms
+    domain: databases
+    summary: Database encryption protects stored and transmitted data so that stolen files, disks or backups cannot be read without the keys.
+    details:
+      what_it_is: Techniques including transparent data encryption of files, column- or field-level encryption, application-level encryption, TLS for connections and encryption of backups, all reliant on key management.
+      how_it_works: Data encryption keys encrypt data, and are themselves wrapped by key-encryption keys held in a key management service or HSM. Applications or database engines decrypt on authorised access. Connection encryption uses TLS.
+      where_it_is_used:
+        - Regulated data such as payment, health and personal information
+        - Cloud databases and backups
+        - Multi-tenant SaaS platforms
+      dependencies:
+        - Key management services and HSMs
+        - Validated cryptographic modules
+        - Certificate infrastructure for TLS
+      resilience_considerations: Losing keys means losing data, so key backup, rotation procedures and recovery testing are as important as encryption itself.
+      security_considerations: Encryption at rest does not protect against an attacker using valid database credentials, so it complements access control rather than replacing it. Separating key custody from database administration and logging key use strengthen protection.
+      standards:
+        - FIPS 140-3 (cryptographic modules)
+        - NIST SP 800-57 Part 1 Rev. 5 (key management)
+        - NIST SP 800-111 (storage encryption for end user devices)
+        - PCI DSS v4.0 requirement 3 (protect stored account data)
+      industries: ["541512", "5132", "518210"]
+    sources: [nist-fips-140-3, nist-sp-800-57, pci-ssc]
+    related:
+      - "BELONGS_TO segment:databases"
+      - "DEPENDS_ON_CATEGORY component:hardware-security-modules"
+      - component:relational-databases
+      - component:public-key-infrastructure
+      - threat:data-breaches
+      - "PROTECTED_BY control:encryption-at-rest"
+      - "PROTECTED_BY control:encryption-in-transit"
+      - "PROTECTED_BY control:key-management"
+      - "GUIDED_BY regulation:pci-dss"
+      - technology:post-quantum-cryptography
+    last_verified: 2026-12-20
+
+  - slug: gpu-accelerators
+    name: GPU and AI accelerators
+    category: AI infrastructure
+    domain: ai-infrastructure
+    summary: GPUs and other AI accelerators perform the massive parallel arithmetic needed to train and run machine learning models.
+    details:
+      what_it_is: Processors with thousands of parallel arithmetic units and high-bandwidth memory, including graphics processing units and purpose-built AI chips, typically installed in dense accelerated servers.
+      how_it_works: Machine learning frameworks compile neural network operations into kernels that run in parallel across accelerator cores, using lower-precision number formats and stacked high-bandwidth memory to move data quickly. Multiple accelerators are linked with high-speed interconnects.
+      where_it_is_used:
+        - AI model training clusters
+        - Inference serving for AI applications
+        - Scientific computing and simulation
+        - Graphics and visualization
+      dependencies:
+        - Leading-edge logic chips and advanced packaging
+        - High-bandwidth memory
+        - Large power and cooling capacity
+        - Software stacks such as drivers, compilers and libraries
+      resilience_considerations: Supply is constrained by advanced packaging and memory capacity, and power availability limits where accelerators can be deployed. Hardware faults at large scale are routine, so training jobs checkpoint frequently.
+      security_considerations: Shared accelerators raise isolation questions between tenants, and drivers and firmware need regular updates. Hardware partitioning features, confidential computing support on newer accelerators and timely patching help manage risk.
+      standards:
+        - PCI Express and CXL specifications
+        - Open Compute Project accelerator module specifications
+        - NIST SP 800-193 (firmware resiliency)
+      industries: ["334413", "334111", "518210"]
+    sources: [nist-chips, doe-data-centers, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:ai-infrastructure"
+      - "DEPENDS_ON_CATEGORY component:logic-chips"
+      - "DEPENDS_ON_CATEGORY component:advanced-packaging"
+      - "DEPENDS_ON_CATEGORY component:memory-chips"
+      - component:ai-training-clusters
+      - component:model-serving
+      - technology:liquid-cooling
+      - facility:ai-compute-facility
+      - material:electricity
+      - material:cooling-water
+      - ontology:compute-resource
+    last_verified: 2026-12-20
+
+  - slug: ai-training-clusters
+    name: AI training clusters
+    category: AI infrastructure
+    domain: ai-infrastructure
+    summary: AI training clusters link very large numbers of accelerators into a single system to train machine learning models over days or weeks.
+    details:
+      what_it_is: Tightly coupled groups of accelerated servers connected by high-bandwidth, low-latency networks, with parallel storage and job scheduling software.
+      how_it_works: Training splits data and model computation across accelerators using data, tensor and pipeline parallelism. Accelerators exchange gradients through collective operations over the interconnect. Schedulers allocate resources, and checkpoints save progress.
+      where_it_is_used:
+        - Foundation model development
+        - Research laboratories and universities
+        - Enterprise fine-tuning of models
+      dependencies:
+        - GPU accelerators and high-speed interconnects
+        - Parallel file systems and object storage
+        - Very large electrical power and cooling capacity
+        - ML pipelines and data
+      resilience_considerations: At large scale, component failures occur regularly during a training run, so checkpointing, automatic job restart and spare capacity are standard. Grid connection and power delivery are increasingly a limiting factor for new clusters.
+      security_considerations: Training data, model weights and code are valuable assets. Strong access control, network segmentation, monitoring for exfiltration and secure handling of weights follow the secure development practices in NIST SP 800-218A.
+      standards:
+        - NIST SP 800-218A (secure development for generative AI)
+        - NIST AI RMF 1.0
+        - ASHRAE TC 9.9 thermal guidelines for data processing environments
+      industries: ["518210", "334111"]
+    sources: [nist-sp-800-218a, nist-ai-rmf, doe-data-centers]
+    related:
+      - "BELONGS_TO segment:ai-infrastructure"
+      - "DEPENDS_ON_CATEGORY component:gpu-accelerators"
+      - "DEPENDS_ON_CATEGORY component:high-speed-interconnects"
+      - component:ml-pipelines
+      - component:data-lakes
+      - facility:ai-compute-facility
+      - facility:hyperscale-data-center
+      - material:electricity
+      - technology:liquid-cooling
+      - threat:ai-system-threats
+      - "PROTECTED_BY control:network-segmentation"
+      - "GUIDED_BY regulation:nist-ai-rmf"
+    last_verified: 2026-12-20
+
+  - slug: model-serving
+    name: Model serving (inference)
+    category: AI infrastructure
+    domain: ai-infrastructure
+    summary: Model serving runs trained AI models in production so applications can send inputs and receive predictions or generated content.
+    details:
+      what_it_is: Inference servers, gateways and scaling infrastructure that host models behind APIs, with batching, caching and monitoring.
+      how_it_works: Requests arrive through an API gateway, are queued and batched onto accelerators running optimised model runtimes, and responses are returned or streamed. Guardrails may filter inputs and outputs, and telemetry tracks latency, cost and quality.
+      where_it_is_used:
+        - Chat assistants and AI agents
+        - Search, recommendation and fraud detection
+        - Document processing and code assistants
+      dependencies:
+        - GPU accelerators or CPUs
+        - APIs and identity services
+        - Model registries and observability tooling
+      resilience_considerations: Inference demand can spike unpredictably and accelerator capacity is scarce. Autoscaling, fallback to smaller models and graceful degradation keep services usable.
+      security_considerations: AI services face prompt injection, data leakage through outputs, abuse and model extraction attempts. Authentication, rate limiting, input and output filtering, least-privilege tool access and monitoring follow OWASP and NIST guidance.
+      standards:
+        - NIST AI 600-1 (Generative AI Profile)
+        - NIST AI 100-2 E2025 (adversarial machine learning taxonomy)
+        - OWASP Top 10 for Large Language Model Applications
+      industries: ["518210", "5132"]
+    sources: [nist-ai-600-1, nist-ai-100-2, owasp]
+    related:
+      - "BELONGS_TO segment:ai-infrastructure"
+      - "DEPENDS_ON_CATEGORY component:gpu-accelerators"
+      - "DEPENDS_ON_CATEGORY component:application-programming-interfaces"
+      - component:vector-databases
+      - service:ai-inference-service
+      - technology:generative-ai
+      - technology:ai-agents
+      - threat:ai-system-threats
+      - "PROTECTED_BY control:api-security"
+      - reliability:graceful-degradation
+    last_verified: 2026-12-20
+
+  - slug: vector-databases
+    name: Vector databases
+    category: AI infrastructure
+    domain: ai-infrastructure
+    summary: Vector databases store numerical representations (embeddings) of text, images and other data and find the most similar items quickly. They underpin retrieval-augmented generation.
+    details:
+      what_it_is: Data stores, or extensions to existing databases, that index high-dimensional vectors for approximate nearest-neighbour search, alongside metadata filtering.
+      how_it_works: An embedding model converts content into vectors, which are indexed using structures such as HNSW graphs or inverted file indexes. A query is embedded the same way and the closest vectors are returned, often to supply context to a language model.
+      where_it_is_used:
+        - Retrieval-augmented generation for AI assistants
+        - Semantic search and recommendations
+        - Duplicate and anomaly detection
+      dependencies:
+        - Embedding models
+        - Underlying storage and memory
+        - Source document pipelines
+      resilience_considerations: Indexes must be rebuilt when embedding models change, so versioning embeddings and keeping source data allows recovery.
+      security_considerations: Retrieval can expose documents to users who should not see them unless access controls are carried through to retrieval. Poisoned or untrusted documents can steer AI outputs, so provenance and filtering of ingested content matter.
+      standards:
+        - NIST AI 600-1 (Generative AI Profile)
+        - OWASP Top 10 for LLM Applications (vector and embedding weaknesses)
+      industries: ["5132", "518210"]
+    sources: [nist-ai-600-1, owasp]
+    related:
+      - "BELONGS_TO segment:ai-infrastructure"
+      - component:model-serving
+      - component:nosql-databases
+      - component:relational-databases
+      - service:ai-inference-service
+      - threat:ai-system-threats
+      - threat:data-breaches
+      - "PROTECTED_BY control:data-classification"
+      - "PROTECTED_BY control:least-privilege"
+    last_verified: 2026-12-20
+
+  - slug: ml-pipelines
+    name: ML pipelines (MLOps)
+    category: AI infrastructure
+    domain: ai-infrastructure
+    summary: ML pipelines automate the journey from raw data to a deployed model, including preparation, training, evaluation and release.
+    details:
+      what_it_is: Workflow orchestration, feature stores, experiment tracking, model registries and deployment tooling that apply software engineering discipline to machine learning (MLOps).
+      how_it_works: Pipelines ingest and validate data, compute features, train candidate models, evaluate them against metrics and policy gates, register approved versions with metadata and deploy them, then monitor for drift.
+      where_it_is_used:
+        - Enterprise AI teams
+        - Fraud, risk and forecasting models
+        - Fine-tuning and evaluation of generative models
+      dependencies:
+        - Data lakes and warehouses
+        - Training compute
+        - Version control and CI/CD
+      resilience_considerations: Reproducibility, meaning the ability to rebuild a model from versioned data, code and configuration, is the basis for rollback and audit.
+      security_considerations: Data poisoning, tampered dependencies and unauthorised model changes are key risks. Data provenance, signed artefacts, access controls and review gates extend software supply chain controls to ML.
+      standards:
+        - NIST SP 800-218A
+        - NIST AI RMF 1.0
+        - ISO/IEC 42001 (AI management system)
+      industries: ["5132", "541511", "518210"]
+    sources: [nist-sp-800-218a, nist-ai-rmf]
+    related:
+      - "BELONGS_TO segment:ai-infrastructure"
+      - "DEPENDS_ON_CATEGORY component:data-lakes"
+      - "DEPENDS_ON_CATEGORY component:ci-cd-pipelines"
+      - component:ai-training-clusters
+      - component:ai-model-supply-chain
+      - threat:ai-system-threats
+      - threat:software-supply-chain-compromise
+      - "PROTECTED_BY control:secure-software-development"
+      - "PROTECTED_BY control:code-signing"
+    last_verified: 2026-12-20
+
+  - slug: high-speed-interconnects
+    name: High-speed interconnects
+    category: AI infrastructure
+    domain: ai-infrastructure
+    summary: High-speed interconnects link accelerators, servers and memory with very high bandwidth and low latency so they can work together as one machine.
+    details:
+      what_it_is: Chip-to-chip, server-internal and cluster networks, including PCI Express, CXL, proprietary accelerator links, InfiniBand and high-performance Ethernet with RDMA.
+      how_it_works: Within a server, accelerators communicate over direct links or switches. Across servers, RDMA-capable networks move data directly between memory regions with minimal CPU involvement, arranged in non-blocking topologies for collective operations.
+      where_it_is_used:
+        - AI training and inference clusters
+        - High-performance computing
+        - Disaggregated memory and storage
+      dependencies:
+        - Networking ASICs and optical transceivers
+        - Cabling and switches
+        - Driver and communication libraries
+      resilience_considerations: A single faulty link can slow an entire training job. Telemetry, automatic link retraining and isolating bad components keep clusters productive.
+      security_considerations: Cluster networks are usually treated as trusted back-end fabrics, so they must be physically and logically isolated from general networks, with firmware kept current.
+      standards:
+        - PCI Express (PCI-SIG)
+        - Compute Express Link (CXL Consortium)
+        - InfiniBand Trade Association specifications
+        - IEEE 802.3 (Ethernet) and Ultra Ethernet Consortium specifications
+      industries: ["334210", "334413", "518210"]
+    sources: [applied-insight-editorial, doe-data-centers]
+    related:
+      - "BELONGS_TO segment:ai-infrastructure"
+      - component:ai-training-clusters
+      - component:gpu-accelerators
+      - component:network-switches-routers
+      - technology:silicon-photonics
+      - "PROTECTED_BY control:network-segmentation"
+      - org:ieee
+    last_verified: 2026-12-20
+
+  - slug: ai-model-supply-chain
+    name: AI model supply chain
+    category: AI infrastructure
+    domain: ai-infrastructure
+    summary: The AI model supply chain covers the datasets, pre-trained models, libraries and services that an AI system is built from, each of which can introduce risk.
+    details:
+      what_it_is: The chain of upstream inputs to an AI application, including training data, base and fine-tuned model weights, model hubs, ML frameworks, plug-ins and third-party AI APIs.
+      how_it_works: Developers download or license pre-trained models and datasets, fine-tune or combine them, and integrate them with tools and services. Documentation artefacts such as model cards, data sheets and AI bills of materials describe provenance.
+      where_it_is_used:
+        - Any organisation building on open or commercial models
+        - Model hubs and registries
+        - AI application development
+      dependencies:
+        - Model hubs and registries
+        - Open-source ML frameworks
+        - Third-party data providers
+      resilience_considerations: Dependence on a single external model provider creates availability and change risk. Pinning model versions, evaluation before upgrades and fallback options improve resilience.
+      security_considerations: Risks include poisoned data, backdoored or tampered weights, unsafe serialization formats that can run code when loaded, and vulnerable dependencies. Verifying provenance and integrity, preferring safe formats, scanning artefacts and documenting components are recommended.
+      standards:
+        - NIST SP 800-218A
+        - NIST AI 100-2 E2025
+        - CycloneDX (supports machine learning bills of materials)
+      industries: ["5132", "541511", "518210"]
+    sources: [nist-sp-800-218a, nist-ai-100-2, cyclonedx]
+    related:
+      - "BELONGS_TO segment:ai-infrastructure"
+      - component:open-source-dependencies
+      - component:software-bill-of-materials
+      - component:ml-pipelines
+      - threat:ai-system-threats
+      - threat:software-supply-chain-compromise
+      - "PROTECTED_BY control:supply-chain-risk-management"
+      - "PROTECTED_BY control:dependency-management"
+      - category:ai-platform-providers
+    last_verified: 2026-12-20
+
+  - slug: ai-evaluation-and-governance-tooling
+    name: AI evaluation and governance tooling
+    category: AI infrastructure
+    domain: ai-infrastructure
+    summary: Evaluation and governance tools test AI systems for quality, safety and fairness, and document decisions so organisations can manage AI risk responsibly.
+    details:
+      what_it_is: Benchmarks, red-teaming tools, monitoring systems, model inventories and documentation workflows that support AI risk management programmes.
+      how_it_works: Teams define intended use and risk criteria, run automated and human evaluations before release, record results in model inventories, and monitor production behaviour for drift, misuse and incidents.
+      where_it_is_used:
+        - Pre-deployment testing of AI systems
+        - Compliance with AI regulations and policies
+        - Ongoing monitoring and incident tracking
+      dependencies:
+        - Model serving and logging
+        - Evaluation datasets
+        - Governance processes and accountable owners
+      resilience_considerations: Evaluation results go stale as models, data and usage change, so evaluation must be repeated after significant changes.
+      security_considerations: Adversarial testing helps uncover vulnerabilities such as prompt injection before attackers do. Evaluation data and logs may contain sensitive content and need protection.
+      standards:
+        - NIST AI RMF 1.0 and AI 600-1 Generative AI Profile
+        - ISO/IEC 42001 (AI management system)
+        - EU AI Act (Regulation (EU) 2024/1689)
+      industries: ["541511", "5415", "5132"]
+    sources: [nist-ai-rmf, nist-ai-600-1, eur-lex]
+    related:
+      - "BELONGS_TO segment:ai-infrastructure"
+      - component:model-serving
+      - component:ml-pipelines
+      - threat:ai-system-threats
+      - "GUIDED_BY regulation:nist-ai-rmf"
+      - "REGULATED_BY regulation:eu-ai-act"
+      - control:risk-assessment
+      - technology:generative-ai
+    last_verified: 2026-12-20
+
+  - slug: architecture-frameworks
+    name: Architecture frameworks
+    category: Enterprise architecture
+    domain: enterprise-architecture
+    summary: Architecture frameworks give organisations a common method and vocabulary for planning how business processes, data, applications and technology fit together.
+    details:
+      what_it_is: Structured methods and content models for enterprise architecture, such as the TOGAF Standard, the Zachman Framework and the U.S. Federal Enterprise Architecture Framework, often paired with modelling languages like ArchiMate.
+      how_it_works: Architects follow a cycle of defining vision, documenting baseline and target architectures across business, data, application and technology domains, analysing gaps, and governing change through roadmaps and architecture review.
+      where_it_is_used:
+        - Large enterprises and government agencies
+        - Digital transformation and cloud migration programmes
+        - Mergers, divestitures and IT portfolio rationalisation
+      dependencies:
+        - Executive sponsorship and governance bodies
+        - Accurate inventories of applications and technology
+        - Trained architects
+      resilience_considerations: Architecture practice makes dependencies and single points of failure visible, which supports resilience planning and concentration-risk analysis.
+      security_considerations: Integrating security architecture into enterprise architecture ensures controls are designed in rather than added later; frameworks such as SABSA complement TOGAF for this purpose.
+      standards:
+        - TOGAF Standard (The Open Group)
+        - ArchiMate modelling language (The Open Group)
+        - ISO/IEC/IEEE 42010 (architecture description)
+        - Federal Enterprise Architecture Framework
+      industries: ["541512", "5415"]
+    sources: [the-open-group-togaf, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:enterprise-architecture"
+      - component:business-capability-maps
+      - component:reference-architectures
+      - "GUIDED_BY regulation:togaf"
+      - org:the-open-group
+      - reliability:dependency-mapping
+    last_verified: 2026-12-20
+
+  - slug: business-capability-maps
+    name: Business capability maps
+    category: Enterprise architecture
+    domain: enterprise-architecture
+    summary: A business capability map describes what an organisation does, independent of how it is organised or which systems it uses. It links strategy to technology investment.
+    details:
+      what_it_is: A hierarchical model of business capabilities (for example, customer onboarding or payments processing) used as a stable reference for planning.
+      how_it_works: Architects and business leaders define capabilities, assess their maturity and importance, and map applications, data, processes and risks to them, revealing duplication, gaps and critical dependencies.
+      where_it_is_used:
+        - IT investment planning and portfolio management
+        - Identifying critical business services for operational resilience
+        - Merger integration
+      dependencies:
+        - Business stakeholder engagement
+        - Application inventories and CMDB data
+      resilience_considerations: Mapping critical capabilities to the systems and suppliers that support them is a foundation of operational resilience and business continuity planning.
+      security_considerations: Capability maps help prioritise protection on the business functions whose disruption would cause the greatest harm.
+      standards:
+        - TOGAF Series Guide on business capabilities
+        - BIZBOK Guide (Business Architecture Guild)
+      industries: ["541512", "5415"]
+    sources: [the-open-group-togaf, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:enterprise-architecture"
+      - component:architecture-frameworks
+      - component:configuration-management-database
+      - guidance:operational-resilience
+      - guidance:business-continuity-planning
+      - control:asset-inventory
+    last_verified: 2026-12-20
+
+  - slug: reference-architectures
+    name: Reference architectures
+    category: Enterprise architecture
+    domain: enterprise-architecture
+    summary: Reference architectures are reusable templates that show a proven way to structure a type of system, such as a cloud platform or zero trust network.
+    details:
+      what_it_is: Documented patterns describing components, relationships and principles for a problem domain, published by standards bodies, governments, industry groups or internal architecture teams.
+      how_it_works: Teams start from the reference model, tailor it to their requirements and constraints, and use it to check designs for completeness and consistency.
+      where_it_is_used:
+        - Cloud computing (for example NIST SP 500-292)
+        - Zero trust (NIST SP 800-207)
+        - Industry-specific platforms
+      dependencies:
+        - Architecture governance
+        - Up-to-date standards and guidance
+      resilience_considerations: Well-chosen reference architectures embed resilience patterns such as multi-zone deployment and graceful degradation by default.
+      security_considerations: Security reference architectures speed adoption of consistent controls but must be tailored to actual threats and kept current.
+      standards:
+        - NIST SP 500-292 (cloud computing reference architecture)
+        - NIST SP 800-207 (zero trust architecture)
+        - ISO/IEC/IEEE 42010
+      industries: ["541512", "5415"]
+    sources: [nist-sp-500-292, nist-sp-800-207]
+    related:
+      - "BELONGS_TO segment:enterprise-architecture"
+      - component:architecture-frameworks
+      - component:zero-trust-architecture
+      - ontology:cloud-actor
+      - "GUIDED_BY regulation:nist-sp-800-207"
+      - service:cloud-native-platform
+    last_verified: 2026-12-20
+
+  - slug: zero-trust-architecture
+    name: Zero trust architecture
+    category: Enterprise architecture
+    domain: enterprise-architecture
+    summary: Zero trust is a security architecture that never grants access based on network location alone. Every request is authenticated, authorised and continuously evaluated.
+    details:
+      what_it_is: An architecture defined in NIST SP 800-207 in which access decisions are made per request by a policy engine, using identity, device health and context, rather than by trusting anything inside a network perimeter.
+      how_it_works: A policy decision point evaluates each access request against policy using signals from identity providers, device management, threat intelligence and logs; policy enforcement points such as gateways and proxies allow or deny the session. Resources are micro-segmented and access is least privilege.
+      where_it_is_used:
+        - Federal agencies under OMB M-22-09
+        - Enterprises replacing VPN-based remote access
+        - Cloud and hybrid environments
+      dependencies:
+        - Identity and access management with strong authentication
+        - Device inventory and health signals
+        - Logging and analytics
+      resilience_considerations: Policy engines and identity providers become critical dependencies; they must be highly available with tested break-glass procedures.
+      security_considerations: Zero trust limits lateral movement and the impact of stolen credentials, but adoption is incremental. CISA's Zero Trust Maturity Model describes progress across identity, devices, networks, applications and data.
+      standards:
+        - NIST SP 800-207 (Zero Trust Architecture)
+        - CISA Zero Trust Maturity Model
+        - OMB M-22-09 (federal zero trust strategy)
+      industries: ["541512", "5415", "518210"]
+    sources: [nist-sp-800-207, cisa-zero-trust]
+    related:
+      - "BELONGS_TO segment:enterprise-architecture"
+      - "DEPENDS_ON_CATEGORY component:identity-and-access-management"
+      - component:trusted-platform-modules
+      - technology:secure-access-service-edge
+      - threat:credential-abuse
+      - threat:advanced-persistent-threats
+      - "PROTECTED_BY control:zero-trust-access"
+      - control:network-segmentation
+      - "GUIDED_BY regulation:nist-sp-800-207"
+      - course:zero-trust-architecture
+    last_verified: 2026-12-20
+
+  - slug: enterprise-integration
+    name: Enterprise integration
+    category: Enterprise architecture
+    domain: enterprise-architecture
+    summary: Enterprise integration connects separate applications so data and processes flow between them, using APIs, messaging and integration platforms.
+    details:
+      what_it_is: Middleware and patterns such as enterprise service buses, integration platforms as a service, message queues, event streaming and API management.
+      how_it_works: Systems exchange data through synchronous APIs or asynchronous messages. Integration layers transform formats, route messages, handle retries and enforce security policy.
+      where_it_is_used:
+        - Connecting ERP, CRM, HR and finance systems
+        - Partner and supplier data exchange
+        - Hybrid cloud and legacy modernisation
+      dependencies:
+        - APIs and message brokers
+        - Identity and secrets for service accounts
+        - Data schemas and governance
+      resilience_considerations: Integration hubs can become single points of failure. Asynchronous messaging, idempotent processing and dependency mapping limit cascading failures.
+      security_considerations: Integration platforms hold credentials to many systems, making them attractive targets. Managed secrets, least-privilege service accounts, encryption and monitoring are essential; file transfer platforms have been targeted in mass data theft campaigns.
+      standards:
+        - Enterprise Integration Patterns (Hohpe and Woolf)
+        - OASIS AMQP 1.0
+        - OpenAPI and AsyncAPI specifications
+      industries: ["541512", "5132"]
+    sources: [applied-insight-editorial, owasp]
+    related:
+      - "BELONGS_TO segment:enterprise-architecture"
+      - "DEPENDS_ON_CATEGORY component:application-programming-interfaces"
+      - component:stream-processing
+      - threat:data-breaches
+      - "PROTECTED_BY control:secrets-management"
+      - "PROTECTED_BY control:api-security"
+      - incident:moveit-transfer-2023
+      - org:oasis-open
+    last_verified: 2026-12-20
+
+  - slug: identity-and-access-management
+    name: Identity and access management (IAM)
+    category: Enterprise architecture
+    domain: enterprise-architecture
+    summary: IAM systems decide who and what can access which resources. They manage user and machine identities, authentication and permissions.
+    details:
+      what_it_is: Directories, identity providers, single sign-on, multi-factor authentication, privileged access management and identity governance tools, covering both human and workload identities.
+      how_it_works: Users authenticate to an identity provider, which issues tokens or assertions (SAML, OpenID Connect) that applications trust. Authorisation policies, roles and attributes determine permitted actions. Lifecycle processes provision and remove access as people join, move and leave.
+      where_it_is_used:
+        - Workforce access to applications and cloud consoles
+        - Customer identity for online services
+        - Service accounts and workload identity in cloud platforms
+      dependencies:
+        - Directories and identity providers
+        - PKI and token signing keys
+        - HR and asset data for lifecycle management
+      resilience_considerations: If the identity provider is down, nobody can sign in. High availability, emergency break-glass accounts and documented recovery procedures are essential.
+      security_considerations: Compromised credentials and identity infrastructure are among the most common paths to major breaches. Phishing-resistant MFA, least privilege, privileged access management, protection of token signing keys and monitoring of identity events are core controls described in NIST SP 800-63-4.
+      standards:
+        - NIST SP 800-63-4 (Digital Identity Guidelines)
+        - OASIS SAML 2.0
+        - OpenID Connect Core 1.0
+        - W3C Web Authentication (WebAuthn)
+      industries: ["541512", "5132", "518210"]
+    sources: [nist-sp-800-63-4, nist-sp-800-207]
+    related:
+      - "BELONGS_TO segment:enterprise-architecture"
+      - component:zero-trust-architecture
+      - component:public-key-infrastructure
+      - service:identity-federation
+      - technology:passkeys
+      - threat:credential-abuse
+      - threat:phishing-and-social-engineering
+      - "PROTECTED_BY control:multi-factor-authentication"
+      - "PROTECTED_BY control:privileged-access-management"
+      - "PROTECTED_BY control:least-privilege"
+      - incident:storm-0558-2023
+      - ontology:cloud-identity
+    last_verified: 2026-12-20
+
+  - slug: it-service-management
+    name: IT service management (ITSM)
+    category: Enterprise architecture
+    domain: enterprise-architecture
+    summary: IT service management is the set of practices for designing, delivering, supporting and improving IT services, such as incident, change and request handling.
+    details:
+      what_it_is: Process frameworks and tooling covering service desks, incident and problem management, change enablement, service catalogues and service level management; ITIL and ISO/IEC 20000 are widely used references.
+      how_it_works: Users and monitoring systems raise tickets; workflows route them to teams, track progress against service levels and link incidents to changes, problems and configuration items.
+      where_it_is_used:
+        - Corporate IT departments
+        - Managed service providers
+        - Cloud and SaaS operations teams
+      dependencies:
+        - Configuration management database
+        - Monitoring and alerting
+        - Defined service owners
+      resilience_considerations: Disciplined incident and change management shortens outages and reduces change-related failures; post-incident reviews drive improvement.
+      security_considerations: ITSM platforms hold system details and privileged workflows, and service desks are targets for social engineering of password resets. Strong identity verification for help-desk requests is important.
+      standards:
+        - ISO/IEC 20000-1 (service management system)
+        - ITIL 4 (AXELOS / PeopleCert)
+        - NIST SP 800-61 Rev. 3 (incident response)
+      industries: ["541513", "541519", "5415"]
+    sources: [nist-sp-800-61, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:enterprise-architecture"
+      - "DEPENDS_ON_CATEGORY component:configuration-management-database"
+      - reliability:incident-management
+      - reliability:change-management
+      - threat:phishing-and-social-engineering
+      - "PROTECTED_BY control:change-management-control"
+      - control:incident-response-plan
+      - category:managed-service-providers
+    last_verified: 2026-12-20
+
+  - slug: configuration-management-database
+    name: Configuration management database (CMDB)
+    category: Enterprise architecture
+    domain: enterprise-architecture
+    summary: A CMDB records an organisation's IT assets and how they depend on each other, so teams can assess the impact of changes and incidents.
+    details:
+      what_it_is: A repository of configuration items such as servers, applications, cloud resources and services, together with their attributes and relationships.
+      how_it_works: Discovery tools, cloud APIs and integrations populate configuration items; relationships form a dependency graph used by incident, change and risk processes.
+      where_it_is_used:
+        - Change impact analysis
+        - Incident triage and service mapping
+        - Asset inventory for security and compliance
+      dependencies:
+        - Automated discovery and integrations
+        - Data quality ownership
+      resilience_considerations: An accurate dependency map is essential for understanding which business services fail when a component fails, but CMDBs decay quickly without automation.
+      security_considerations: Asset inventory is the first control in most frameworks; unknown assets go unpatched and unmonitored. The CMDB itself contains sensitive architecture data and needs access control.
+      standards:
+        - ISO/IEC 19770 (IT asset management)
+        - NIST SP 1800-5 (IT asset management)
+        - DMTF Common Information Model (CIM)
+      industries: ["541513", "541519"]
+    sources: [nist-csf-2, applied-insight-editorial]
+    related:
+      - "BELONGS_TO segment:enterprise-architecture"
+      - component:it-service-management
+      - component:business-capability-maps
+      - component:infrastructure-as-code
+      - "PROTECTED_BY control:asset-inventory"
+      - control:software-inventory
+      - reliability:dependency-mapping
+      - org:dmtf
+    last_verified: 2026-12-20

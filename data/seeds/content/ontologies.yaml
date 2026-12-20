@@ -1,0 +1,1052 @@
+table: ontology_classes
+sources:
+- slug: nist-sp-800-63-4
+  name: SP 800-63-4, Digital Identity Guidelines
+  publisher: National Institute of Standards and Technology
+  url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+  license: U.S. Government work (public domain)
+  access_method: manual
+- slug: cncf
+  name: Cloud Native Computing Foundation
+  publisher: Cloud Native Computing Foundation (Linux Foundation)
+  url: https://www.cncf.io/
+  license: Website terms of use
+  access_method: manual
+items:
+- slug: cloud-computing-concept
+  name: Cloud computing concept
+  category: Root
+  iri: https://applied-insight.example/ontology/cloud#CloudComputingConcept
+  parent: null
+  ontology: Applied Insight Cloud Ontology v1
+  summary: The root class of the Applied Insight Cloud Ontology. Every other cloud concept in the Atlas, from service models to regions, is a kind of cloud computing concept.
+  details:
+    definition: Cloud computing is a way of delivering computing in which users reach a shared, configurable pool of resources over a network whenever they need it, and can obtain or give back capacity
+      quickly with minimal effort from either side. NIST SP 800-145 describes it through five essential characteristics, three service models and four deployment models.
+    examples:
+    - Essential characteristics
+    - Service models
+    - Deployment models
+    - Cloud actors in the NIST reference architecture
+    properties:
+    - hasEssentialCharacteristic -> essential-characteristic
+    - hasServiceModel -> service-model
+    - hasDeploymentModel -> deployment-model
+    - involvesActor -> cloud-actor
+    equivalent_terms:
+    - Cloud
+    - Cloud computing model
+    mappings:
+    - 'NIST SP 800-145: The NIST Definition of Cloud Computing'
+    - 'NIST SP 500-292: Cloud Computing Reference Architecture'
+    - 'ISO/IEC 22123-1: cloud computing vocabulary'
+  sources:
+  - nist-sp-800-145
+  - nist-sp-500-292
+  related:
+  - segment:cloud-computing
+  - course:cloud-ontologies-and-knowledge-graphs
+  - GUIDED_BY regulation:nist-sp-800-145
+  last_verified: 2026-12-20
+- slug: essential-characteristic
+  name: Essential characteristic
+  category: Essential characteristics
+  iri: https://applied-insight.example/ontology/cloud#EssentialCharacteristic
+  parent: cloud-computing-concept
+  ontology: Applied Insight Cloud Ontology v1
+  summary: The five properties NIST says a service must have to count as cloud computing.
+  details:
+    definition: 'A defining property of the cloud computing model. NIST SP 800-145 identifies five: on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service.'
+    examples:
+    - On-demand self-service
+    - Broad network access
+    - Resource pooling
+    - Rapid elasticity
+    - Measured service
+    properties:
+    - characterises -> cloud-computing-concept
+    equivalent_terms:
+    - Cloud characteristic
+    mappings:
+    - 'NIST SP 800-145: Essential Characteristics'
+    - 'ISO/IEC 22123-1: key characteristics of cloud computing'
+  sources:
+  - nist-sp-800-145
+  related:
+  - segment:cloud-computing
+  last_verified: 2026-12-20
+- slug: on-demand-self-service
+  name: On-demand self-service
+  category: Essential characteristics
+  iri: https://applied-insight.example/ontology/cloud#OnDemandSelfService
+  parent: essential-characteristic
+  ontology: Applied Insight Cloud Ontology v1
+  summary: Customers can provision computing capacity themselves, whenever they need it, without asking a person at the provider.
+  details:
+    definition: The consumer obtains capabilities such as processing time or storage by themselves, automatically and as required, with no need for a person at the provider to act on each request.
+    examples:
+    - Launching a virtual machine from a web console
+    - Creating a storage bucket through an API call
+    - Provisioning resources with infrastructure as code
+    properties:
+    - enabledBy -> cloud-identity
+    - provisions -> cloud-resource
+    equivalent_terms:
+    - Self-provisioning
+    - Self-service provisioning
+    mappings:
+    - 'NIST SP 800-145: On-demand self-service'
+  sources:
+  - nist-sp-800-145
+  related:
+  - component:infrastructure-as-a-service
+  - component:infrastructure-as-code
+  last_verified: 2026-12-20
+- slug: broad-network-access
+  name: Broad network access
+  category: Essential characteristics
+  iri: https://applied-insight.example/ontology/cloud#BroadNetworkAccess
+  parent: essential-characteristic
+  ontology: Applied Insight Cloud Ontology v1
+  summary: Cloud services are reachable over the network through standard mechanisms from many kinds of devices.
+  details:
+    definition: Services are offered across the network using standard protocols and interfaces, so that many kinds of client device, from phones to workstations, can use them.
+    examples:
+    - Browser access to a SaaS application
+    - Mobile apps calling cloud APIs
+    - Command-line tools reaching a provider's control plane
+    properties:
+    - accessedVia -> network-resource
+    equivalent_terms:
+    - Ubiquitous network access
+    mappings:
+    - 'NIST SP 800-145: Broad network access'
+  sources:
+  - nist-sp-800-145
+  related:
+  - component:application-programming-interfaces
+  - component:domain-name-system
+  last_verified: 2026-12-20
+- slug: resource-pooling
+  name: Resource pooling
+  category: Essential characteristics
+  iri: https://applied-insight.example/ontology/cloud#ResourcePooling
+  parent: essential-characteristic
+  ontology: Applied Insight Cloud Ontology v1
+  summary: A provider's computing resources are shared among many customers and assigned dynamically according to demand.
+  details:
+    definition: The provider combines its physical and virtual resources into a shared pool that serves many consumers at once (multi-tenancy), allocating and reallocating capacity as demand changes. Consumers
+      usually cannot see or choose the precise machine their work runs on, though they can often select a broader location such as a country or region.
+    examples:
+    - Many tenants' virtual machines sharing physical hosts
+    - Shared storage clusters
+    - Multi-tenant SaaS databases
+    properties:
+    - servesTenant -> tenant
+    - poolsResource -> cloud-resource
+    - locatedIn -> region
+    equivalent_terms:
+    - Multi-tenancy
+    mappings:
+    - 'NIST SP 800-145: Resource pooling'
+  sources:
+  - nist-sp-800-145
+  related:
+  - component:hypervisors-virtualization
+  - ontology:tenant
+  last_verified: 2026-12-20
+- slug: rapid-elasticity
+  name: Rapid elasticity
+  category: Essential characteristics
+  iri: https://applied-insight.example/ontology/cloud#RapidElasticity
+  parent: essential-characteristic
+  ontology: Applied Insight Cloud Ontology v1
+  summary: Capacity can grow or shrink quickly, sometimes automatically, to match demand.
+  details:
+    definition: Capacity can be added or removed quickly, sometimes automatically, so that supply tracks demand in both directions. From the consumer's point of view the available capacity can seem practically
+      unlimited.
+    examples:
+    - Autoscaling groups adding instances under load
+    - Serverless functions scaling with events
+    - Kubernetes horizontal pod autoscaling
+    properties:
+    - scales -> workload
+    equivalent_terms:
+    - Elasticity
+    - Auto-scaling
+    mappings:
+    - 'NIST SP 800-145: Rapid elasticity'
+  sources:
+  - nist-sp-800-145
+  related:
+  - component:serverless-functions
+  - component:kubernetes
+  - reliability:capacity-planning
+  last_verified: 2026-12-20
+- slug: measured-service
+  name: Measured service
+  category: Essential characteristics
+  iri: https://applied-insight.example/ontology/cloud#MeasuredService
+  parent: essential-characteristic
+  ontology: Applied Insight Cloud Ontology v1
+  summary: Resource use is metered, monitored and reported, which enables pay-per-use billing and transparency for both sides.
+  details:
+    definition: Use of each resource is measured automatically in units suited to the service, such as storage volume, processing time, bandwidth or active users. These measurements let both provider and
+      consumer monitor, control and report consumption transparently, and they underpin usage-based billing.
+    examples:
+    - Per-second compute billing
+    - Storage charged per gigabyte-month
+    - Usage dashboards and budgets
+    properties:
+    - meters -> cloud-resource
+    - reportedUnder -> service-level-agreement
+    equivalent_terms:
+    - Metered service
+    - Pay-per-use
+    mappings:
+    - 'NIST SP 800-145: Measured service'
+  sources:
+  - nist-sp-800-145
+  related:
+  - component:observability-tooling
+  last_verified: 2026-12-20
+- slug: service-model
+  name: Service model
+  category: Service models
+  iri: https://applied-insight.example/ontology/cloud#ServiceModel
+  parent: cloud-computing-concept
+  ontology: Applied Insight Cloud Ontology v1
+  summary: A service model describes how much of the technology stack the provider manages and how much the customer controls.
+  details:
+    definition: A category of cloud service defined by the capability offered to the consumer. NIST SP 800-145 defines three service models (SaaS, PaaS and IaaS); later industry usage adds others, such
+      as Function as a Service.
+    examples:
+    - Infrastructure as a Service
+    - Platform as a Service
+    - Software as a Service
+    - Function as a Service
+    properties:
+    - allocatesResponsibility -> shared-responsibility
+    - offeredBy -> cloud-provider
+    equivalent_terms:
+    - Cloud service category
+    - Delivery model
+    mappings:
+    - 'NIST SP 800-145: Service Models'
+    - 'ISO/IEC 22123-1: cloud service categories'
+  sources:
+  - nist-sp-800-145
+  - nist-sp-500-292
+  related:
+  - ontology:shared-responsibility
+  last_verified: 2026-12-20
+- slug: onto-iaas
+  name: IaaS (ontology class)
+  category: Service models
+  iri: https://applied-insight.example/ontology/cloud#InfrastructureAsAService
+  parent: service-model
+  ontology: Applied Insight Cloud Ontology v1
+  summary: The service model in which customers rent fundamental computing resources and manage everything from the operating system up.
+  details:
+    definition: The consumer obtains basic building blocks (processing, storage and networking) and can install and run any software on them, including operating systems. The provider runs the physical
+      infrastructure; the consumer is in charge of operating systems, storage use, applications and some network settings such as host firewalls.
+    examples:
+    - Virtual machines
+    - Block storage volumes
+    - Virtual private networks
+    properties:
+    - providesResource -> compute-resource
+    - providesResource -> storage-resource
+    - providesResource -> network-resource
+    equivalent_terms:
+    - IaaS
+    - Infrastructure cloud
+    mappings:
+    - 'NIST SP 800-145: Infrastructure as a Service (IaaS)'
+    - 'ISO/IEC 22123-1: infrastructure capabilities type'
+  sources:
+  - nist-sp-800-145
+  related:
+  - component:infrastructure-as-a-service
+  - component:hypervisors-virtualization
+  last_verified: 2026-12-20
+- slug: onto-paas
+  name: PaaS (ontology class)
+  category: Service models
+  iri: https://applied-insight.example/ontology/cloud#PlatformAsAService
+  parent: service-model
+  ontology: Applied Insight Cloud Ontology v1
+  summary: The service model in which customers deploy their own applications onto a platform managed by the provider.
+  details:
+    definition: The consumer deploys applications they have built or acquired onto a provider-managed environment, using the languages, libraries and tools the provider supports. The consumer manages the
+      applications and some environment settings; the provider manages the servers, operating systems, storage and network beneath them.
+    examples:
+    - Managed application hosting
+    - Managed databases
+    - Managed message queues
+    properties:
+    - hostsWorkload -> workload
+    - dependsOn -> onto-iaas
+    equivalent_terms:
+    - PaaS
+    - Application platform
+    mappings:
+    - 'NIST SP 800-145: Platform as a Service (PaaS)'
+    - 'ISO/IEC 22123-1: platform capabilities type'
+  sources:
+  - nist-sp-800-145
+  related:
+  - component:platform-as-a-service
+  last_verified: 2026-12-20
+- slug: onto-saas
+  name: SaaS (ontology class)
+  category: Service models
+  iri: https://applied-insight.example/ontology/cloud#SoftwareAsAService
+  parent: service-model
+  ontology: Applied Insight Cloud Ontology v1
+  summary: The service model in which customers use a complete application run entirely by the provider.
+  details:
+    definition: The consumer uses a finished application operated by the provider, reaching it through a browser, a client app or an API. Apart from limited per-user settings, everything from the infrastructure
+      to the application's features is managed by the provider.
+    examples:
+    - Web-based email and collaboration
+    - Customer relationship management applications
+    - Payroll and HR services
+    properties:
+    - servesTenant -> tenant
+    - dependsOn -> onto-paas
+    equivalent_terms:
+    - SaaS
+    - Hosted application
+    mappings:
+    - 'NIST SP 800-145: Software as a Service (SaaS)'
+    - 'ISO/IEC 22123-1: application capabilities type'
+  sources:
+  - nist-sp-800-145
+  related:
+  - component:software-as-a-service
+  last_verified: 2026-12-20
+- slug: onto-faas
+  name: FaaS (ontology class)
+  category: Service models
+  iri: https://applied-insight.example/ontology/cloud#FunctionAsAService
+  parent: service-model
+  ontology: Applied Insight Cloud Ontology v1
+  summary: An industry service model in which customers deploy individual functions that the provider runs on demand in response to events.
+  details:
+    definition: An event-driven execution model in which the consumer deploys code as discrete functions and the provider manages all runtime infrastructure, scaling instances automatically (often to zero)
+      and metering by invocation and execution time. FaaS is not one of the three service models in NIST SP 800-145; it is commonly treated as a specialisation of PaaS.
+    examples:
+    - Functions triggered by HTTP requests
+    - Functions triggered by file uploads or queue messages
+    properties:
+    - triggeredBy -> workload
+    - specialisationOf -> onto-paas
+    equivalent_terms:
+    - FaaS
+    - Serverless functions
+    - Serverless computing
+    mappings:
+    - 'NIST SP 800-145: no direct equivalent (closest is Platform as a Service)'
+    - 'CNCF Serverless Whitepaper: Function-as-a-Service'
+  sources:
+  - nist-sp-800-145
+  - cncf
+  related:
+  - component:serverless-functions
+  last_verified: 2026-12-20
+- slug: deployment-model
+  name: Deployment model
+  category: Deployment models
+  iri: https://applied-insight.example/ontology/cloud#DeploymentModel
+  parent: cloud-computing-concept
+  ontology: Applied Insight Cloud Ontology v1
+  summary: A deployment model describes who the cloud infrastructure is provisioned for and who may use it.
+  details:
+    definition: 'A way of provisioning cloud infrastructure defined by who may use it. NIST SP 800-145 defines four deployment models: private, community, public and hybrid cloud.'
+    examples:
+    - Public cloud
+    - Private cloud
+    - Community cloud
+    - Hybrid cloud
+    properties:
+    - operatedBy -> cloud-provider
+    - usedBy -> cloud-consumer
+    equivalent_terms:
+    - Cloud deployment type
+    mappings:
+    - 'NIST SP 800-145: Deployment Models'
+    - 'ISO/IEC 22123-1: cloud deployment models'
+  sources:
+  - nist-sp-800-145
+  related:
+  - segment:cloud-computing
+  last_verified: 2026-12-20
+- slug: public-cloud
+  name: Public cloud
+  category: Deployment models
+  iri: https://applied-insight.example/ontology/cloud#PublicCloud
+  parent: deployment-model
+  ontology: Applied Insight Cloud Ontology v1
+  summary: Cloud infrastructure open for use by the general public, owned and operated by a business, academic or government organisation.
+  details:
+    definition: Infrastructure made available for anyone to use, located at the provider's facilities and run by a company, academic institution, government body or a mix of these.
+    examples:
+    - Hyperscale public cloud regions
+    - Public SaaS offerings
+    properties:
+    - isA -> deployment-model
+    - hostedIn -> region
+    equivalent_terms:
+    - Multi-tenant cloud
+    mappings:
+    - 'NIST SP 800-145: Public cloud'
+  sources:
+  - nist-sp-800-145
+  related:
+  - facility:hyperscale-data-center
+  - guidance:concentration-risk
+  last_verified: 2026-12-20
+- slug: private-cloud
+  name: Private cloud
+  category: Deployment models
+  iri: https://applied-insight.example/ontology/cloud#PrivateCloud
+  parent: deployment-model
+  ontology: Applied Insight Cloud Ontology v1
+  summary: Cloud infrastructure used exclusively by a single organisation, whether run in-house or by a third party.
+  details:
+    definition: Infrastructure dedicated to one organisation, which may serve many internal users such as business units. It can be run by the organisation itself or by a contractor, and can sit in the
+      organisation's own facilities or elsewhere.
+    examples:
+    - On-premises virtualization platform with self-service
+    - Dedicated hosted cloud for one enterprise
+    properties:
+    - isA -> deployment-model
+    - hostedIn -> region
+    equivalent_terms:
+    - Internal cloud
+    - Dedicated cloud
+    mappings:
+    - 'NIST SP 800-145: Private cloud'
+  sources:
+  - nist-sp-800-145
+  related:
+  - facility:enterprise-data-center
+  - component:hypervisors-virtualization
+  last_verified: 2026-12-20
+- slug: community-cloud
+  name: Community cloud
+  category: Deployment models
+  iri: https://applied-insight.example/ontology/cloud#CommunityCloud
+  parent: deployment-model
+  ontology: Applied Insight Cloud Ontology v1
+  summary: Cloud infrastructure shared by a specific group of organisations with common concerns, such as mission, security or compliance needs.
+  details:
+    definition: Infrastructure reserved for a defined group of organisations that share concerns such as mission, security needs, policy or compliance obligations. It may be run by members of the group,
+      by an outside party or jointly, on or off their premises.
+    examples:
+    - Government community clouds
+    - Sector-specific shared platforms for research or healthcare
+    properties:
+    - isA -> deployment-model
+    - hostedIn -> region
+    equivalent_terms:
+    - Shared cloud
+    - Government cloud (in some usage)
+    mappings:
+    - 'NIST SP 800-145: Community cloud'
+  sources:
+  - nist-sp-800-145
+  related:
+  - regulation:fedramp
+  last_verified: 2026-12-20
+- slug: hybrid-cloud
+  name: Hybrid cloud
+  category: Deployment models
+  iri: https://applied-insight.example/ontology/cloud#HybridCloud
+  parent: deployment-model
+  ontology: Applied Insight Cloud Ontology v1
+  summary: A combination of two or more distinct cloud infrastructures that remain separate but are linked so data and applications can move between them.
+  details:
+    definition: A combination of two or more separate cloud infrastructures (private, community or public) that stay distinct but are connected by technology allowing data and applications to move between
+      them, for instance shifting overflow load from a private cloud to a public one.
+    examples:
+    - Private cloud bursting to public cloud
+    - On-premises data with public cloud analytics
+    properties:
+    - isA -> deployment-model
+    - hostedIn -> region
+    equivalent_terms:
+    - Multi-cloud (related but distinct)
+    mappings:
+    - 'NIST SP 800-145: Hybrid cloud'
+  sources:
+  - nist-sp-800-145
+  related:
+  - guidance:cloud-exit-planning
+  - component:enterprise-integration
+  last_verified: 2026-12-20
+- slug: cloud-actor
+  name: Cloud actor
+  category: Cloud actors
+  iri: https://applied-insight.example/ontology/cloud#CloudActor
+  parent: cloud-computing-concept
+  ontology: Applied Insight Cloud Ontology v1
+  summary: A person or organisation that takes part in cloud computing transactions or processes, as defined in the NIST reference architecture.
+  details:
+    definition: 'A person or organisation that takes part in cloud computing transactions or processes, or carries out tasks within them. NIST SP 500-292 defines five major actors: cloud consumer, cloud
+      provider, cloud carrier, cloud auditor and cloud broker.'
+    examples:
+    - Cloud consumer
+    - Cloud provider
+    - Cloud auditor
+    - Cloud broker
+    - Cloud carrier
+    properties:
+    - participatesIn -> service-level-agreement
+    - hasIdentity -> cloud-identity
+    equivalent_terms:
+    - Cloud role
+    - Cloud party
+    mappings:
+    - 'NIST SP 500-292: Cloud Computing Actors'
+    - 'ISO/IEC 22123-1: cloud computing roles'
+  sources:
+  - nist-sp-500-292
+  related:
+  - component:reference-architectures
+  last_verified: 2026-12-20
+- slug: cloud-consumer
+  name: Cloud consumer
+  category: Cloud actors
+  iri: https://applied-insight.example/ontology/cloud#CloudConsumer
+  parent: cloud-actor
+  ontology: Applied Insight Cloud Ontology v1
+  summary: The person or organisation that uses cloud services from a provider under a business relationship.
+  details:
+    definition: 'The party that has a business relationship with one or more providers and uses their services: choosing from a service catalogue, requesting services, paying for them and putting them to
+      use.'
+    examples:
+    - An enterprise using IaaS
+    - A government agency using SaaS
+    - A developer deploying to PaaS
+    properties:
+    - consumes -> service-model
+    - agreesTo -> service-level-agreement
+    - ownsTenant -> tenant
+    equivalent_terms:
+    - Cloud customer
+    - Cloud service customer
+    mappings:
+    - 'NIST SP 500-292: Cloud Consumer'
+    - 'ISO/IEC 22123-1: cloud service customer'
+  sources:
+  - nist-sp-500-292
+  related:
+  - ontology:tenant
+  - ontology:shared-responsibility
+  last_verified: 2026-12-20
+- slug: cloud-provider
+  name: Cloud provider
+  category: Cloud actors
+  iri: https://applied-insight.example/ontology/cloud#CloudProvider
+  parent: cloud-actor
+  ontology: Applied Insight Cloud Ontology v1
+  summary: The person or organisation responsible for making a cloud service available to consumers.
+  details:
+    definition: The party responsible for making a cloud service available. It obtains and operates the infrastructure, runs the software that delivers the service and makes it reachable by consumers over
+      the network.
+    examples:
+    - Public IaaS providers
+    - SaaS vendors
+    - An internal IT department running a private cloud
+    properties:
+    - offers -> service-model
+    - operates -> region
+    - managesResource -> cloud-resource
+    equivalent_terms:
+    - Cloud service provider (CSP)
+    mappings:
+    - 'NIST SP 500-292: Cloud Provider'
+    - 'ISO/IEC 22123-1: cloud service provider'
+  sources:
+  - nist-sp-500-292
+  related:
+  - category:cloud-and-hosting-providers
+  - regulation:fedramp
+  last_verified: 2026-12-20
+- slug: cloud-auditor
+  name: Cloud auditor
+  category: Cloud actors
+  iri: https://applied-insight.example/ontology/cloud#CloudAuditor
+  parent: cloud-actor
+  ontology: Applied Insight Cloud Ontology v1
+  summary: An independent party that assesses cloud services, for example their security, privacy and performance controls.
+  details:
+    definition: An independent party that examines cloud services, including their operations, performance, security and privacy, and judges them against defined criteria such as control requirements.
+    examples:
+    - Third-party assessment organisations for FedRAMP
+    - SOC 2 auditors
+    - ISO/IEC 27001 certification bodies
+    properties:
+    - assesses -> cloud-provider
+    - evaluatesAgainst -> cloud-policy
+    equivalent_terms:
+    - Third-party assessor
+    - Cloud assessor
+    mappings:
+    - 'NIST SP 500-292: Cloud Auditor'
+    - 'ISO/IEC 22123-1: cloud auditor'
+  sources:
+  - nist-sp-500-292
+  related:
+  - regulation:soc-2
+  - regulation:iso-27001
+  - regulation:fedramp
+  last_verified: 2026-12-20
+- slug: cloud-broker
+  name: Cloud broker
+  category: Cloud actors
+  iri: https://applied-insight.example/ontology/cloud#CloudBroker
+  parent: cloud-actor
+  ontology: Applied Insight Cloud Ontology v1
+  summary: An intermediary that manages the use, performance and delivery of cloud services and negotiates between providers and consumers.
+  details:
+    definition: 'An intermediary that oversees how cloud services are used, performed and delivered, and that arranges relationships between providers and consumers. NIST distinguishes three broker activities:
+      intermediation (enhancing a service), aggregation (combining services) and arbitrage (choosing flexibly among services).'
+    examples:
+    - Cloud management platforms spanning several providers
+    - Resellers that combine services
+    - Integrators offering a unified catalogue
+    properties:
+    - intermediates -> cloud-provider
+    - servesConsumer -> cloud-consumer
+    equivalent_terms:
+    - Cloud service broker
+    - Cloud service partner (in ISO usage)
+    mappings:
+    - 'NIST SP 500-292: Cloud Broker'
+    - 'ISO/IEC 22123-1: cloud service partner (broader term)'
+  sources:
+  - nist-sp-500-292
+  related:
+  - category:managed-service-providers
+  last_verified: 2026-12-20
+- slug: cloud-carrier
+  name: Cloud carrier
+  category: Cloud actors
+  iri: https://applied-insight.example/ontology/cloud#CloudCarrier
+  parent: cloud-actor
+  ontology: Applied Insight Cloud Ontology v1
+  summary: The intermediary that provides network connectivity and transport of cloud services between providers and consumers.
+  details:
+    definition: The intermediary that carries cloud services between providers and consumers by supplying network connectivity, such as telecommunications and internet access providers.
+    examples:
+    - Internet service providers
+    - Telecommunications carriers
+    - Dedicated interconnect providers
+    properties:
+    - transports -> service-model
+    - providesResource -> network-resource
+    equivalent_terms:
+    - Network carrier
+    - Network provider
+    mappings:
+    - 'NIST SP 500-292: Cloud Carrier'
+  sources:
+  - nist-sp-500-292
+  related:
+  - sector:communications
+  - category:internet-infrastructure-operators
+  - component:submarine-cables
+  last_verified: 2026-12-20
+- slug: shared-responsibility
+  name: Shared responsibility
+  category: Governance concepts
+  iri: https://applied-insight.example/ontology/cloud#SharedResponsibility
+  parent: cloud-computing-concept
+  ontology: Applied Insight Cloud Ontology v1
+  summary: The division of security and operational duties between a cloud provider and a customer, which shifts depending on the service model.
+  details:
+    definition: The allocation of security, compliance and operational responsibilities between cloud provider and cloud consumer. In IaaS the consumer manages more of the stack (operating systems, applications,
+      data and access); in SaaS the provider manages most layers, but consumers always remain responsible for their data, identities and how they configure and use the service.
+    examples:
+    - Provider secures physical data centers and hypervisors
+    - Customer configures identity, network rules and data protection
+    - Responsibility matrices in authorisation packages
+    properties:
+    - dependsOnServiceModel -> service-model
+    - assignsTo -> cloud-provider
+    - assignsTo -> cloud-consumer
+    equivalent_terms:
+    - Shared responsibility model
+    - Shared fate (related industry term)
+    mappings:
+    - 'NIST SP 500-292: scope of control between provider and consumer'
+    - 'CSA Cloud Controls Matrix: shared security responsibility model'
+    - 'FedRAMP: customer responsibility matrix'
+  sources:
+  - nist-sp-500-292
+  - csa-ccm
+  - fedramp
+  related:
+  - threat:cloud-misconfiguration
+  - control:cloud-security-posture-management
+  - regulation:csa-ccm
+  last_verified: 2026-12-20
+- slug: cloud-resource
+  name: Cloud resource
+  category: Resources
+  iri: https://applied-insight.example/ontology/cloud#CloudResource
+  parent: cloud-computing-concept
+  ontology: Applied Insight Cloud Ontology v1
+  summary: Any computing capability a cloud provider pools and allocates to consumers, such as compute, storage or networking.
+  details:
+    definition: A computing capability that is pooled by a cloud provider and allocated to consumers on demand, including processing, storage and network resources, each with an identifier, location, owner
+      and metered usage.
+    examples:
+    - Virtual machines and containers
+    - Storage buckets and volumes
+    - Virtual networks and load balancers
+    properties:
+    - locatedIn -> region
+    - ownedBy -> tenant
+    - governedBy -> cloud-policy
+    - meteredBy -> measured-service
+    equivalent_terms:
+    - Cloud asset
+    - Resource
+    mappings:
+    - 'NIST SP 500-292: Resource Abstraction and Control Layer / Physical Resource Layer'
+    - 'NIST SP 800-145: resource pooling'
+  sources:
+  - nist-sp-500-292
+  - nist-sp-800-145
+  related:
+  - control:asset-inventory
+  last_verified: 2026-12-20
+- slug: compute-resource
+  name: Compute resource
+  category: Resources
+  iri: https://applied-insight.example/ontology/cloud#ComputeResource
+  parent: cloud-resource
+  ontology: Applied Insight Cloud Ontology v1
+  summary: Processing capacity offered by the cloud, such as virtual machines, containers, functions and accelerators.
+  details:
+    definition: A cloud resource that provides processing capability, delivered as virtual machines, bare-metal servers, containers, functions or accelerator instances, abstracted from physical processors
+      and memory.
+    examples:
+    - Virtual machine instances
+    - GPU instances
+    - Container hosts
+    properties:
+    - isA -> cloud-resource
+    - runs -> workload
+    equivalent_terms:
+    - Compute instance
+    mappings:
+    - 'NIST SP 500-292: Resource Abstraction and Control Layer'
+  sources:
+  - nist-sp-500-292
+  related:
+  - component:servers
+  - component:processors-cpus
+  - component:gpu-accelerators
+  - component:hypervisors-virtualization
+  last_verified: 2026-12-20
+- slug: storage-resource
+  name: Storage resource
+  category: Resources
+  iri: https://applied-insight.example/ontology/cloud#StorageResource
+  parent: cloud-resource
+  ontology: Applied Insight Cloud Ontology v1
+  summary: Persistent data storage offered by the cloud, including block, file and object storage.
+  details:
+    definition: A cloud resource that retains data, delivered as block volumes, file shares or object storage, with properties such as durability, replication and encryption.
+    examples:
+    - Object storage buckets
+    - Block volumes
+    - Managed file shares
+    properties:
+    - isA -> cloud-resource
+    - stores -> workload
+    - subjectTo -> data-residency
+    equivalent_terms:
+    - Cloud storage
+    mappings:
+    - 'NIST SP 500-292: Resource Abstraction and Control Layer'
+  sources:
+  - nist-sp-500-292
+  related:
+  - component:object-storage
+  - component:storage-devices
+  - component:backup-and-replication
+  last_verified: 2026-12-20
+- slug: network-resource
+  name: Network resource
+  category: Resources
+  iri: https://applied-insight.example/ontology/cloud#NetworkResource
+  parent: cloud-resource
+  ontology: Applied Insight Cloud Ontology v1
+  summary: Connectivity resources offered by the cloud, such as virtual networks, gateways, load balancers and DNS.
+  details:
+    definition: A cloud resource that provides connectivity and traffic management, including virtual private networks, subnets, gateways, load balancers, firewalls and DNS zones.
+    examples:
+    - Virtual private clouds and subnets
+    - Load balancers
+    - Private interconnects
+    properties:
+    - isA -> cloud-resource
+    - connects -> compute-resource
+    - carriedBy -> cloud-carrier
+    equivalent_terms:
+    - Cloud network
+    mappings:
+    - 'NIST SP 500-292: Resource Abstraction and Control Layer'
+  sources:
+  - nist-sp-500-292
+  related:
+  - component:network-switches-routers
+  - component:domain-name-system
+  - control:network-segmentation
+  last_verified: 2026-12-20
+- slug: region
+  name: Region
+  category: Location concepts
+  iri: https://applied-insight.example/ontology/cloud#Region
+  parent: cloud-computing-concept
+  ontology: Applied Insight Cloud Ontology v1
+  summary: A geographic area where a cloud provider operates a cluster of data centers. Customers choose regions for latency, resilience and legal reasons.
+  details:
+    definition: A provider-defined geographic location containing one or more availability zones, within which cloud resources are deployed. Region choice affects latency, available services, disaster recovery
+      design and the jurisdiction that applies to data.
+    examples:
+    - A provider region on the U.S. East Coast
+    - A government-only region
+    properties:
+    - contains -> availability-zone
+    - subjectTo -> data-residency
+    equivalent_terms:
+    - Cloud region
+    - Geographic location
+    mappings:
+    - 'NIST SP 800-145: location independence at a higher level of abstraction (resource pooling)'
+  sources:
+  - nist-sp-800-145
+  - applied-insight-editorial
+  related:
+  - reliability:multi-region-architecture
+  - guidance:geographic-diversity
+  - facility:hyperscale-data-center
+  last_verified: 2026-12-20
+- slug: availability-zone
+  name: Availability zone
+  category: Location concepts
+  iri: https://applied-insight.example/ontology/cloud#AvailabilityZone
+  parent: region
+  ontology: Applied Insight Cloud Ontology v1
+  summary: An isolated location within a cloud region, with independent power, cooling and networking, used to keep services running if one site fails.
+  details:
+    definition: A provider-defined fault-isolation domain within a region, made up of one or more data centers with independent power, cooling and networking and low-latency connections to other zones in
+      the region.
+    examples:
+    - Deploying replicas across three zones
+    - Zone-redundant storage
+    properties:
+    - partOf -> region
+    - hosts -> cloud-resource
+    equivalent_terms:
+    - Zone
+    - Fault domain (related)
+    mappings:
+    - No direct NIST SP 800-145 term; a provider construct used to implement resilience
+  sources:
+  - applied-insight-editorial
+  - nist-sp-500-292
+  related:
+  - reliability:redundancy-and-failover
+  - incident:aws-us-east-1-outage-2021
+  last_verified: 2026-12-20
+- slug: tenant
+  name: Tenant
+  category: Identity and tenancy
+  iri: https://applied-insight.example/ontology/cloud#Tenant
+  parent: cloud-computing-concept
+  ontology: Applied Insight Cloud Ontology v1
+  summary: A customer's isolated slice of a shared cloud service, with its own users, data and configuration.
+  details:
+    definition: A logically isolated group of users, resources and data belonging to one cloud consumer within a multi-tenant service, separated from other tenants by the provider's isolation mechanisms.
+    examples:
+    - A SaaS customer organisation
+    - A cloud account or subscription
+    - A Kubernetes namespace used for team isolation
+    properties:
+    - ownedBy -> cloud-consumer
+    - isolatedWithin -> resource-pooling
+    - contains -> workload
+    equivalent_terms:
+    - Account
+    - Subscription
+    - Organisation (provider-specific terms)
+    mappings:
+    - 'NIST SP 800-145: multi-tenant model (resource pooling)'
+    - 'ISO/IEC 22123-1: tenant'
+  sources:
+  - nist-sp-800-145
+  related:
+  - component:software-as-a-service
+  - threat:data-breaches
+  last_verified: 2026-12-20
+- slug: workload
+  name: Workload
+  category: Resources
+  iri: https://applied-insight.example/ontology/cloud#Workload
+  parent: cloud-computing-concept
+  ontology: Applied Insight Cloud Ontology v1
+  summary: An application, job or service that runs on cloud resources.
+  details:
+    definition: A unit of computing work, such as an application, service, batch job or model, deployed by a consumer onto cloud resources and characterised by its resource needs, criticality and data sensitivity.
+    examples:
+    - A web application
+    - A nightly batch job
+    - An AI inference service
+    properties:
+    - runsOn -> compute-resource
+    - ownedBy -> tenant
+    - governedBy -> cloud-policy
+    equivalent_terms:
+    - Application
+    - Service
+    mappings:
+    - 'NIST SP 800-207: workload as a subject in zero trust'
+  sources:
+  - nist-sp-800-145
+  - nist-sp-800-207
+  related:
+  - component:containers
+  - component:kubernetes
+  - component:model-serving
+  last_verified: 2026-12-20
+- slug: cloud-identity
+  name: Cloud identity
+  category: Identity and tenancy
+  iri: https://applied-insight.example/ontology/cloud#CloudIdentity
+  parent: cloud-computing-concept
+  ontology: Applied Insight Cloud Ontology v1
+  summary: A digital identity for a person or a piece of software, used to authenticate to cloud services and to decide what it may do.
+  details:
+    definition: An identifier and associated credentials and attributes representing a human user, service account or workload, managed by an identity provider and used to authenticate and authorise actions
+      on cloud resources.
+    examples:
+    - Federated workforce users
+    - Service accounts and roles
+    - Workload identities issued to containers
+    properties:
+    - authenticatesTo -> cloud-provider
+    - grantedBy -> cloud-policy
+    - belongsTo -> tenant
+    equivalent_terms:
+    - Principal
+    - Identity
+    mappings:
+    - 'NIST SP 800-63-4: digital identity'
+    - 'NIST SP 800-207: subject'
+  sources:
+  - nist-sp-800-207
+  - nist-sp-800-63-4
+  related:
+  - component:identity-and-access-management
+  - threat:credential-abuse
+  - control:multi-factor-authentication
+  - service:identity-federation
+  last_verified: 2026-12-20
+- slug: cloud-policy
+  name: Cloud policy
+  category: Governance concepts
+  iri: https://applied-insight.example/ontology/cloud#CloudPolicy
+  parent: cloud-computing-concept
+  ontology: Applied Insight Cloud Ontology v1
+  summary: A machine-readable rule that governs what is allowed in a cloud environment, such as who can access a resource or which regions may be used.
+  details:
+    definition: A declarative statement of permissions, constraints or required configurations applied to cloud identities and resources, evaluated by provider or third-party policy engines.
+    examples:
+    - Access policies attached to roles
+    - Organisation-wide guardrails restricting regions
+    - Policy-as-code checks in CI pipelines
+    properties:
+    - appliesTo -> cloud-resource
+    - grants -> cloud-identity
+    - enforces -> data-residency
+    equivalent_terms:
+    - Policy
+    - Guardrail
+    mappings:
+    - 'NIST SP 800-207: policy engine and policy decision point'
+    - 'CSA Cloud Controls Matrix: control specifications'
+  sources:
+  - nist-sp-800-207
+  - csa-ccm
+  related:
+  - control:least-privilege
+  - control:cloud-security-posture-management
+  - control:security-policies
+  last_verified: 2026-12-20
+- slug: service-level-agreement
+  name: Service level agreement (SLA)
+  category: Governance concepts
+  iri: https://applied-insight.example/ontology/cloud#ServiceLevelAgreement
+  parent: cloud-computing-concept
+  ontology: Applied Insight Cloud Ontology v1
+  summary: A contract between a cloud provider and a customer that sets out expected service levels, such as availability, and what happens if they are missed.
+  details:
+    definition: A documented agreement between provider and consumer defining service levels (for example availability or support response), measurement methods, responsibilities and remedies. Internally,
+      teams express similar targets as service level objectives.
+    examples:
+    - Monthly availability commitments with service credits
+    - Support response time commitments
+    properties:
+    - between -> cloud-provider
+    - between -> cloud-consumer
+    - measuredBy -> measured-service
+    equivalent_terms:
+    - SLA
+    - Service level objective (internal target)
+    mappings:
+    - 'NIST SP 500-292: SLA management (Business Support)'
+    - 'ISO/IEC 19086-1: cloud SLA framework'
+  sources:
+  - nist-sp-500-292
+  related:
+  - reliability:service-level-objectives
+  - control:third-party-risk-management
+  last_verified: 2026-12-20
+- slug: data-residency
+  name: Data residency
+  category: Governance concepts
+  iri: https://applied-insight.example/ontology/cloud#DataResidency
+  parent: cloud-policy
+  ontology: Applied Insight Cloud Ontology v1
+  summary: Requirements or controls about the geographic location where data is stored and processed.
+  details:
+    definition: A constraint or property specifying the jurisdictions or locations in which data may be stored or processed, typically driven by law, regulation, contract or organisational policy, and implemented
+      through region selection and cloud policy.
+    examples:
+    - Restricting storage to a specific country's regions
+    - Government data required to stay in authorised regions
+    properties:
+    - constrains -> storage-resource
+    - implementedVia -> region
+    equivalent_terms:
+    - Data localisation
+    - Data sovereignty (related, broader)
+    mappings:
+    - 'NIST SP 800-145: location specified at a higher level of abstraction'
+    - EU GDPR rules on international data transfers
+  sources:
+  - nist-sp-800-145
+  - eur-lex
+  related:
+  - technology:sovereign-cloud
+  - control:data-classification
+  - regulation:nis2-directive
+  last_verified: 2026-12-20
