@@ -1,0 +1,1036 @@
+{
+ "contract": "service-networks",
+ "contract_version": "1.0.0",
+ "producer": {
+  "system": "applied-insight/it-intelligence-atlas",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "sector": {
+  "slug": "information-technology",
+  "number": 13,
+  "name": "Information Technology"
+ },
+ "generated_at": "2026-12-20T20:50:23+00:00",
+ "data_label": "public",
+ "records": [
+  {
+   "network": "web-request-path",
+   "name": "Web request path",
+   "directed": true,
+   "classification": "fictional",
+   "nodes": [
+    {
+     "index": 0,
+     "id": "user",
+     "label": "User browser",
+     "tier": "client"
+    },
+    {
+     "index": 1,
+     "id": "dns",
+     "label": "DNS resolver and authoritative servers",
+     "tier": "network"
+    },
+    {
+     "index": 2,
+     "id": "cdn",
+     "label": "Content delivery network edge",
+     "tier": "edge"
+    },
+    {
+     "index": 3,
+     "id": "waf",
+     "label": "Web application firewall",
+     "tier": "edge"
+    },
+    {
+     "index": 4,
+     "id": "lb",
+     "label": "Origin load balancer",
+     "tier": "network"
+    },
+    {
+     "index": 5,
+     "id": "app-a",
+     "label": "Application servers (zone A)",
+     "tier": "application"
+    },
+    {
+     "index": 6,
+     "id": "app-b",
+     "label": "Application servers (zone B)",
+     "tier": "application"
+    },
+    {
+     "index": 7,
+     "id": "cache",
+     "label": "In-memory cache",
+     "tier": "data"
+    },
+    {
+     "index": 8,
+     "id": "db-primary",
+     "label": "Primary database",
+     "tier": "data"
+    },
+    {
+     "index": 9,
+     "id": "db-replica",
+     "label": "Database replica",
+     "tier": "data"
+    },
+    {
+     "index": 10,
+     "id": "ca",
+     "label": "Certificate authority",
+     "tier": "external"
+    }
+   ],
+   "edges": [
+    {
+     "source": 0,
+     "target": 1,
+     "label": "resolve site name"
+    },
+    {
+     "source": 0,
+     "target": 2,
+     "label": "HTTPS request"
+    },
+    {
+     "source": 10,
+     "target": 2,
+     "label": "issues TLS certificate"
+    },
+    {
+     "source": 2,
+     "target": 3,
+     "label": "cache miss forwarded"
+    },
+    {
+     "source": 3,
+     "target": 4,
+     "label": "filtered request"
+    },
+    {
+     "source": 4,
+     "target": 5,
+     "label": "route request"
+    },
+    {
+     "source": 4,
+     "target": 6,
+     "label": "route request"
+    },
+    {
+     "source": 5,
+     "target": 7,
+     "label": "read cached data"
+    },
+    {
+     "source": 6,
+     "target": 7,
+     "label": "read cached data"
+    },
+    {
+     "source": 5,
+     "target": 8,
+     "label": "read and write"
+    },
+    {
+     "source": 6,
+     "target": 8,
+     "label": "read and write"
+    },
+    {
+     "source": 8,
+     "target": 9,
+     "label": "replicate"
+    }
+   ],
+   "edgelist": "0 1\n0 2\n10 2\n2 3\n3 4\n4 5\n4 6\n5 7\n6 7\n5 8\n6 8\n8 9\n"
+  },
+  {
+   "network": "cloud-native-platform",
+   "name": "Cloud-native application platform",
+   "directed": true,
+   "classification": "fictional",
+   "nodes": [
+    {
+     "index": 0,
+     "id": "client",
+     "label": "Client applications",
+     "tier": "client"
+    },
+    {
+     "index": 1,
+     "id": "gtm",
+     "label": "Global traffic manager",
+     "tier": "network"
+    },
+    {
+     "index": 2,
+     "id": "gw-a",
+     "label": "API gateway (region A)",
+     "tier": "edge"
+    },
+    {
+     "index": 3,
+     "id": "gw-b",
+     "label": "API gateway (region B)",
+     "tier": "edge"
+    },
+    {
+     "index": 4,
+     "id": "k8s-a",
+     "label": "Container cluster (region A)",
+     "tier": "platform"
+    },
+    {
+     "index": 5,
+     "id": "k8s-b",
+     "label": "Container cluster (region B)",
+     "tier": "platform"
+    },
+    {
+     "index": 6,
+     "id": "db-a",
+     "label": "Managed database (region A)",
+     "tier": "data"
+    },
+    {
+     "index": 7,
+     "id": "db-b",
+     "label": "Managed database (region B)",
+     "tier": "data"
+    },
+    {
+     "index": 8,
+     "id": "objects",
+     "label": "Replicated object storage",
+     "tier": "data"
+    },
+    {
+     "index": 9,
+     "id": "iam",
+     "label": "Cloud identity and access service",
+     "tier": "identity"
+    },
+    {
+     "index": 10,
+     "id": "obs",
+     "label": "Observability stack",
+     "tier": "platform"
+    }
+   ],
+   "edges": [
+    {
+     "source": 0,
+     "target": 1,
+     "label": "request"
+    },
+    {
+     "source": 1,
+     "target": 2,
+     "label": "route to healthy region"
+    },
+    {
+     "source": 1,
+     "target": 3,
+     "label": "route to healthy region"
+    },
+    {
+     "source": 2,
+     "target": 4,
+     "label": "authenticated API call"
+    },
+    {
+     "source": 3,
+     "target": 5,
+     "label": "authenticated API call"
+    },
+    {
+     "source": 4,
+     "target": 6,
+     "label": "read and write"
+    },
+    {
+     "source": 5,
+     "target": 7,
+     "label": "read and write"
+    },
+    {
+     "source": 6,
+     "target": 7,
+     "label": "cross-region replication"
+    },
+    {
+     "source": 4,
+     "target": 8,
+     "label": "store files"
+    },
+    {
+     "source": 5,
+     "target": 8,
+     "label": "store files"
+    },
+    {
+     "source": 9,
+     "target": 2,
+     "label": "token validation"
+    },
+    {
+     "source": 9,
+     "target": 3,
+     "label": "token validation"
+    },
+    {
+     "source": 9,
+     "target": 4,
+     "label": "workload identity"
+    },
+    {
+     "source": 9,
+     "target": 5,
+     "label": "workload identity"
+    },
+    {
+     "source": 4,
+     "target": 10,
+     "label": "metrics, logs, traces"
+    },
+    {
+     "source": 5,
+     "target": 10,
+     "label": "metrics, logs, traces"
+    }
+   ],
+   "edgelist": "0 1\n1 2\n1 3\n2 4\n3 5\n4 6\n5 7\n6 7\n4 8\n5 8\n9 2\n9 3\n9 4\n9 5\n4 10\n5 10\n"
+  },
+  {
+   "network": "identity-federation",
+   "name": "Identity federation and single sign-on",
+   "directed": true,
+   "classification": "fictional",
+   "nodes": [
+    {
+     "index": 0,
+     "id": "user",
+     "label": "User and device",
+     "tier": "client"
+    },
+    {
+     "index": 1,
+     "id": "app",
+     "label": "Web application",
+     "tier": "application"
+    },
+    {
+     "index": 2,
+     "id": "saas",
+     "label": "Software-as-a-service application",
+     "tier": "external"
+    },
+    {
+     "index": 3,
+     "id": "idp",
+     "label": "Identity provider",
+     "tier": "identity"
+    },
+    {
+     "index": 4,
+     "id": "mfa",
+     "label": "Phishing-resistant authenticator",
+     "tier": "client"
+    },
+    {
+     "index": 5,
+     "id": "directory",
+     "label": "User directory",
+     "tier": "identity"
+    },
+    {
+     "index": 6,
+     "id": "hsm",
+     "label": "Hardware security module (signing keys)",
+     "tier": "platform"
+    },
+    {
+     "index": 7,
+     "id": "device-mgmt",
+     "label": "Device management service",
+     "tier": "platform"
+    },
+    {
+     "index": 8,
+     "id": "siem",
+     "label": "Security monitoring",
+     "tier": "platform"
+    }
+   ],
+   "edges": [
+    {
+     "source": 0,
+     "target": 1,
+     "label": "open application"
+    },
+    {
+     "source": 1,
+     "target": 3,
+     "label": "redirect for sign-in"
+    },
+    {
+     "source": 0,
+     "target": 3,
+     "label": "authenticate"
+    },
+    {
+     "source": 4,
+     "target": 3,
+     "label": "cryptographic proof"
+    },
+    {
+     "source": 3,
+     "target": 5,
+     "label": "look up attributes"
+    },
+    {
+     "source": 7,
+     "target": 3,
+     "label": "device posture"
+    },
+    {
+     "source": 6,
+     "target": 3,
+     "label": "sign tokens"
+    },
+    {
+     "source": 3,
+     "target": 1,
+     "label": "signed token"
+    },
+    {
+     "source": 3,
+     "target": 2,
+     "label": "signed assertion and provisioning"
+    },
+    {
+     "source": 3,
+     "target": 8,
+     "label": "sign-in logs"
+    }
+   ],
+   "edgelist": "0 1\n1 3\n0 3\n4 3\n3 5\n7 3\n6 3\n3 1\n3 2\n3 8\n"
+  },
+  {
+   "network": "data-platform-pipeline",
+   "name": "Data platform pipeline",
+   "directed": true,
+   "classification": "fictional",
+   "nodes": [
+    {
+     "index": 0,
+     "id": "apps",
+     "label": "Operational applications",
+     "tier": "application"
+    },
+    {
+     "index": 1,
+     "id": "oltp",
+     "label": "Operational database",
+     "tier": "data"
+    },
+    {
+     "index": 2,
+     "id": "stream",
+     "label": "Streaming platform",
+     "tier": "platform"
+    },
+    {
+     "index": 3,
+     "id": "processor",
+     "label": "Stream processors",
+     "tier": "application"
+    },
+    {
+     "index": 4,
+     "id": "lake",
+     "label": "Data lake on object storage",
+     "tier": "data"
+    },
+    {
+     "index": 5,
+     "id": "warehouse",
+     "label": "Data warehouse",
+     "tier": "data"
+    },
+    {
+     "index": 6,
+     "id": "bi",
+     "label": "Analysts and dashboards",
+     "tier": "client"
+    },
+    {
+     "index": 7,
+     "id": "catalog",
+     "label": "Data catalog and governance",
+     "tier": "platform"
+    },
+    {
+     "index": 8,
+     "id": "kms",
+     "label": "Key management service",
+     "tier": "identity"
+    },
+    {
+     "index": 9,
+     "id": "vault",
+     "label": "Immutable backup vault",
+     "tier": "data"
+    }
+   ],
+   "edges": [
+    {
+     "source": 0,
+     "target": 1,
+     "label": "write transactions"
+    },
+    {
+     "source": 1,
+     "target": 2,
+     "label": "change events"
+    },
+    {
+     "source": 0,
+     "target": 2,
+     "label": "application events"
+    },
+    {
+     "source": 2,
+     "target": 3,
+     "label": "consume events"
+    },
+    {
+     "source": 3,
+     "target": 4,
+     "label": "land validated data"
+    },
+    {
+     "source": 4,
+     "target": 5,
+     "label": "batch transform"
+    },
+    {
+     "source": 5,
+     "target": 6,
+     "label": "queries and reports"
+    },
+    {
+     "source": 7,
+     "target": 5,
+     "label": "access policy"
+    },
+    {
+     "source": 8,
+     "target": 4,
+     "label": "encryption keys"
+    },
+    {
+     "source": 8,
+     "target": 5,
+     "label": "encryption keys"
+    },
+    {
+     "source": 4,
+     "target": 9,
+     "label": "scheduled backup"
+    },
+    {
+     "source": 1,
+     "target": 9,
+     "label": "scheduled backup"
+    }
+   ],
+   "edgelist": "0 1\n1 2\n0 2\n2 3\n3 4\n4 5\n5 6\n7 5\n8 4\n8 5\n4 9\n1 9\n"
+  },
+  {
+   "network": "ai-inference-service",
+   "name": "AI inference service",
+   "directed": true,
+   "classification": "fictional",
+   "nodes": [
+    {
+     "index": 0,
+     "id": "user",
+     "label": "User application",
+     "tier": "client"
+    },
+    {
+     "index": 1,
+     "id": "gateway",
+     "label": "Inference gateway",
+     "tier": "edge"
+    },
+    {
+     "index": 2,
+     "id": "guard-in",
+     "label": "Input checks",
+     "tier": "application"
+    },
+    {
+     "index": 3,
+     "id": "orchestrator",
+     "label": "Request orchestrator",
+     "tier": "application"
+    },
+    {
+     "index": 4,
+     "id": "vectordb",
+     "label": "Vector database",
+     "tier": "data"
+    },
+    {
+     "index": 5,
+     "id": "model-a",
+     "label": "Model servers (cluster A)",
+     "tier": "platform"
+    },
+    {
+     "index": 6,
+     "id": "model-b",
+     "label": "Model servers (cluster B)",
+     "tier": "platform"
+    },
+    {
+     "index": 7,
+     "id": "guard-out",
+     "label": "Output checks",
+     "tier": "application"
+    },
+    {
+     "index": 8,
+     "id": "registry",
+     "label": "Model registry",
+     "tier": "platform"
+    },
+    {
+     "index": 9,
+     "id": "evals",
+     "label": "Evaluation and monitoring",
+     "tier": "platform"
+    }
+   ],
+   "edges": [
+    {
+     "source": 0,
+     "target": 1,
+     "label": "request"
+    },
+    {
+     "source": 1,
+     "target": 2,
+     "label": "authenticated request"
+    },
+    {
+     "source": 2,
+     "target": 3,
+     "label": "checked input"
+    },
+    {
+     "source": 3,
+     "target": 4,
+     "label": "retrieve context"
+    },
+    {
+     "source": 3,
+     "target": 5,
+     "label": "model input"
+    },
+    {
+     "source": 3,
+     "target": 6,
+     "label": "model input"
+    },
+    {
+     "source": 5,
+     "target": 7,
+     "label": "model output"
+    },
+    {
+     "source": 6,
+     "target": 7,
+     "label": "model output"
+    },
+    {
+     "source": 7,
+     "target": 0,
+     "label": "response"
+    },
+    {
+     "source": 8,
+     "target": 5,
+     "label": "approved model version"
+    },
+    {
+     "source": 8,
+     "target": 6,
+     "label": "approved model version"
+    },
+    {
+     "source": 7,
+     "target": 9,
+     "label": "quality and safety signals"
+    }
+   ],
+   "edgelist": "0 1\n1 2\n2 3\n3 4\n3 5\n3 6\n5 7\n6 7\n7 0\n8 5\n8 6\n7 9\n"
+  },
+  {
+   "network": "email-delivery-path",
+   "name": "Email delivery path",
+   "directed": true,
+   "classification": "fictional",
+   "nodes": [
+    {
+     "index": 0,
+     "id": "sender",
+     "label": "Sender mail client",
+     "tier": "client"
+    },
+    {
+     "index": 1,
+     "id": "out-mta",
+     "label": "Sending mail server",
+     "tier": "application"
+    },
+    {
+     "index": 2,
+     "id": "dns",
+     "label": "DNS (MX",
+     "tier": "network"
+    },
+    {
+     "index": 3,
+     "id": "gateway",
+     "label": "Receiving secure email gateway",
+     "tier": "edge"
+    },
+    {
+     "index": 4,
+     "id": "scanner",
+     "label": "Content and link analysis",
+     "tier": "application"
+    },
+    {
+     "index": 5,
+     "id": "mailbox",
+     "label": "Recipient mailbox service",
+     "tier": "application"
+    },
+    {
+     "index": 6,
+     "id": "recipient",
+     "label": "Recipient",
+     "tier": "client"
+    },
+    {
+     "index": 7,
+     "id": "idp",
+     "label": "Identity provider",
+     "tier": "identity"
+    },
+    {
+     "index": 8,
+     "id": "soc",
+     "label": "Security team",
+     "tier": "external"
+    }
+   ],
+   "edges": [
+    {
+     "source": 0,
+     "target": 1,
+     "label": "submit message"
+    },
+    {
+     "source": 1,
+     "target": 2,
+     "label": "look up MX records"
+    },
+    {
+     "source": 1,
+     "target": 3,
+     "label": "SMTP over TLS"
+    },
+    {
+     "source": 3,
+     "target": 2,
+     "label": "check SPF, DKIM key, DMARC policy"
+    },
+    {
+     "source": 3,
+     "target": 4,
+     "label": "scan content"
+    },
+    {
+     "source": 4,
+     "target": 5,
+     "label": "deliver"
+    },
+    {
+     "source": 7,
+     "target": 5,
+     "label": "authenticate mailbox access"
+    },
+    {
+     "source": 5,
+     "target": 6,
+     "label": "read message"
+    },
+    {
+     "source": 6,
+     "target": 8,
+     "label": "report suspicious message"
+    }
+   ],
+   "edgelist": "0 1\n1 2\n1 3\n3 2\n3 4\n4 5\n7 5\n5 6\n6 8\n"
+  },
+  {
+   "network": "software-delivery-pipeline",
+   "name": "Software delivery pipeline",
+   "directed": true,
+   "classification": "fictional",
+   "nodes": [
+    {
+     "index": 0,
+     "id": "dev",
+     "label": "Developer workstation",
+     "tier": "client"
+    },
+    {
+     "index": 1,
+     "id": "vcs",
+     "label": "Version control with branch protection",
+     "tier": "platform"
+    },
+    {
+     "index": 2,
+     "id": "registry-pub",
+     "label": "Public package registries",
+     "tier": "external"
+    },
+    {
+     "index": 3,
+     "id": "proxy",
+     "label": "Dependency proxy and policy",
+     "tier": "platform"
+    },
+    {
+     "index": 4,
+     "id": "ci",
+     "label": "Isolated build workers",
+     "tier": "platform"
+    },
+    {
+     "index": 5,
+     "id": "scan",
+     "label": "Tests and security scans",
+     "tier": "application"
+    },
+    {
+     "index": 6,
+     "id": "signer",
+     "label": "SBOM",
+     "tier": "identity"
+    },
+    {
+     "index": 7,
+     "id": "artifacts",
+     "label": "Artifact registry",
+     "tier": "data"
+    },
+    {
+     "index": 8,
+     "id": "cd",
+     "label": "Deployment controller",
+     "tier": "platform"
+    },
+    {
+     "index": 9,
+     "id": "canary",
+     "label": "Canary production group",
+     "tier": "application"
+    },
+    {
+     "index": 10,
+     "id": "prod",
+     "label": "Full production",
+     "tier": "application"
+    }
+   ],
+   "edges": [
+    {
+     "source": 0,
+     "target": 1,
+     "label": "push reviewed change"
+    },
+    {
+     "source": 1,
+     "target": 4,
+     "label": "trigger build"
+    },
+    {
+     "source": 2,
+     "target": 3,
+     "label": "packages"
+    },
+    {
+     "source": 3,
+     "target": 4,
+     "label": "approved dependencies"
+    },
+    {
+     "source": 4,
+     "target": 5,
+     "label": "run tests"
+    },
+    {
+     "source": 5,
+     "target": 6,
+     "label": "passing build"
+    },
+    {
+     "source": 6,
+     "target": 7,
+     "label": "signed artifact and SBOM"
+    },
+    {
+     "source": 7,
+     "target": 8,
+     "label": "release candidate"
+    },
+    {
+     "source": 8,
+     "target": 9,
+     "label": "verify signature and deploy"
+    },
+    {
+     "source": 9,
+     "target": 10,
+     "label": "progressive rollout"
+    }
+   ],
+   "edgelist": "0 1\n1 4\n2 3\n3 4\n4 5\n5 6\n6 7\n7 8\n8 9\n9 10\n"
+  },
+  {
+   "network": "dns-resolution-path",
+   "name": "DNS resolution path",
+   "directed": true,
+   "classification": "fictional",
+   "nodes": [
+    {
+     "index": 0,
+     "id": "client",
+     "label": "Client device",
+     "tier": "client"
+    },
+    {
+     "index": 1,
+     "id": "resolver",
+     "label": "Recursive resolver",
+     "tier": "network"
+    },
+    {
+     "index": 2,
+     "id": "root",
+     "label": "Root name servers",
+     "tier": "external"
+    },
+    {
+     "index": 3,
+     "id": "tld",
+     "label": "Top-level domain servers",
+     "tier": "external"
+    },
+    {
+     "index": 4,
+     "id": "auth-1",
+     "label": "Authoritative DNS (provider 1)",
+     "tier": "network"
+    },
+    {
+     "index": 5,
+     "id": "auth-2",
+     "label": "Authoritative DNS (provider 2)",
+     "tier": "network"
+    },
+    {
+     "index": 6,
+     "id": "registrar",
+     "label": "Registrar account",
+     "tier": "external"
+    },
+    {
+     "index": 7,
+     "id": "registry",
+     "label": "Domain registry",
+     "tier": "external"
+    },
+    {
+     "index": 8,
+     "id": "signer",
+     "label": "DNSSEC signing",
+     "tier": "identity"
+    }
+   ],
+   "edges": [
+    {
+     "source": 0,
+     "target": 1,
+     "label": "query"
+    },
+    {
+     "source": 1,
+     "target": 2,
+     "label": "where is the TLD?"
+    },
+    {
+     "source": 1,
+     "target": 3,
+     "label": "where is the domain?"
+    },
+    {
+     "source": 1,
+     "target": 4,
+     "label": "what is the record?"
+    },
+    {
+     "source": 1,
+     "target": 5,
+     "label": "what is the record?"
+    },
+    {
+     "source": 6,
+     "target": 7,
+     "label": "delegation and DS record"
+    },
+    {
+     "source": 7,
+     "target": 3,
+     "label": "publishes delegation"
+    },
+    {
+     "source": 8,
+     "target": 4,
+     "label": "signed zone"
+    },
+    {
+     "source": 8,
+     "target": 5,
+     "label": "signed zone"
+    }
+   ],
+   "edgelist": "0 1\n1 2\n1 3\n1 4\n1 5\n6 7\n7 3\n8 4\n8 5\n"
+  }
+ ]
+}

@@ -1,0 +1,1948 @@
+table: security_controls
+# Defensive security controls for IT organisations, grouped by NIST CSF 2.0 function.
+# Standards references: NIST SP 800-53 Rev. 5 control identifiers, NIST CSF 2.0 category
+# identifiers, CIS Critical Security Controls v8 control names and ISO/IEC 27001:2022 Annex A
+# control themes. Educational only; mappings are indicative, not an official crosswalk.
+# `availability_note` explains how to apply each control without harming service availability.
+sources:
+  - {slug: cis-controls-v8, name: CIS Critical Security Controls Version 8, publisher: Center for Internet Security, url: "https://www.cisecurity.org/controls/v8", license: "CC BY-NC-ND 4.0 (summarised only)", access_method: manual}
+  - {slug: nist-sp-800-40r4, name: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/40/r4/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-63b, name: "SP 800-63B, Digital Identity Guidelines: Authentication and Lifecycle Management", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-57, name: "SP 800-57 Part 1 Rev. 5, Recommendation for Key Management", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-92, name: "SP 800-92, Guide to Computer Security Log Management", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/92/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-30, name: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/30/r1/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-86, name: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/86/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-150, name: "SP 800-150, Guide to Cyber Threat Information Sharing", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/150/final", license: U.S. Government work (public domain), access_method: manual}
+  # The four entries below are identical to the definitions in threats.yaml / incidents.yaml
+  # (the loader upserts by slug, so repeating them keeps this file self-contained).
+  - {slug: cisa-phishing-guidance, name: "Phishing Guidance: Stopping the Attack Cycle at Phase One", publisher: "Cybersecurity and Infrastructure Security Agency, NSA, FBI and MS-ISAC", url: "https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: crowdstrike-rca-cf291, name: "External Technical Root Cause Analysis, Channel File 291 (6 August 2024)", publisher: CrowdStrike, url: "https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: aws-pir-2021-12, name: "Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region", publisher: Amazon Web Services, url: "https://aws.amazon.com/message/12721/", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: meta-pir-2021-10, name: "More details about the October 4 outage", publisher: Meta (Engineering at Meta), url: "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/", license: Copyrighted (summarised only), access_method: manual}
+items:
+  # ================================================================ GOVERN
+  - slug: cyber-risk-management
+    name: Cyber risk management programme
+    category: Governance
+    summary: A structured, organisation-wide way to identify, assess, prioritise and treat cybersecurity risk alongside other business risks, with a clearly stated risk appetite.
+    details:
+      csf_function: Govern
+      objective: Make cybersecurity decisions consistent, proportionate and tied to business objectives and the services customers depend on.
+      threats_addressed: [ransomware, advanced-persistent-threats, third-party-service-outages, data-breaches]
+      description: Leadership defines risk appetite and tolerance, a risk register records significant cyber risks with owners and treatment plans, and risk is reported in business terms. The programme links to enterprise risk management, business continuity and supplier management so that cyber, operational and resilience risks are viewed together.
+      implementation_considerations:
+        - Express risk in terms of services, customers and business impact, not only technical findings
+        - Assign a named owner and a review date to every significant risk
+        - Align with enterprise risk management so cyber risk competes fairly for resources
+        - Revisit the risk picture after major changes, incidents or new threat intelligence
+      roles:
+        - Board or governing body
+        - Chief information security officer
+        - Enterprise risk management
+        - Service and product owners
+      evidence:
+        - Approved risk appetite statement
+        - Current risk register with owners and treatment status
+        - Leadership reports showing risk review and decisions
+      verification:
+        - Confirm that top risks have owners, treatments and dates
+        - Check that risk acceptance decisions are documented by authorised people
+        - Compare risk register contents with recent incidents and audit findings
+      standards:
+        - NIST CSF 2.0 GV.RM (Risk Management Strategy)
+        - NIST SP 800-53 Rev. 5 PM-9 (Risk Management Strategy), RA-3 (Risk Assessment)
+        - ISO/IEC 27001:2022 clause 6.1 (risk assessment and treatment)
+      limitations: A risk programme depends on honest inputs. Risks that are not identified, or that are consistently under-rated, will not be treated.
+      availability_note: Treat loss of service availability as a first-class risk alongside confidentiality and integrity, so that security treatments are judged on their effect on uptime as well as on protection.
+    sources: [nist-csf-2, nist-sp-800-53, iso-27001]
+    related:
+      - control:executive-accountability
+      - control:risk-assessment
+      - control:third-party-risk-management
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:iso-27001"
+      - guidance:operational-resilience
+    last_verified: 2026-12-20
+
+  - slug: executive-accountability
+    name: Executive accountability
+    category: Governance
+    summary: A named senior leader is accountable for cybersecurity, and the leadership team and board regularly review cyber risk, resilience and major incidents.
+    details:
+      csf_function: Govern
+      objective: Ensure cybersecurity has authority, resources and visibility at the level where business decisions are made.
+      threats_addressed: [ransomware, advanced-persistent-threats, software-supply-chain-compromise, data-breaches]
+      description: Leadership assigns an accountable executive, sets risk appetite, approves the programme and budget, and receives regular reporting on risk, incidents and progress. Boards understand material cyber risks and oversee disclosure obligations. Security outcomes are included in product and engineering goals, consistent with Secure by Design principles that place ownership of customer security outcomes with leadership.
+      implementation_considerations:
+        - Report cyber risk with business context and trend information
+        - Include security and resilience goals in executive objectives
+        - Define escalation thresholds for incidents that leadership must hear about immediately
+        - Consider disclosure duties for publicly listed companies
+      roles:
+        - Chief executive and board
+        - Accountable executive for cybersecurity
+        - General counsel
+        - Chief technology officer
+      evidence:
+        - Board and leadership meeting records showing cyber discussion
+        - Approved security strategy and budget
+        - Escalation and disclosure procedures
+      verification:
+        - Confirm leadership receives cyber reporting at the stated frequency
+        - Check that major incidents were escalated as defined
+        - Review whether leadership decisions were followed by funded action
+      standards:
+        - NIST CSF 2.0 GV.RR (Roles, Responsibilities, and Authorities) and GV.OV (Oversight)
+        - NIST SP 800-53 Rev. 5 PM-2 (Information Security Program Leadership Role)
+        - ISO/IEC 27001:2022 clause 5 (leadership) and Annex A 5.4 (management responsibilities)
+        - CISA Secure by Design principles
+      limitations: Accountability on paper does not guarantee informed decisions; leaders need clear, accurate reporting and the time to act on it.
+      availability_note: Leadership should explicitly own trade-offs between rapid security changes and service stability, so that teams are not left to choose alone under pressure.
+    sources: [nist-csf-2, cisa-secure-by-design, sec-cyber-rule]
+    related:
+      - control:cyber-risk-management
+      - control:roles-and-responsibilities
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:cisa-secure-by-design"
+      - "REGULATED_BY regulation:sec-cyber-disclosure-rule"
+    last_verified: 2026-12-20
+
+  - slug: security-policies
+    name: Security policies
+    category: Governance
+    summary: Written, approved policies that state how the organisation protects its systems, data and services and what is expected of everyone who uses them.
+    details:
+      csf_function: Govern
+      objective: Give the organisation a clear, consistent and enforceable statement of security expectations.
+      threats_addressed: [insider-threats, cloud-misconfiguration, phishing-and-social-engineering, data-breaches]
+      description: A policy set typically covers acceptable use, access control, data handling, secure development, cloud use, change management, supplier security and incident reporting. Short policies are supported by standards, procedures and technical guardrails that turn intent into practice.
+      implementation_considerations:
+        - Keep policies short and readable with detail in standards and procedures
+        - Express policies as automated guardrails where possible (policy as code)
+        - Define an exception process with time limits and named risk owners
+        - Review policies on a schedule and after significant incidents
+      roles:
+        - Chief information security officer
+        - Legal and human resources
+        - Engineering and IT leadership
+      evidence:
+        - Approved, dated policies with owners
+        - Staff acknowledgement records
+        - Exception register
+      verification:
+        - Confirm policies were reviewed within their stated interval
+        - Sample whether practice matches policy
+        - Check that exceptions are approved and expire
+      standards:
+        - NIST CSF 2.0 GV.PO (Policy)
+        - NIST SP 800-53 Rev. 5 "-1" policy and procedure controls (for example AC-1, CM-1)
+        - ISO/IEC 27001:2022 Annex A 5.1 (policies for information security)
+        - CIS Controls v8 (governance safeguards across controls)
+      limitations: A policy changes nothing by itself; it needs procedures, tooling, training and follow-up.
+      availability_note: Include availability and change-safety requirements in policy, and allow emergency procedures so that urgent restoration work is not blocked by rules written for normal operations.
+    sources: [nist-csf-2, nist-sp-800-53, iso-27001]
+    related:
+      - control:executive-accountability
+      - control:security-awareness-training
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:iso-27001"
+    last_verified: 2026-12-20
+
+  - slug: supply-chain-risk-management
+    name: Cybersecurity supply chain risk management
+    category: Governance
+    summary: Identifying and managing risks that come from the suppliers, software, hardware, open-source components and services an organisation relies on.
+    details:
+      csf_function: Govern
+      objective: Reduce the chance and impact of compromise or failure introduced through the technology supply chain.
+      threats_addressed: [software-supply-chain-compromise, firmware-and-hardware-threats, third-party-service-outages, ai-system-threats]
+      description: The organisation sets a supply chain risk strategy, identifies critical suppliers and components, includes security requirements in contracts, requests attestations and SBOMs, and monitors suppliers over time. NIST SP 800-161 Rev. 1 provides a detailed model; federal software purchases rely on secure development attestations under OMB M-22-18.
+      implementation_considerations:
+        - Tier suppliers by criticality and the access they have
+        - Require secure development attestations and SBOMs for critical software
+        - Track provenance of open-source components and prefer well-maintained projects
+        - Plan for supplier failure, including exit and substitution options
+      roles:
+        - Procurement and vendor management
+        - Security architecture
+        - Legal
+        - Engineering leadership
+      evidence:
+        - Supplier inventory with criticality ratings
+        - Contract security clauses and attestations
+        - SBOMs for critical software
+      verification:
+        - Check that critical suppliers have current assessments
+        - Confirm SBOMs can be queried when a new vulnerability is announced
+        - Review supplier incidents and how they were handled
+      standards:
+        - NIST CSF 2.0 GV.SC (Cybersecurity Supply Chain Risk Management)
+        - NIST SP 800-53 Rev. 5 SR family (for example SR-2, SR-3, SR-6)
+        - NIST SP 800-161 Rev. 1
+        - ISO/IEC 27001:2022 Annex A 5.21 (managing information security in the ICT supply chain)
+      limitations: Visibility into suppliers' own suppliers is limited, and attestations are only as reliable as the processes behind them.
+      availability_note: Changing or removing a supplier can cause outages; plan transitions with overlap and rollback rather than abrupt cut-offs.
+    sources: [nist-sp-800-161, nist-csf-2, omb-m-22-18, slsa]
+    related:
+      - control:third-party-risk-management
+      - control:dependency-management
+      - control:software-inventory
+      - "GUIDED_BY regulation:nist-sp-800-161r1"
+      - "GUIDED_BY regulation:omb-m-22-18"
+      - threat:software-supply-chain-compromise
+    last_verified: 2026-12-20
+
+  - slug: roles-and-responsibilities
+    name: Roles and responsibilities
+    category: Governance
+    summary: Documented security responsibilities for every role, including clear ownership of systems, data, cloud accounts and incident decisions.
+    details:
+      csf_function: Govern
+      objective: Make sure every security task has an owner and that nothing falls between teams.
+      threats_addressed: [insider-threats, cloud-misconfiguration, faulty-updates-and-change-failures]
+      description: Responsibility matrices define who owns each system, account, dataset and control, and who decides during incidents. Shared responsibility with cloud and managed service providers is written down. Personnel security covers screening, onboarding, role changes and departures.
+      implementation_considerations:
+        - Map responsibilities for each cloud service model (IaaS, PaaS, SaaS)
+        - Name owners for every production account and critical dataset
+        - Include security responsibilities in job descriptions
+        - Separate duties for high-risk actions
+      roles:
+        - Human resources
+        - Service owners
+        - Security leadership
+      evidence:
+        - Responsibility matrices
+        - System and data ownership records
+        - Onboarding and offboarding records
+      verification:
+        - Sample systems and confirm they have current owners
+        - Check that leavers' access was removed promptly
+        - Confirm incident decision rights are understood
+      standards:
+        - NIST CSF 2.0 GV.RR (Roles, Responsibilities, and Authorities)
+        - NIST SP 800-53 Rev. 5 PS family, PM-2
+        - ISO/IEC 27001:2022 Annex A 5.2 (information security roles and responsibilities), 5.3 (segregation of duties)
+      limitations: Responsibilities change as organisations reorganise; matrices go stale without regular review.
+      availability_note: Assign on-call ownership for every production service so that security changes and incidents always have someone able to restore service.
+    sources: [nist-csf-2, nist-sp-800-53, iso-27001]
+    related:
+      - control:executive-accountability
+      - control:least-privilege
+      - ontology:shared-responsibility
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-20
+
+  - slug: third-party-risk-management
+    name: Third-party risk management
+    category: Governance
+    summary: Assessing and monitoring the security and resilience of cloud providers, SaaS vendors, managed service providers and other partners that handle the organisation's data or run its services.
+    details:
+      csf_function: Govern
+      objective: Ensure third parties protect the organisation's data and services to an agreed standard and that their failures are survivable.
+      threats_addressed: [third-party-service-outages, software-supply-chain-compromise, data-breaches, ransomware]
+      description: Third parties are assessed before onboarding and periodically afterwards using questionnaires, assurance reports (such as SOC 2 or FedRAMP authorisations) and contract terms covering notification, logging, access and resilience. Managed service provider access is restricted and monitored.
+      implementation_considerations:
+        - Require prompt incident notification and log access in contracts
+        - Use independent assurance such as SOC 2 reports, ISO/IEC 27001 certification or FedRAMP authorisation
+        - Restrict MSP and vendor remote access to named systems and monitor it
+        - Assess concentration risk across providers
+      roles:
+        - Vendor management
+        - Security risk
+        - Legal and procurement
+        - Service owners
+      evidence:
+        - Third-party inventory and assessment records
+        - Contract clauses on security and notification
+        - Assurance reports reviewed with follow-up actions
+      verification:
+        - Confirm critical vendors have current assurance reports
+        - Test that vendor access is limited to what the contract allows
+        - Review whether vendor incidents were notified as agreed
+      standards:
+        - NIST CSF 2.0 GV.SC (Cybersecurity Supply Chain Risk Management)
+        - NIST SP 800-53 Rev. 5 SA-9 (External System Services)
+        - CIS Controls v8 Control 15 (Service Provider Management)
+        - ISO/IEC 27001:2022 Annex A 5.19 to 5.23 (supplier relationships and cloud services)
+      limitations: Assessments are point-in-time and depend on vendor transparency; they cannot remove the risk of a provider-wide outage.
+      availability_note: Plan how services continue if a provider is unavailable or must be disconnected for security reasons, before you need to do it.
+    sources: [nist-csf-2, cis-controls-v8, aicpa-soc2, fedramp]
+    related:
+      - control:supply-chain-risk-management
+      - threat:third-party-service-outages
+      - "GUIDED_BY regulation:soc-2"
+      - "GUIDED_BY regulation:fedramp"
+      - guidance:concentration-risk
+    last_verified: 2026-12-20
+
+  # ================================================================ IDENTIFY
+  - slug: asset-inventory
+    name: Asset inventory
+    category: Asset management
+    summary: An accurate, maintained inventory of hardware, cloud resources, network devices and services, with owners and criticality.
+    details:
+      csf_function: Identify
+      objective: Know what the organisation has so it can be protected, patched, monitored and recovered.
+      threats_addressed: [unpatched-vulnerabilities, cloud-misconfiguration, firmware-and-hardware-threats, ransomware]
+      description: Inventories combine discovery tools, cloud provider APIs, configuration management databases and procurement records. Each asset has an owner, location or account, criticality and life-cycle status. Unknown assets found on networks or in cloud accounts are investigated.
+      implementation_considerations:
+        - Automate discovery across on-premises, cloud and SaaS
+        - Record firmware versions and end-of-support dates
+        - Reconcile multiple sources regularly
+        - Flag unmanaged devices for remediation or removal
+      roles:
+        - IT operations
+        - Cloud platform teams
+        - Configuration management
+      evidence:
+        - Inventory or CMDB extracts with ownership
+        - Discovery scan results
+        - Reconciliation reports
+      verification:
+        - Compare discovery results with the inventory and investigate gaps
+        - Sample assets to confirm owners are current
+        - Check that end-of-life assets are tracked
+      standards:
+        - NIST CSF 2.0 ID.AM (Asset Management)
+        - NIST SP 800-53 Rev. 5 CM-8 (System Component Inventory)
+        - CIS Controls v8 Control 1 (Inventory and Control of Enterprise Assets)
+        - ISO/IEC 27001:2022 Annex A 5.9 (inventory of information and other associated assets)
+      limitations: Inventories are never perfectly complete, especially for shadow IT and short-lived cloud resources.
+      availability_note: Use passive and API-based discovery where active scanning could disturb fragile or legacy systems, and schedule scans outside peak periods.
+    sources: [nist-csf-2, cis-controls-v8, nist-sp-800-53]
+    related:
+      - control:software-inventory
+      - control:vulnerability-management
+      - component:configuration-management-database
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-20
+
+  - slug: software-inventory
+    name: Software inventory and SBOMs
+    category: Asset management
+    summary: Knowing which software, versions and embedded components run across the organisation, supported by software bills of materials (SBOMs).
+    details:
+      csf_function: Identify
+      objective: Find affected systems within hours, not weeks, when a vulnerability or compromised component is announced.
+      threats_addressed: [unpatched-vulnerabilities, software-supply-chain-compromise]
+      description: Software inventories list installed applications and their versions; SBOMs list the components inside software in standard formats such as SPDX and CycloneDX. Together they let teams search for a vulnerable library across products and infrastructure. The CSRB's Log4j review found that many organisations could not quickly identify where vulnerable code was present.
+      implementation_considerations:
+        - Generate SBOMs in CI pipelines for software you build
+        - Request SBOMs from suppliers of critical software
+        - Store SBOMs where they can be searched centrally
+        - Maintain an allow-list of authorised software
+      roles:
+        - Software engineering
+        - IT operations
+        - Product security
+      evidence:
+        - Software inventory reports
+        - SBOM repository
+        - Authorised software list
+      verification:
+        - Run a test search for a component and time the response
+        - Check that SBOMs are updated with each release
+        - Investigate unauthorised software findings
+      standards:
+        - NIST CSF 2.0 ID.AM-02 (software inventories)
+        - NIST SP 800-53 Rev. 5 CM-8, CM-10 (Software Usage Restrictions), CM-11 (User-Installed Software)
+        - CIS Controls v8 Control 2 (Inventory and Control of Software Assets)
+        - SPDX (ISO/IEC 5962) and CycloneDX (ECMA-424)
+      limitations: SBOM quality varies, and an SBOM lists components without proving whether a vulnerability is actually reachable.
+      availability_note: Collect inventory through lightweight agents or build-time data rather than intrusive scans of production systems.
+    sources: [spdx, cyclonedx, cis-controls-v8, cisa-csrb]
+    related:
+      - control:asset-inventory
+      - control:dependency-management
+      - component:software-bill-of-materials
+      - incident:log4shell-2021
+      - "GUIDED_BY regulation:eo-14028"
+    last_verified: 2026-12-20
+
+  - slug: data-classification
+    name: Data classification
+    category: Asset management
+    summary: Labelling information by sensitivity and business value so that protection, retention and sharing rules match what the data is.
+    details:
+      csf_function: Identify
+      objective: Focus the strongest protections on the most sensitive data and avoid over-collecting or over-retaining it.
+      threats_addressed: [data-breaches, insider-threats, ai-system-threats, cloud-misconfiguration]
+      description: A small set of classification levels is defined, data owners classify datasets, and handling rules specify encryption, access, storage location, retention and permitted use, including use in AI training. Discovery tools help find sensitive data in unexpected places.
+      implementation_considerations:
+        - Keep the scheme simple (three or four levels)
+        - Automate labelling where possible
+        - Include data residency requirements
+        - Define rules for use of data with AI services
+      roles:
+        - Data owners
+        - Privacy office
+        - Data engineering
+      evidence:
+        - Classification policy and handling rules
+        - Data inventory with labels
+        - Discovery scan results
+      verification:
+        - Sample datasets for correct labels
+        - Check that high-sensitivity stores have required controls
+        - Confirm retention rules are applied
+      standards:
+        - NIST CSF 2.0 ID.AM-07 (data inventories) and PR.DS (Data Security)
+        - NIST SP 800-53 Rev. 5 RA-2 (Security Categorization)
+        - CIS Controls v8 Control 3 (Data Protection)
+        - ISO/IEC 27001:2022 Annex A 5.12 (classification of information), 5.13 (labelling of information)
+      limitations: Classification relies on people and tooling; mislabelled data receives the wrong protection.
+      availability_note: Introduce automated blocking based on labels gradually, starting in monitor-only mode, so legitimate business flows are not interrupted.
+    sources: [nist-csf-2, cis-controls-v8, iso-27001]
+    related:
+      - control:encryption-at-rest
+      - threat:data-breaches
+      - ontology:data-residency
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-20
+
+  - slug: vulnerability-management
+    name: Vulnerability management
+    category: Vulnerability management
+    summary: Continuously finding, prioritising and fixing weaknesses in systems and software, with priority given to vulnerabilities known to be exploited.
+    details:
+      csf_function: Identify
+      objective: Reduce the window in which known weaknesses can be exploited.
+      threats_addressed: [unpatched-vulnerabilities, ransomware, data-breaches, advanced-persistent-threats]
+      description: Scanning and SBOM matching identify vulnerabilities, which are prioritised by exploitation status (such as the CISA KEV catalog), exposure and asset criticality. Remediation has defined timelines, and exceptions are risk-accepted. Federal agencies must remediate KEV entries under BOD 22-01.
+      implementation_considerations:
+        - Prioritise internet-facing systems and KEV-listed vulnerabilities
+        - Use exploit prediction and asset context, not CVSS alone
+        - Cover containers, cloud services, firmware and network devices
+        - Track remediation times as a key metric
+      roles:
+        - Vulnerability management team
+        - System and application owners
+        - Security operations
+      evidence:
+        - Scan coverage reports
+        - Remediation tracking with service-level timelines
+        - Exception register
+      verification:
+        - Confirm scanning covers all asset classes
+        - Measure time to remediate KEV-listed vulnerabilities
+        - Re-scan to confirm fixes
+      standards:
+        - NIST CSF 2.0 ID.RA (Risk Assessment)
+        - NIST SP 800-53 Rev. 5 RA-5 (Vulnerability Monitoring and Scanning)
+        - CIS Controls v8 Control 7 (Continuous Vulnerability Management)
+        - ISO/IEC 27001:2022 Annex A 8.8 (management of technical vulnerabilities)
+        - CISA BOD 22-01
+      limitations: Scanners miss some issues and produce false positives; zero-day vulnerabilities are unknown until disclosed.
+      availability_note: Throttle authenticated scans, exclude fragile systems from active scanning, and coordinate remediation windows with service owners.
+    sources: [cisa-kev, cis-controls-v8, nist-sp-800-53]
+    related:
+      - control:patch-management
+      - control:software-inventory
+      - threat:unpatched-vulnerabilities
+      - "GUIDED_BY regulation:cisa-bod-22-01"
+      - incident:equifax-breach-2017
+    last_verified: 2026-12-20
+
+  - slug: risk-assessment
+    name: Risk assessment
+    category: Risk management
+    summary: Periodic, structured analysis of threats, vulnerabilities, likelihood and impact for systems and services, used to decide which controls to apply.
+    details:
+      csf_function: Identify
+      objective: Base security investment on an understanding of what could go wrong and how much it would matter.
+      threats_addressed: [ransomware, third-party-service-outages, cloud-misconfiguration, ai-system-threats]
+      description: Assessments identify critical services, their dependencies and plausible threats, estimate likelihood and impact, and recommend treatments. They are repeated after significant changes and inform the risk register. Threat modelling applies the same thinking to new designs.
+      implementation_considerations:
+        - Start from critical business services and their dependencies
+        - Use threat intelligence relevant to the sector
+        - Include supplier, AI and availability risks
+        - Feed results into the risk register and roadmap
+      roles:
+        - Security risk team
+        - Service owners
+        - Architects
+      evidence:
+        - Risk assessment reports
+        - Threat models for new systems
+        - Linked risk register entries
+      verification:
+        - Confirm assessments are current for critical systems
+        - Check that recommended treatments were tracked
+      standards:
+        - NIST CSF 2.0 ID.RA (Risk Assessment)
+        - NIST SP 800-30 Rev. 1
+        - NIST SP 800-53 Rev. 5 RA-3 (Risk Assessment)
+        - ISO/IEC 27001:2022 clause 8.2 (information security risk assessment)
+      limitations: Likelihood estimates are uncertain; assessments can create false confidence if treated as precise.
+      availability_note: Include availability impact in every assessment, and assess the operational risk of proposed controls as well as the risk they reduce.
+    sources: [nist-sp-800-30, nist-csf-2, nist-sp-800-53]
+    related:
+      - control:cyber-risk-management
+      - control:threat-intelligence
+      - "GUIDED_BY regulation:nist-sp-800-53r5"
+    last_verified: 2026-12-20
+
+  - slug: threat-intelligence
+    name: Threat intelligence
+    category: Risk management
+    summary: Collecting and using information about current threats, actor behaviour and vulnerabilities from trusted sources to guide defence.
+    details:
+      csf_function: Identify
+      objective: Focus detection and prevention on the threats most likely to affect the organisation.
+      threats_addressed: [advanced-persistent-threats, ransomware, unpatched-vulnerabilities, phishing-and-social-engineering]
+      description: Sources include CISA advisories, sector ISACs such as IT-ISAC, vendor advisories and the MITRE ATT&CK knowledge base. Intelligence is filtered for relevance, turned into detection and hardening actions, and shared back with partners under agreed handling rules.
+      implementation_considerations:
+        - Define intelligence requirements tied to business risks
+        - Join an ISAC or similar sharing community
+        - Map detections to ATT&CK techniques to find coverage gaps
+        - Use the Traffic Light Protocol for sharing
+      roles:
+        - Threat intelligence analysts
+        - Security operations
+        - Vulnerability management
+      evidence:
+        - Intelligence requirements document
+        - Records of actions taken from intelligence
+        - Membership in sharing communities
+      verification:
+        - Check that recent advisories produced documented actions
+        - Review detection coverage against relevant techniques
+      standards:
+        - NIST CSF 2.0 ID.RA-02 (cyber threat intelligence received from sharing forums)
+        - NIST SP 800-53 Rev. 5 PM-16 (Threat Awareness Program)
+        - NIST SP 800-150
+        - ISO/IEC 27001:2022 Annex A 5.7 (threat intelligence)
+      limitations: Intelligence is often incomplete or late, and volume can overwhelm small teams.
+      availability_note: Test new indicator-based blocks in alert-only mode first; blocking based on low-confidence indicators can cut off legitimate customers or partners.
+    sources: [nist-sp-800-150, mitre-attack, nist-csf-2]
+    related:
+      - control:security-monitoring
+      - org:it-isac
+      - org:mitre
+      - threat:advanced-persistent-threats
+    last_verified: 2026-12-20
+
+  # ================================================================ PROTECT
+  - slug: multi-factor-authentication
+    name: Multifactor authentication
+    category: Identity and access
+    summary: Requiring two or more independent factors to log in, ideally phishing-resistant methods such as FIDO2 security keys, passkeys or smart cards.
+    details:
+      csf_function: Protect
+      objective: Prevent a stolen or guessed password from being enough to access systems.
+      threats_addressed: [credential-abuse, phishing-and-social-engineering, business-email-compromise, ransomware]
+      description: MFA is enforced for all users, with priority on remote access, email, cloud consoles, source code platforms and privileged accounts. Phishing-resistant methods bind authentication to the legitimate site so that credentials captured by an impostor site cannot be reused. Recovery and help-desk reset processes are hardened so they do not undo the protection.
+      implementation_considerations:
+        - Prioritise phishing-resistant MFA for administrators and high-risk users
+        - Remove legacy protocols that bypass MFA
+        - Use number matching and limits to reduce push-fatigue risk where push is used
+        - Strengthen identity proofing for MFA resets
+      roles:
+        - Identity and access management team
+        - Help desk
+        - Application owners
+      evidence:
+        - MFA enforcement reports by user and application
+        - Conditional access policies
+        - Help-desk reset procedures
+      verification:
+        - Check MFA coverage for all privileged and remote access
+        - Confirm legacy authentication is blocked
+        - Test help-desk verification steps
+      standards:
+        - NIST CSF 2.0 PR.AA (Identity Management, Authentication, and Access Control)
+        - NIST SP 800-53 Rev. 5 IA-2 (Identification and Authentication), IA-2(1) and IA-2(2)
+        - NIST SP 800-63B
+        - CIS Controls v8 Control 6 (Access Control Management)
+        - ISO/IEC 27001:2022 Annex A 8.5 (secure authentication)
+      limitations: Non-phishing-resistant MFA can still be defeated by social engineering; MFA does not protect against stolen session tokens on its own.
+      availability_note: Provide resilient break-glass accounts with strong offline protection, and roll out MFA in stages with support capacity so users are not locked out of critical systems.
+    sources: [nist-sp-800-63b, cisa-cpg, cis-controls-v8]
+    related:
+      - control:privileged-access-management
+      - control:zero-trust-access
+      - technology:passkeys
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:nist-sp-800-53r5"
+    last_verified: 2026-12-20
+
+  - slug: privileged-access-management
+    name: Privileged access management
+    category: Identity and access
+    summary: Tightly controlling, monitoring and time-limiting administrator and other high-privilege access to systems, cloud accounts and infrastructure.
+    details:
+      csf_function: Protect
+      objective: Make it hard for an intruder or insider to gain and abuse administrative control.
+      threats_addressed: [credential-abuse, ransomware, insider-threats, advanced-persistent-threats]
+      description: Administrators use separate accounts and hardened workstations, privileges are granted just in time with approval, credentials are vaulted and rotated, and sessions are recorded. Identity infrastructure and cloud root accounts receive the strongest protection.
+      implementation_considerations:
+        - Separate daily-use and administrative accounts
+        - Use just-in-time elevation with approval and expiry
+        - Vault and rotate shared and service credentials
+        - Protect cloud root and break-glass accounts with hardware keys
+      roles:
+        - Identity team
+        - Infrastructure administrators
+        - Security operations
+      evidence:
+        - Privileged account inventory
+        - Elevation approval logs
+        - Session recordings
+      verification:
+        - Reconcile privileged accounts with the inventory
+        - Review standing privileges and remove unnecessary ones
+        - Test that break-glass accounts work and alert when used
+      standards:
+        - NIST CSF 2.0 PR.AA-05 (access permissions and authorisations)
+        - NIST SP 800-53 Rev. 5 AC-6 (Least Privilege), AC-2 (Account Management)
+        - CIS Controls v8 Control 5 (Account Management) and Control 6
+        - ISO/IEC 27001:2022 Annex A 8.2 (privileged access rights)
+      limitations: Determined intruders target the PAM system itself; it must be protected and monitored.
+      availability_note: Keep tested emergency access procedures so that administrators can restore services during incidents even if the PAM platform is unavailable.
+    sources: [nist-sp-800-53, cis-controls-v8, cisa-cpg]
+    related:
+      - control:least-privilege
+      - control:multi-factor-authentication
+      - component:identity-and-access-management
+      - "GUIDED_BY regulation:nist-sp-800-53r5"
+    last_verified: 2026-12-20
+
+  - slug: least-privilege
+    name: Least privilege
+    category: Identity and access
+    summary: Giving each user, service and workload only the access needed for its task, and removing access when it is no longer needed.
+    details:
+      csf_function: Protect
+      objective: Limit the damage any single compromised account, workload or mistake can cause.
+      threats_addressed: [credential-abuse, insider-threats, cloud-misconfiguration, ai-system-threats]
+      description: Access is role-based or attribute-based, cloud identities are scoped to specific resources and actions, and unused permissions are identified and removed. Access reviews confirm entitlements remain appropriate, and AI agents and automation receive narrowly scoped permissions.
+      implementation_considerations:
+        - Use permission analysis tools to remove unused cloud permissions
+        - Review access quarterly for critical systems
+        - Scope service accounts and API keys to specific resources
+        - Apply least privilege to AI agents and automation tools
+      roles:
+        - Identity team
+        - Application and data owners
+        - Cloud platform teams
+      evidence:
+        - Role definitions
+        - Access review records
+        - Permission analysis reports
+      verification:
+        - Sample accounts for excessive access
+        - Confirm leavers and movers had access adjusted
+      standards:
+        - NIST CSF 2.0 PR.AA-05
+        - NIST SP 800-53 Rev. 5 AC-6 (Least Privilege)
+        - CIS Controls v8 Control 6 (Access Control Management)
+        - ISO/IEC 27001:2022 Annex A 5.15 (access control), 5.18 (access rights), 8.3 (information access restriction)
+      limitations: Over time permissions accumulate; least privilege requires continuous maintenance.
+      availability_note: Remove permissions in stages with monitoring for access-denied errors, and keep a fast path to restore access that turns out to be needed.
+    sources: [nist-sp-800-53, cis-controls-v8, iso-27001]
+    related:
+      - control:privileged-access-management
+      - control:zero-trust-access
+      - ontology:cloud-policy
+      - "GUIDED_BY regulation:nist-sp-800-53r5"
+    last_verified: 2026-12-20
+
+  - slug: zero-trust-access
+    name: Zero trust access
+    category: Identity and access
+    summary: Granting access per request based on verified identity, device health and context, instead of trusting anything simply because it is inside the network.
+    details:
+      csf_function: Protect
+      objective: Reduce implicit trust so that a foothold in one place does not grant broad access.
+      threats_addressed: [credential-abuse, advanced-persistent-threats, ransomware, insider-threats]
+      description: NIST SP 800-207 describes policy decision and enforcement points that evaluate each request. The CISA Zero Trust Maturity Model organises progress across identity, devices, networks, applications and workloads, and data, with cross-cutting visibility, automation and governance.
+      implementation_considerations:
+        - Start with strong identity and device inventory
+        - Replace broad VPN access with application-level access where feasible
+        - Use continuous signals such as device posture and risk
+        - Progress incrementally using a maturity model
+      roles:
+        - Security architecture
+        - Identity and network teams
+        - Application owners
+      evidence:
+        - Zero trust roadmap and maturity assessment
+        - Access policies per application
+        - Device compliance reports
+      verification:
+        - Assess maturity against the CISA model periodically
+        - Test that non-compliant devices are denied access
+      standards:
+        - NIST SP 800-207
+        - CISA Zero Trust Maturity Model
+        - NIST CSF 2.0 PR.AA and PR.IR (Technology Infrastructure Resilience)
+        - NIST SP 800-53 Rev. 5 AC-3 (Access Enforcement), SC-7 (Boundary Protection)
+      limitations: Zero trust is a long-term architecture shift, not a product; partial deployments leave gaps.
+      availability_note: Design policy engines and identity providers for high availability and define fail-safe behaviour, because they become critical dependencies for every access request.
+    sources: [nist-sp-800-207, cisa-zero-trust]
+    related:
+      - control:least-privilege
+      - control:network-segmentation
+      - component:zero-trust-architecture
+      - "GUIDED_BY regulation:nist-sp-800-207"
+      - course:zero-trust-architecture
+    last_verified: 2026-12-20
+
+  - slug: network-segmentation
+    name: Network segmentation
+    category: Network protection
+    summary: Dividing networks and cloud environments into separate zones with controlled connections so that a problem in one area cannot easily spread.
+    details:
+      csf_function: Protect
+      objective: Contain intrusions, malware and failures within limited parts of the environment.
+      threats_addressed: [ransomware, data-breaches, advanced-persistent-threats, insider-threats]
+      description: Networks are separated by function and sensitivity, for example management, production, development, user and backup networks. Cloud environments use separate accounts, virtual networks and security groups, and microsegmentation limits workload-to-workload traffic. GAO reported that a lack of database segmentation contributed to the 2017 Equifax breach.
+      implementation_considerations:
+        - Isolate management interfaces and backup systems
+        - Separate production from development and test
+        - Restrict workstation-to-workstation traffic
+        - Document and review allowed flows
+      roles:
+        - Network engineering
+        - Cloud platform teams
+        - Security architecture
+      evidence:
+        - Network zone diagrams
+        - Firewall and security group rule sets
+        - Flow review records
+      verification:
+        - Test that disallowed flows are blocked
+        - Review rules for overly broad access
+      standards:
+        - NIST CSF 2.0 PR.IR-01 (networks and environments protected from unauthorised logical access)
+        - NIST SP 800-53 Rev. 5 SC-7 (Boundary Protection), AC-4 (Information Flow Enforcement)
+        - CIS Controls v8 Control 12 (Network Infrastructure Management)
+        - ISO/IEC 27001:2022 Annex A 8.22 (segregation of networks)
+      limitations: Segmentation erodes as exceptions accumulate, and flat identity planes can bypass network separation.
+      availability_note: Map application dependencies before enforcing new rules, deploy changes in log-only mode first, and schedule enforcement with rollback plans.
+    sources: [nist-sp-800-53, cis-controls-v8, gao]
+    related:
+      - control:zero-trust-access
+      - incident:equifax-breach-2017
+      - incident:notpetya-2017
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-20
+
+  - slug: secure-configuration
+    name: Secure configuration
+    category: Platform security
+    summary: Applying hardened, documented baseline settings to operating systems, cloud services, network devices and applications, and keeping them from drifting.
+    details:
+      csf_function: Protect
+      objective: Remove unnecessary features and insecure defaults that attackers commonly exploit.
+      threats_addressed: [cloud-misconfiguration, unpatched-vulnerabilities, firmware-and-hardware-threats, credential-abuse]
+      description: Baselines draw on CIS Benchmarks, vendor guidance and government baselines. They are applied through configuration management and infrastructure as code, and drift is detected and corrected. Default passwords are changed, unused services disabled and secure boot enabled.
+      implementation_considerations:
+        - Use code-defined baselines and golden images
+        - Document justified deviations
+        - Include network devices and firmware settings
+        - Automate drift detection
+      roles:
+        - Platform engineering
+        - IT operations
+        - Security engineering
+      evidence:
+        - Approved baselines
+        - Compliance scan results
+        - Deviation register
+      verification:
+        - Scan systems against baselines
+        - Investigate drift and confirm remediation
+      standards:
+        - NIST CSF 2.0 PR.PS-01 (configuration management practices)
+        - NIST SP 800-53 Rev. 5 CM-2 (Baseline Configuration), CM-6 (Configuration Settings), CM-7 (Least Functionality)
+        - CIS Controls v8 Control 4 (Secure Configuration of Enterprise Assets and Software)
+        - ISO/IEC 27001:2022 Annex A 8.9 (configuration management)
+      limitations: Baselines lag behind new services and features; overly strict baselines can break applications.
+      availability_note: Test baseline changes on representative systems and roll them out in stages, because hardening settings can disable features that applications rely on.
+    sources: [cis-controls-v8, nist-sp-800-53, cisa-cpg]
+    related:
+      - control:cloud-security-posture-management
+      - control:change-management-control
+      - component:infrastructure-as-code
+      - "GUIDED_BY regulation:nist-sp-800-53r5"
+    last_verified: 2026-12-20
+
+  - slug: patch-management
+    name: Patch management
+    category: Platform security
+    summary: Testing and applying software and firmware updates in a timely, controlled way, with emergency procedures for actively exploited vulnerabilities.
+    details:
+      csf_function: Protect
+      objective: Close known vulnerabilities quickly without destabilising services.
+      threats_addressed: [unpatched-vulnerabilities, ransomware, firmware-and-hardware-threats, data-breaches]
+      description: NIST SP 800-40 Rev. 4 frames patching as preventive maintenance. Updates are grouped into maintenance plans by asset type and risk, tested, deployed in rings, and verified. Emergency patching applies when vulnerabilities are being exploited. GAO reported that an outdated notification list meant the relevant Apache Struts patch was not applied to the Equifax dispute portal.
+      implementation_considerations:
+        - Maintain accurate ownership so advisories reach the right people
+        - Use deployment rings and automated rollback
+        - Define timelines by risk and exploitation status
+        - Plan for systems that cannot be patched quickly (isolation, compensating controls)
+      roles:
+        - IT operations
+        - Application owners
+        - Change management
+      evidence:
+        - Patch compliance reports
+        - Maintenance plans and schedules
+        - Emergency change records
+      verification:
+        - Measure patch latency by severity and exploitation status
+        - Verify patches by re-scanning
+      standards:
+        - NIST SP 800-40 Rev. 4
+        - NIST SP 800-53 Rev. 5 SI-2 (Flaw Remediation)
+        - CIS Controls v8 Control 7 (Continuous Vulnerability Management)
+        - ISO/IEC 27001:2022 Annex A 8.8 (management of technical vulnerabilities)
+      limitations: Patches can introduce regressions; some systems cannot be patched without vendor support or downtime.
+      availability_note: Use staged rings, health checks and rollback plans, and coordinate maintenance windows with service owners; for critical systems, patch redundant nodes one at a time.
+    sources: [nist-sp-800-40r4, nist-sp-800-53, gao, cisa-kev]
+    related:
+      - control:vulnerability-management
+      - control:change-management-control
+      - reliability:staged-rollouts
+      - incident:equifax-breach-2017
+      - "GUIDED_BY regulation:cisa-bod-22-01"
+    last_verified: 2026-12-20
+
+  - slug: encryption-at-rest
+    name: Encryption at rest
+    category: Data protection
+    summary: Encrypting stored data on disks, databases, backups and object storage so that stolen media or files cannot be read without the keys.
+    details:
+      csf_function: Protect
+      objective: Protect the confidentiality of stored data even if storage is lost, stolen or improperly accessed.
+      threats_addressed: [data-breaches, insider-threats, cloud-misconfiguration]
+      description: Full-disk, database, file and object-level encryption are applied according to data sensitivity using validated cryptography. Keys are managed separately from the data, and access to decrypt is logged and restricted.
+      implementation_considerations:
+        - Enable provider-managed encryption by default and customer-managed keys for sensitive data
+        - Encrypt backups and replicas
+        - Use FIPS 140-validated modules where required
+        - Combine with access control, since encryption does not stop authorised-account misuse
+      roles:
+        - Data platform teams
+        - Cloud platform teams
+        - Cryptography or key management owners
+      evidence:
+        - Encryption configuration reports
+        - Key management policies
+      verification:
+        - Scan storage resources for unencrypted data
+        - Confirm backups are encrypted
+      standards:
+        - NIST CSF 2.0 PR.DS-01 (confidentiality, integrity and availability of data at rest)
+        - NIST SP 800-53 Rev. 5 SC-28 (Protection of Information at Rest)
+        - CIS Controls v8 Control 3 (Data Protection)
+        - ISO/IEC 27001:2022 Annex A 8.24 (use of cryptography)
+      limitations: Encryption at rest does not protect data from users or applications that are authorised to decrypt it.
+      availability_note: Losing keys means losing data; back up keys securely, test recovery, and monitor key service availability as a critical dependency.
+    sources: [nist-sp-800-53, cis-controls-v8, nist-sp-800-57]
+    related:
+      - control:key-management
+      - control:data-classification
+      - component:database-encryption
+      - "GUIDED_BY regulation:pci-dss"
+    last_verified: 2026-12-20
+
+  - slug: encryption-in-transit
+    name: Encryption in transit
+    category: Data protection
+    summary: Protecting data as it moves across networks with modern protocols such as TLS 1.2 or 1.3, including internal service-to-service traffic.
+    details:
+      csf_function: Protect
+      objective: Prevent interception or tampering with data in transit.
+      threats_addressed: [data-breaches, routing-and-dns-hijacking, advanced-persistent-threats]
+      description: Public services use TLS with strong configurations and automated certificate management. Internal traffic uses TLS or mutual TLS, often through service meshes. Certificate inventories prevent unexpected expiry, which can cause outages or blind monitoring tools.
+      implementation_considerations:
+        - Automate certificate issuance and renewal
+        - Disable outdated protocol versions and weak cipher suites
+        - Use mutual TLS for service-to-service authentication
+        - Plan migration to post-quantum algorithms as standards mature
+      roles:
+        - Platform engineering
+        - Network engineering
+        - PKI owners
+      evidence:
+        - TLS configuration scans
+        - Certificate inventory with expiry dates
+      verification:
+        - Scan endpoints for protocol and cipher compliance
+        - Alert on certificates nearing expiry
+      standards:
+        - NIST CSF 2.0 PR.DS-02 (data in transit)
+        - NIST SP 800-53 Rev. 5 SC-8 (Transmission Confidentiality and Integrity), SC-13 (Cryptographic Protection)
+        - ISO/IEC 27001:2022 Annex A 8.24 (use of cryptography)
+        - NIST post-quantum cryptography standards (FIPS 203, 204, 205)
+      limitations: Encryption protects the channel, not the endpoints; compromised endpoints still expose data.
+      availability_note: Expired certificates are a common cause of outages and monitoring blind spots; automate renewal and alert well before expiry.
+    sources: [nist-sp-800-53, nist-pqc, ietf-rfc]
+    related:
+      - control:key-management
+      - component:public-key-infrastructure
+      - technology:post-quantum-cryptography
+      - incident:equifax-breach-2017
+    last_verified: 2026-12-20
+
+  - slug: key-management
+    name: Cryptographic key management
+    category: Data protection
+    summary: Securely generating, storing, rotating, using and retiring cryptographic keys, including signing keys for identity tokens and software.
+    details:
+      csf_function: Protect
+      objective: Ensure keys that protect data, identities and software cannot be stolen or misused, and that compromise can be contained.
+      threats_addressed: [advanced-persistent-threats, software-supply-chain-compromise, data-breaches, credential-abuse]
+      description: Keys are generated and stored in hardware security modules or managed key services, with access restricted and logged. Rotation schedules, expiry and revocation are enforced. The CSRB review of the 2023 Exchange Online intrusion highlighted the consequences of a stolen consumer signing key and recommended modern key management practices for cloud providers.
+      implementation_considerations:
+        - Store high-value signing keys in HSMs
+        - Automate rotation and enforce expiry
+        - Scope keys narrowly (separate consumer and enterprise, per environment)
+        - Monitor key use for anomalies
+      roles:
+        - Cryptography owners
+        - Identity platform teams
+        - Security engineering
+      evidence:
+        - Key inventory with owners and rotation dates
+        - HSM and key service access logs
+      verification:
+        - Confirm rotation occurs as scheduled
+        - Test revocation and re-issuance procedures
+      standards:
+        - NIST SP 800-57 Part 1 Rev. 5
+        - NIST SP 800-53 Rev. 5 SC-12 (Cryptographic Key Establishment and Management)
+        - NIST CSF 2.0 PR.DS
+        - ISO/IEC 27001:2022 Annex A 8.24 (use of cryptography)
+      limitations: Key management is complex; manual processes are error-prone and keys can persist longer than intended.
+      availability_note: Rotate keys with overlap periods so that systems relying on the old key continue working during transition, and test rollback.
+    sources: [nist-sp-800-57, nist-sp-800-53, cisa-csrb]
+    related:
+      - control:encryption-at-rest
+      - control:code-signing
+      - component:hardware-security-modules
+      - incident:storm-0558-2023
+    last_verified: 2026-12-20
+
+  - slug: secure-software-development
+    name: Secure software development
+    category: Application security
+    summary: Building security into every stage of the software life cycle, from design and coding to build, test, release and vulnerability response.
+    details:
+      csf_function: Protect
+      objective: Reduce vulnerabilities in released software and make customers secure by default.
+      threats_addressed: [unpatched-vulnerabilities, software-supply-chain-compromise, data-breaches, ai-system-threats]
+      description: The NIST Secure Software Development Framework groups practices into preparing the organisation, protecting software, producing well-secured software and responding to vulnerabilities. CISA Secure by Design principles ask manufacturers to take ownership of customer security outcomes, embrace transparency and lead from the top. Memory-safe languages, threat modelling, code review and automated testing are typical practices.
+      implementation_considerations:
+        - Threat model new features and architectures
+        - Use static and dynamic analysis and dependency scanning in CI
+        - Adopt memory-safe languages for new code where feasible
+        - Ship secure defaults, such as MFA on and logging enabled
+      roles:
+        - Software engineers
+        - Product security
+        - Engineering leadership
+      evidence:
+        - SSDF attestation or self-assessment
+        - Threat models
+        - CI security test results
+      verification:
+        - Review a sample of releases for completed security activities
+        - Track vulnerability classes over time
+      standards:
+        - NIST SP 800-218 (SSDF)
+        - NIST SP 800-53 Rev. 5 SA-8 (Security and Privacy Engineering Principles), SA-11 (Developer Testing), SA-15 (Development Process)
+        - CIS Controls v8 Control 16 (Application Software Security)
+        - ISO/IEC 27001:2022 Annex A 8.25 (secure development life cycle), 8.28 (secure coding)
+        - OWASP ASVS and Top 10
+      limitations: Secure development reduces but does not eliminate vulnerabilities; legacy code remains.
+      availability_note: Include reliability testing, input validation and fault tolerance in the secure development process, since crashes caused by malformed input are both security and availability defects.
+    sources: [nist-ssdf, cisa-secure-by-design, owasp]
+    related:
+      - control:code-signing
+      - control:dependency-management
+      - technology:memory-safe-languages
+      - "GUIDED_BY regulation:nist-sp-800-218"
+      - "GUIDED_BY regulation:cisa-secure-by-design"
+      - course:software-supply-chain-security
+    last_verified: 2026-12-20
+
+  - slug: code-signing
+    name: Code and artifact signing
+    category: Application security
+    summary: Digitally signing software, containers and updates so that recipients can verify who produced them and that they have not been altered.
+    details:
+      csf_function: Protect
+      objective: Ensure only authentic, unmodified software is installed and run.
+      threats_addressed: [software-supply-chain-compromise, firmware-and-hardware-threats]
+      description: Build pipelines sign artifacts with protected keys, and deployment systems verify signatures and provenance before installing. Signing must be combined with build integrity, because a compromised build system can produce signed malicious code.
+      implementation_considerations:
+        - Protect signing keys in HSMs and restrict signing to automated pipelines
+        - Verify signatures at deployment and admission time
+        - Publish provenance attestations alongside artifacts
+        - Plan for key compromise and revocation
+      roles:
+        - Release engineering
+        - Platform engineering
+        - Product security
+      evidence:
+        - Signing key inventory
+        - Signature verification policies
+        - Provenance attestations
+      verification:
+        - Attempt to deploy an unsigned artifact in a test environment and confirm it is blocked
+        - Audit signing key access
+      standards:
+        - NIST SP 800-218 (PS.2 and PS.3 practices)
+        - NIST SP 800-53 Rev. 5 SI-7 (Software, Firmware, and Information Integrity), CM-14 (Signed Components)
+        - SLSA build provenance levels
+      limitations: Signatures prove origin, not safety; malicious code signed by a compromised pipeline will verify correctly.
+      availability_note: Ensure signature verification services and certificate revocation checks are highly available, and define behaviour if they are unreachable, so that legitimate deployments are not blocked indefinitely.
+    sources: [nist-ssdf, slsa, nist-sp-800-53]
+    related:
+      - control:key-management
+      - control:secure-software-development
+      - threat:software-supply-chain-compromise
+      - incident:solarwinds-orion-2020
+    last_verified: 2026-12-20
+
+  - slug: dependency-management
+    name: Dependency management
+    category: Application security
+    summary: Tracking, evaluating, updating and pinning the open-source and third-party libraries that software is built from.
+    details:
+      csf_function: Protect
+      objective: Keep third-party components current, trustworthy and free of known vulnerabilities.
+      threats_addressed: [software-supply-chain-compromise, unpatched-vulnerabilities]
+      description: Dependencies are declared and locked, sourced from trusted registries or internal mirrors, scanned for vulnerabilities and malicious packages, and updated regularly. Teams evaluate project health, such as maintenance activity and security practices, before adopting components.
+      implementation_considerations:
+        - Use lock files and internal package mirrors
+        - Automate dependency update pull requests with tests
+        - Review new dependencies and maintainer changes
+        - Use OpenSSF Scorecard or similar health signals
+      roles:
+        - Software engineers
+        - Product security
+        - Open source programme office
+      evidence:
+        - Dependency manifests and lock files
+        - Scan results and update cadence
+      verification:
+        - Measure age of dependencies and time to update vulnerable ones
+        - Review approvals for new dependencies
+      standards:
+        - NIST SP 800-218 (PW.4 reuse of well-secured software)
+        - NIST SP 800-161 Rev. 1
+        - OpenSSF Scorecard and SLSA
+        - ISO/IEC 27001:2022 Annex A 8.30 (outsourced development) and 5.21
+      limitations: Even well-maintained projects can be compromised, as the 2024 xz utils case showed.
+      availability_note: Update dependencies through CI with automated tests and staged releases; sudden bulk upgrades can introduce breaking changes.
+    sources: [openssf, nist-ssdf, slsa]
+    related:
+      - control:software-inventory
+      - control:supply-chain-risk-management
+      - component:open-source-dependencies
+      - incident:xz-utils-backdoor-2024
+      - incident:log4shell-2021
+      - guidance:open-source-sustainability
+    last_verified: 2026-12-20
+
+  - slug: secrets-management
+    name: Secrets management
+    category: Identity and access
+    summary: Storing passwords, API keys, tokens and certificates in dedicated, access-controlled vaults instead of code, configuration files or chat.
+    details:
+      csf_function: Protect
+      objective: Prevent exposure and misuse of machine credentials.
+      threats_addressed: [credential-abuse, data-breaches, cloud-misconfiguration, software-supply-chain-compromise]
+      description: Applications retrieve secrets at runtime from a vault or use workload identity federation to obtain short-lived credentials. Secrets are rotated automatically, scanned for in repositories and logs, and revoked quickly when exposed. GAO reported that unencrypted credentials stored in a data repository helped attackers reach additional databases in the 2017 Equifax breach.
+      implementation_considerations:
+        - Prefer short-lived, federated credentials over long-lived keys
+        - Scan commits and CI logs for secrets and block pushes containing them
+        - Rotate secrets automatically
+        - Restrict and audit vault access
+      roles:
+        - Platform engineering
+        - Software engineers
+        - Security engineering
+      evidence:
+        - Vault access policies
+        - Secret scanning reports
+        - Rotation records
+      verification:
+        - Search repositories for hard-coded secrets
+        - Confirm rotation schedules are met
+      standards:
+        - NIST SP 800-53 Rev. 5 IA-5 (Authenticator Management)
+        - NIST CSF 2.0 PR.AA
+        - OWASP secrets management guidance
+        - ISO/IEC 27001:2022 Annex A 5.17 (authentication information)
+      limitations: Vaults centralise risk; their availability and access control are critical.
+      availability_note: Design rotation so applications pick up new secrets without restarts or with rolling restarts, and run vaults in high-availability configurations.
+    sources: [nist-sp-800-53, owasp, gao]
+    related:
+      - control:key-management
+      - control:least-privilege
+      - threat:credential-abuse
+      - incident:equifax-breach-2017
+    last_verified: 2026-12-20
+
+  - slug: email-security
+    name: Email security
+    category: Email and web protection
+    summary: Protecting email with authentication standards, filtering and safe handling of links and attachments to reduce phishing, impersonation and malware.
+    details:
+      csf_function: Protect
+      objective: Reduce malicious email reaching users and prevent attackers from spoofing the organisation's domains.
+      threats_addressed: [phishing-and-social-engineering, business-email-compromise, ransomware]
+      description: SPF, DKIM and DMARC authenticate sending domains, with DMARC moved to an enforcement policy over time. Gateways filter malicious content, external senders are flagged and users can report suspicious messages easily.
+      implementation_considerations:
+        - Publish DMARC and progress from monitoring to reject
+        - Protect parked domains that do not send email
+        - Use attachment sandboxing and link rewriting where appropriate
+        - Integrate user reporting with automated removal
+      roles:
+        - Messaging team
+        - Security operations
+      evidence:
+        - DNS records for SPF, DKIM, DMARC
+        - DMARC aggregate reports
+        - Filtering statistics
+      verification:
+        - Check DMARC policy and alignment for all domains
+        - Review reported phishing and response times
+      standards:
+        - IETF RFC 7489 (DMARC)
+        - NIST SP 800-53 Rev. 5 SI-8 (Spam Protection)
+        - CIS Controls v8 Control 9 (Email and Web Browser Protections)
+        - CISA BOD 18-01 (federal email and web security)
+      limitations: Authentication stops domain spoofing but not look-alike domains or compromised legitimate accounts.
+      availability_note: Move DMARC to enforcement only after aggregate reports confirm that all legitimate senders, including third-party services, are aligned, to avoid blocking genuine mail.
+    sources: [ietf-rfc, cis-controls-v8, cisa-phishing-guidance]
+    related:
+      - control:security-awareness-training
+      - component:email-infrastructure
+      - service:email-delivery-path
+    last_verified: 2026-12-20
+
+  - slug: endpoint-protection
+    name: Endpoint protection
+    category: Platform security
+    summary: Protecting laptops, desktops and servers with anti-malware, application control, disk encryption and host firewalls.
+    details:
+      csf_function: Protect
+      objective: Prevent malicious code from running on endpoints and limit what it can do if it does.
+      threats_addressed: [ransomware, phishing-and-social-engineering, insider-threats]
+      description: Endpoints run managed security agents, application allow-listing for high-value systems, host firewalls and full-disk encryption. Device management enforces configuration and patch levels, and device health is used in access decisions.
+      implementation_considerations:
+        - Manage all endpoints centrally
+        - Use application control on servers and administrative workstations
+        - Restrict script interpreters and macros
+        - Feed device health into conditional access
+      roles:
+        - Endpoint engineering
+        - Security operations
+      evidence:
+        - Agent coverage reports
+        - Device compliance reports
+      verification:
+        - Reconcile agent coverage with asset inventory
+        - Test protections with safe, standard test files
+      standards:
+        - NIST CSF 2.0 PR.PS (Platform Security)
+        - NIST SP 800-53 Rev. 5 SI-3 (Malicious Code Protection)
+        - CIS Controls v8 Control 10 (Malware Defenses)
+        - ISO/IEC 27001:2022 Annex A 8.7 (protection against malware)
+      limitations: Agents can be disabled by privileged attackers, and security software itself can fail or cause outages.
+      availability_note: Security agents run with high privilege; stage agent and content updates, choose vendors that support deployment rings, and have a recovery plan for endpoints that fail to boot.
+    sources: [cis-controls-v8, nist-sp-800-53, crowdstrike-rca-cf291]
+    related:
+      - control:endpoint-detection-and-response
+      - control:change-management-control
+      - incident:crowdstrike-channel-file-2024
+    last_verified: 2026-12-20
+
+  - slug: cloud-security-posture-management
+    name: Cloud security posture management
+    category: Cloud security
+    summary: Continuously checking cloud accounts against security baselines and policies to find and fix risky configurations.
+    details:
+      csf_function: Protect
+      objective: Catch cloud misconfigurations quickly and prevent them where possible.
+      threats_addressed: [cloud-misconfiguration, data-breaches, credential-abuse]
+      description: CSPM tools query cloud provider APIs to assess configurations against benchmarks such as CIS Benchmarks and the CSA Cloud Controls Matrix. Preventive guardrails block risky changes, and detective findings are routed to owners with remediation timelines.
+      implementation_considerations:
+        - Cover all accounts, subscriptions and projects
+        - Combine preventive guardrails with detective checks
+        - Integrate findings into developer workflows
+        - Prioritise public exposure and identity risks
+      roles:
+        - Cloud platform teams
+        - Cloud security
+        - Application owners
+      evidence:
+        - CSPM coverage and findings reports
+        - Guardrail policies
+      verification:
+        - Confirm new accounts are enrolled automatically
+        - Track time to remediate critical findings
+      standards:
+        - CSA Cloud Controls Matrix
+        - NIST CSF 2.0 PR.PS and DE.CM
+        - NIST SP 800-53 Rev. 5 CM-6, CA-7 (Continuous Monitoring)
+        - ISO/IEC 27001:2022 Annex A 5.23 (information security for use of cloud services)
+      limitations: Tools find known patterns; business-logic risks and complex identity paths need human review.
+      availability_note: Avoid automatic remediation that deletes or reconfigures production resources without review; start with alerts and add auto-fix for well-understood, low-risk cases.
+    sources: [csa-ccm, nist-csf-2, cis-controls-v8]
+    related:
+      - control:secure-configuration
+      - threat:cloud-misconfiguration
+      - "GUIDED_BY regulation:csa-ccm"
+      - "GUIDED_BY regulation:fedramp"
+      - ontology:cloud-policy
+    last_verified: 2026-12-20
+
+  - slug: immutable-backups
+    name: Immutable and offline backups
+    category: Data protection
+    summary: Keeping copies of critical data and system configurations that cannot be altered or deleted by an intruder, including offline or logically isolated copies.
+    details:
+      csf_function: Protect
+      objective: Guarantee that data and systems can be restored after ransomware, destructive attacks or major failures.
+      threats_addressed: [ransomware, insider-threats, faulty-updates-and-change-failures, data-breaches]
+      description: Backups follow a 3-2-1 style approach with at least one immutable or offline copy, separate credentials and network isolation. Backups include identity systems, infrastructure-as-code and configuration, not only data.
+      implementation_considerations:
+        - Use object lock or write-once storage for backup copies
+        - Use separate accounts and credentials for backup administration
+        - Back up identity providers and configuration repositories
+        - Encrypt backups and protect the keys separately
+      roles:
+        - Backup and storage teams
+        - Infrastructure operations
+        - Security operations
+      evidence:
+        - Backup policies and schedules
+        - Immutability configuration
+        - Backup job reports
+      verification:
+        - Confirm immutability cannot be disabled by ordinary administrators
+        - Check coverage of critical systems
+      standards:
+        - NIST CSF 2.0 PR.DS-11 (backups of data are created, protected, maintained, and tested)
+        - NIST SP 800-53 Rev. 5 CP-9 (System Backup)
+        - CIS Controls v8 Control 11 (Data Recovery)
+        - ISO/IEC 27001:2022 Annex A 8.13 (information backup)
+      limitations: Backups do not prevent data theft, and restoring at scale can take much longer than expected.
+      availability_note: Size backup windows and network capacity so that backup jobs do not degrade production performance, and verify restore speed meets recovery time objectives.
+    sources: [cisa-stopransomware, cis-controls-v8, nist-sp-800-53]
+    related:
+      - control:backup-restore-testing
+      - control:disaster-recovery
+      - component:backup-and-replication
+      - threat:ransomware
+    last_verified: 2026-12-20
+
+  - slug: security-awareness-training
+    name: Security awareness training
+    category: Awareness and training
+    summary: Regular, practical training that helps staff recognise and report threats and follow secure practices relevant to their role.
+    details:
+      csf_function: Protect
+      objective: Equip people to avoid common attacks and report problems quickly.
+      threats_addressed: [phishing-and-social-engineering, business-email-compromise, insider-threats, ai-system-threats]
+      description: Training covers phishing, social engineering, secure data handling, reporting procedures and safe use of AI tools. Role-based training covers developers, administrators, finance staff and executives. Simulations are used constructively to build reporting habits.
+      implementation_considerations:
+        - Keep training short, frequent and relevant
+        - Reward reporting rather than punishing mistakes
+        - Provide role-based content for high-risk roles
+        - Measure reporting rates, not only click rates
+      roles:
+        - Security awareness team
+        - Human resources
+        - Managers
+      evidence:
+        - Training completion records
+        - Simulation and reporting metrics
+      verification:
+        - Track reporting rates and time to report
+        - Review training content annually
+      standards:
+        - NIST CSF 2.0 PR.AT (Awareness and Training)
+        - NIST SP 800-53 Rev. 5 AT-2 (Literacy Training and Awareness), AT-3 (Role-Based Training)
+        - CIS Controls v8 Control 14 (Security Awareness and Skills Training)
+        - ISO/IEC 27001:2022 Annex A 6.3 (information security awareness, education and training)
+        - NICE Workforce Framework for Cybersecurity
+      limitations: Training cannot make people infallible; technical controls must assume some attacks will succeed.
+      availability_note: Include operational staff in training on safe change practices and incident escalation, so that well-intended security actions do not accidentally disrupt services.
+    sources: [nist-csf-2, cis-controls-v8, nist-nice]
+    related:
+      - control:email-security
+      - threat:phishing-and-social-engineering
+      - course:it-sector-foundations
+    last_verified: 2026-12-20
+
+  - slug: api-security
+    name: API security
+    category: Application security
+    summary: Protecting application programming interfaces with strong authentication, authorisation on every object, input validation, rate limiting and inventory.
+    details:
+      csf_function: Protect
+      objective: Prevent APIs from exposing data or functions to unauthorised users.
+      threats_addressed: [data-breaches, credential-abuse, denial-of-service, ai-system-threats]
+      description: APIs are inventoried, protected by gateways that enforce authentication and rate limits, and designed to check authorisation for each object and function. The OWASP API Security Top 10 lists common weaknesses. AI applications that call tools through APIs need the same controls.
+      implementation_considerations:
+        - Maintain an API inventory including internal and partner APIs
+        - Enforce object-level and function-level authorisation in code
+        - Validate input against schemas
+        - Apply rate limiting and quotas
+      roles:
+        - Software engineers
+        - API platform team
+        - Product security
+      evidence:
+        - API inventory
+        - Gateway policies
+        - API security test results
+      verification:
+        - Test authorisation checks for each endpoint
+        - Find undocumented APIs through traffic analysis
+      standards:
+        - OWASP API Security Top 10
+        - NIST SP 800-53 Rev. 5 AC-3, SC-5 (Denial-of-Service Protection), SI-10 (Information Input Validation)
+        - ISO/IEC 27001:2022 Annex A 8.26 (application security requirements)
+      limitations: Business-logic flaws are hard to detect automatically.
+      availability_note: Set rate limits based on observed legitimate traffic and roll them out in monitor mode first, so that real customers are not throttled.
+    sources: [owasp, nist-sp-800-53]
+    related:
+      - control:secure-software-development
+      - component:application-programming-interfaces
+      - service:web-request-path
+    last_verified: 2026-12-20
+
+  - slug: dns-security
+    name: DNS security
+    category: Network protection
+    summary: Protecting the domain name system the organisation relies on, including registrar accounts, authoritative DNS, DNSSEC and protective resolution.
+    details:
+      csf_function: Protect
+      objective: Keep the organisation's names resolving correctly and prevent DNS from being used against it.
+      threats_addressed: [routing-and-dns-hijacking, denial-of-service, phishing-and-social-engineering, third-party-service-outages]
+      description: Registrar accounts are locked and protected with MFA, authoritative DNS is resilient and may use more than one provider, zones are signed with DNSSEC and resolvers validate signatures. Protective DNS blocks known malicious domains for users.
+      implementation_considerations:
+        - Enable registrar lock and MFA on registrar and DNS accounts
+        - Consider secondary authoritative DNS
+        - Sign zones with DNSSEC and plan key rollovers
+        - Monitor DNS changes and certificate transparency logs
+      roles:
+        - Network and DNS administrators
+        - Domain portfolio owners
+      evidence:
+        - Registrar security settings
+        - DNSSEC status
+        - DNS change logs
+      verification:
+        - Validate DNSSEC chains
+        - Test failover between DNS providers
+      standards:
+        - IETF RFC 9364 (DNSSEC)
+        - NIST SP 800-53 Rev. 5 SC-20, SC-21, SC-22 (secure name and address resolution)
+        - CISA protective DNS resources
+      limitations: DNSSEC protects integrity, not availability; it adds operational complexity.
+      availability_note: DNSSEC key rollovers and DNS changes can make domains unreachable if mishandled; automate them, test in staging and keep TTLs that allow quick correction.
+    sources: [ietf-rfc, icann, nist-sp-800-53]
+    related:
+      - control:routing-security
+      - component:domain-name-system
+      - service:dns-resolution-path
+      - incident:dyn-ddos-2016
+    last_verified: 2026-12-20
+
+  - slug: routing-security
+    name: Routing security
+    category: Network protection
+    summary: Protecting internet routing through RPKI, route filtering and coordination, following MANRS norms for network operators.
+    details:
+      csf_function: Protect
+      objective: Ensure that traffic to and from the organisation follows legitimate paths and that its routes cannot easily be hijacked.
+      threats_addressed: [routing-and-dns-hijacking, denial-of-service]
+      description: Network operators create RPKI Route Origin Authorizations for their address space, validate the routes they receive, filter customer announcements, prevent spoofed source addresses and maintain up-to-date contact information. Organisations without their own networks ask providers about these practices.
+      implementation_considerations:
+        - Create ROAs for all announced prefixes
+        - Enable route origin validation on border routers
+        - Implement anti-spoofing filtering
+        - Monitor public route collectors for unexpected announcements
+      roles:
+        - Network engineering
+        - Network operations centre
+      evidence:
+        - ROA records
+        - Router filter configurations
+        - Monitoring alerts
+      verification:
+        - Check ROA coverage and validity
+        - Review filter configurations periodically
+      standards:
+        - MANRS actions
+        - IETF RFC 6480 (RPKI)
+        - NIST SP 800-53 Rev. 5 SC-7
+      limitations: RPKI origin validation does not prevent all path manipulation; adoption across the internet is incomplete.
+      availability_note: Incorrect ROAs or filters can make your own prefixes unreachable; validate changes carefully and stage configuration updates on routers.
+    sources: [manrs, ietf-rfc, nist-sp-800-53]
+    related:
+      - control:dns-security
+      - component:bgp-routing
+      - component:ip-address-registries
+      - org:arin
+      - incident:facebook-outage-2021
+    last_verified: 2026-12-20
+
+  - slug: change-management-control
+    name: Change management
+    category: Platform security
+    summary: Reviewing, testing, approving, staging and recording changes to systems, configurations and security content, with the ability to roll back quickly.
+    details:
+      csf_function: Protect
+      objective: Prevent changes, including security updates, from causing outages or opening security gaps.
+      threats_addressed: [faulty-updates-and-change-failures, cloud-misconfiguration, insider-threats, third-party-service-outages]
+      description: Changes are classified by risk, peer reviewed, tested in representative environments and deployed progressively with health monitoring and rollback. Automation enforces policy. Post-incident reviews from 2021 to 2024 at Facebook, Fastly and CrowdStrike each describe configuration or content changes that propagated widely.
+      implementation_considerations:
+        - Treat configuration, security content and infrastructure-as-code as changes
+        - Use canary and ring deployments with automated halts
+        - Require two-person review for high-impact commands
+        - Record every change for audit and incident correlation
+      roles:
+        - Change advisory or release management
+        - Engineering teams
+        - Site reliability engineers
+      evidence:
+        - Change records with approvals and test results
+        - Deployment pipeline policies
+        - Rollback records
+      verification:
+        - Correlate incidents with recent changes
+        - Measure change failure rate and recovery time
+      standards:
+        - NIST SP 800-53 Rev. 5 CM-3 (Configuration Change Control), CM-4 (Impact Analyses)
+        - NIST CSF 2.0 PR.PS-01
+        - ISO/IEC 27001:2022 Annex A 8.32 (change management)
+      limitations: Heavy manual approval can slow urgent fixes without improving safety; automation and progressive delivery often provide better assurance.
+      availability_note: This control exists to protect availability; keep an expedited path for emergency security fixes that still includes staged rollout and rollback.
+    sources: [nist-sp-800-53, sre-book, crowdstrike-rca-cf291]
+    related:
+      - reliability:change-management
+      - reliability:staged-rollouts
+      - threat:faulty-updates-and-change-failures
+      - incident:crowdstrike-channel-file-2024
+      - incident:fastly-outage-2021
+      - incident:facebook-outage-2021
+    last_verified: 2026-12-20
+
+  # ================================================================ DETECT
+  - slug: centralized-logging
+    name: Centralised logging
+    category: Logging and monitoring
+    summary: Collecting security-relevant logs from identity, cloud, endpoint, network and application sources into protected central storage with adequate retention.
+    details:
+      csf_function: Detect
+      objective: Make it possible to detect, investigate and understand security events.
+      threats_addressed: [advanced-persistent-threats, credential-abuse, cloud-misconfiguration, insider-threats]
+      description: Logs are collected centrally, time-synchronised, protected from tampering and retained long enough for investigations. Cloud audit logs and identity logs are priorities. The CSRB recommended that cloud providers offer a minimum standard of default audit logging at no extra charge, and CISA's 2023 advisory showed enhanced mailbox audit logs enabling detection.
+      implementation_considerations:
+        - Define which events must be logged for each system type
+        - Synchronise clocks across systems
+        - Protect logs with separate access and immutability
+        - Plan retention to meet investigation and legal needs
+      roles:
+        - Security operations
+        - Platform teams
+        - Application owners
+      evidence:
+        - Logging standard
+        - Log source coverage reports
+        - Retention configuration
+      verification:
+        - Confirm critical sources are sending logs
+        - Test retrieval of older logs
+      standards:
+        - NIST SP 800-92
+        - NIST SP 800-53 Rev. 5 AU-2 (Event Logging), AU-6 (Audit Record Review), AU-11 (Audit Record Retention), AU-12 (Audit Record Generation)
+        - CIS Controls v8 Control 8 (Audit Log Management)
+        - ISO/IEC 27001:2022 Annex A 8.15 (logging)
+        - OMB M-21-31
+      limitations: Logs are only useful if someone reviews them or alerts are built on them; volume and cost can be significant.
+      availability_note: Size log pipelines so that collection does not slow production systems, and buffer locally so that a logging outage does not block applications.
+    sources: [nist-sp-800-92, cis-controls-v8, cisa-csrb]
+    related:
+      - control:security-monitoring
+      - component:observability-tooling
+      - incident:storm-0558-2023
+      - incident:equifax-breach-2017
+    last_verified: 2026-12-20
+
+  - slug: security-monitoring
+    name: Security monitoring
+    category: Logging and monitoring
+    summary: Continuous analysis of logs and telemetry by a security operations function to detect and triage suspicious activity.
+    details:
+      csf_function: Detect
+      objective: Detect intrusions and misuse early enough to limit harm.
+      threats_addressed: [advanced-persistent-threats, ransomware, insider-threats, credential-abuse]
+      description: A security operations centre, internal or outsourced, uses SIEM and detection rules mapped to threats, triages alerts and escalates incidents. Detection content is tested and tuned, and coverage gaps are tracked using frameworks such as MITRE ATT&CK.
+      implementation_considerations:
+        - Prioritise detections for identity, cloud control planes and privileged activity
+        - Test detection rules regularly
+        - Define escalation criteria and on-call coverage
+        - Measure time to detect and time to respond
+      roles:
+        - Security operations analysts
+        - Detection engineers
+        - Incident responders
+      evidence:
+        - Detection rule inventory
+        - Alert handling metrics
+        - Coverage mapping
+      verification:
+        - Run authorised detection tests and confirm alerts fire
+        - Review a sample of closed alerts for quality
+      standards:
+        - NIST CSF 2.0 DE.CM (Continuous Monitoring) and DE.AE (Adverse Event Analysis)
+        - NIST SP 800-53 Rev. 5 SI-4 (System Monitoring)
+        - CIS Controls v8 Control 13 (Network Monitoring and Defense)
+        - ISO/IEC 27001:2022 Annex A 8.16 (monitoring activities)
+      limitations: Alert fatigue and gaps in telemetry limit effectiveness; stealthy actors may evade detection.
+      availability_note: Coordinate automated response actions, such as isolating hosts or disabling accounts, with service owners so that containment does not cause unnecessary outages.
+    sources: [nist-csf-2, mitre-attack, cis-controls-v8]
+    related:
+      - control:centralized-logging
+      - control:anomaly-detection
+      - facility:security-operations-center
+      - control:incident-response-plan
+    last_verified: 2026-12-20
+
+  - slug: endpoint-detection-and-response
+    name: Endpoint detection and response
+    category: Logging and monitoring
+    summary: Tools that record endpoint activity, detect suspicious behaviour and let responders investigate and contain affected devices remotely.
+    details:
+      csf_function: Detect
+      objective: Detect and contain malicious activity on servers and workstations quickly.
+      threats_addressed: [ransomware, advanced-persistent-threats, credential-abuse, insider-threats]
+      description: EDR agents collect process, file, network and identity events, apply behavioural detections and enable remote isolation and investigation. Telemetry is integrated with central monitoring. Because EDR agents operate with high privilege, vendors' update practices matter for availability.
+      implementation_considerations:
+        - Deploy across servers, workstations and cloud workloads
+        - Integrate with SIEM and incident response processes
+        - Protect agents against tampering
+        - Evaluate vendors' staged update and customer control options
+      roles:
+        - Security operations
+        - Endpoint engineering
+      evidence:
+        - Agent coverage reports
+        - Detection and response records
+      verification:
+        - Reconcile coverage with inventory
+        - Test isolation and recovery procedures
+      standards:
+        - NIST CSF 2.0 DE.CM-09 (computing hardware, software and their data monitored)
+        - NIST SP 800-53 Rev. 5 SI-4 (System Monitoring)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: EDR cannot see everything, especially on unmanaged devices, and agents themselves can fail.
+      availability_note: Apply agent and detection-content updates in rings, and keep documented recovery procedures for endpoints that become unbootable, as the 2024 CrowdStrike incident demonstrated.
+    sources: [cisa-cpg, nist-sp-800-53, crowdstrike-rca-cf291]
+    related:
+      - control:endpoint-protection
+      - control:security-monitoring
+      - incident:crowdstrike-channel-file-2024
+    last_verified: 2026-12-20
+
+  - slug: anomaly-detection
+    name: Anomaly detection
+    category: Logging and monitoring
+    summary: Learning normal patterns of user, system and network behaviour and alerting on meaningful deviations.
+    details:
+      csf_function: Detect
+      objective: Detect novel or stealthy activity that signature-based rules miss.
+      threats_addressed: [advanced-persistent-threats, insider-threats, data-breaches, denial-of-service]
+      description: Baselines of authentication, data access, network flows and application usage are established, and deviations are scored and investigated. In 2023 a federal agency detected unusual mailbox access by comparing audit events against its baseline of normal activity, according to CISA and the FBI.
+      implementation_considerations:
+        - Start with high-value signals such as identity and data access
+        - Combine anomalies with context to reduce false positives
+        - Review and retrain baselines after major changes
+        - Document how analysts should investigate anomaly alerts
+      roles:
+        - Detection engineers
+        - Data scientists
+        - Security operations
+      evidence:
+        - Baseline definitions
+        - Anomaly alert metrics
+      verification:
+        - Inject safe synthetic anomalies to test detection
+        - Review false positive and negative rates
+      standards:
+        - NIST CSF 2.0 DE.AE (Adverse Event Analysis)
+        - NIST SP 800-53 Rev. 5 SI-4(11) (analyze communications traffic anomalies)
+        - ISO/IEC 27001:2022 Annex A 8.16 (monitoring activities)
+      limitations: Anomalies are not always malicious, and slow, careful intruders can blend into normal behaviour.
+      availability_note: Use anomaly detections to alert humans rather than to block automatically until they are well tuned, to avoid interrupting legitimate unusual activity such as incident recovery.
+    sources: [nist-csf-2, nist-sp-800-53, cisa-csrb]
+    related:
+      - control:security-monitoring
+      - incident:storm-0558-2023
+      - reliability:observability
+    last_verified: 2026-12-20
+
+  - slug: vulnerability-disclosure-program
+    name: Vulnerability disclosure programme
+    category: Vulnerability management
+    summary: A public, safe way for researchers and customers to report security weaknesses, and a process for triaging, fixing and communicating about them.
+    details:
+      csf_function: Detect
+      objective: Learn about vulnerabilities from outside the organisation and fix them before they are widely exploited.
+      threats_addressed: [unpatched-vulnerabilities, software-supply-chain-compromise, data-breaches]
+      description: The organisation publishes a policy describing scope, how to report and legal safe harbour for good-faith research, and provides contact information such as a security.txt file. Reports are triaged, fixed, assigned CVE identifiers where appropriate and communicated through advisories. The CSRB's Log4j review recommended documented vulnerability disclosure and handling processes.
+      implementation_considerations:
+        - Publish a clear policy and security.txt
+        - Define triage timelines and communication with reporters
+        - Coordinate disclosure with affected parties
+        - Become a CVE Numbering Authority if you ship software at scale
+      roles:
+        - Product security incident response team
+        - Legal
+        - Engineering
+      evidence:
+        - Published disclosure policy
+        - Report tracking and response metrics
+        - Published advisories
+      verification:
+        - Submit a test report and track handling
+        - Review time to remediate reported issues
+      standards:
+        - NIST SP 800-53 Rev. 5 RA-5(11) (Public Disclosure Program)
+        - ISO/IEC 29147 and ISO/IEC 30111
+        - CISA Secure by Design principles
+        - NIST SP 800-218 (RV practices)
+      limitations: A programme only helps if reports are acted on; publicising it may increase report volume.
+      availability_note: Plan fixes for reported issues through normal staged release processes unless exploitation is imminent, to avoid rushed changes that cause outages.
+    sources: [cisa-secure-by-design, nist-ssdf, cisa-csrb]
+    related:
+      - control:vulnerability-management
+      - control:secure-software-development
+      - org:first
+    last_verified: 2026-12-20
+
+  # ================================================================ RESPOND
+  - slug: incident-response-plan
+    name: Incident response plan
+    category: Incident response
+    summary: A documented, exercised plan describing how the organisation prepares for, detects, contains, eradicates and recovers from cyber incidents.
+    details:
+      csf_function: Respond
+      objective: Enable fast, coordinated and well-informed response that limits harm.
+      threats_addressed: [ransomware, advanced-persistent-threats, data-breaches, faulty-updates-and-change-failures]
+      description: NIST SP 800-61 Rev. 3 integrates incident response with CSF 2.0 risk management. Plans define roles, severity levels, decision rights, communication, evidence handling, legal and regulatory duties and engagement with outside responders. Playbooks cover common scenarios such as ransomware, cloud account compromise and major outages.
+      implementation_considerations:
+        - Define who can isolate systems or take services offline
+        - Maintain out-of-band communication and contact lists
+        - Pre-arrange retainers with responders and legal counsel
+        - Exercise the plan at least annually
+      roles:
+        - Incident commander
+        - Security operations
+        - Legal, communications and executive leadership
+      evidence:
+        - Approved plan and playbooks
+        - Exercise reports
+        - Contact lists
+      verification:
+        - Run tabletop exercises and track improvement actions
+        - Check contact lists are current
+      standards:
+        - NIST SP 800-61 Rev. 3
+        - NIST CSF 2.0 RS.MA (Incident Management)
+        - NIST SP 800-53 Rev. 5 IR-4 (Incident Handling), IR-8 (Incident Response Plan)
+        - CIS Controls v8 Control 17 (Incident Response Management)
+        - ISO/IEC 27001:2022 Annex A 5.24 to 5.26 (incident management)
+      limitations: Plans become outdated quickly and are only effective if people have practised them.
+      availability_note: Balance containment against service impact; include service owners in decisions to isolate systems, and plan for running critical services in a degraded mode.
+    sources: [nist-sp-800-61, cis-controls-v8, cisa-stopransomware]
+    related:
+      - control:incident-communications
+      - control:forensic-readiness
+      - reliability:incident-management
+      - guidance:cyber-incident-exercises
+      - "GUIDED_BY regulation:nist-sp-800-61r3"
+      - course:incident-response-for-it
+    last_verified: 2026-12-20
+
+  - slug: incident-communications
+    name: Incident communications
+    category: Incident response
+    summary: Pre-planned, accurate and timely communication with staff, customers, partners, regulators and the public during and after incidents.
+    details:
+      csf_function: Respond
+      objective: Maintain trust and enable others to protect themselves by sharing clear, accurate information.
+      threats_addressed: [ransomware, data-breaches, third-party-service-outages, faulty-updates-and-change-failures]
+      description: Communication plans name spokespeople, approval paths, templates and channels, including status pages that do not depend on affected infrastructure. AWS's December 2021 summary described how network congestion delayed updates to its Service Health Dashboard, and CrowdStrike's 2024 incident was followed by warnings about impostors offering fake fixes.
+      implementation_considerations:
+        - Host status pages and communication tools independently of production
+        - Prepare templates for common incident types
+        - Coordinate legal review without delaying essential safety information
+        - Warn customers about fraud that exploits incidents
+      roles:
+        - Communications
+        - Legal
+        - Incident commander
+        - Customer support
+      evidence:
+        - Communication plan and templates
+        - Status page architecture
+        - Post-incident communication records
+      verification:
+        - Exercise communication during tabletop exercises
+        - Test status page failover
+      standards:
+        - NIST CSF 2.0 RS.CO (Incident Response Reporting and Communication)
+        - NIST SP 800-61 Rev. 3
+        - ISO 22301 (communication requirements)
+      limitations: Early information is often incomplete; communications must be updated as facts change.
+      availability_note: Ensure communication channels themselves are resilient and do not share failure modes with the services they report on.
+    sources: [nist-sp-800-61, aws-pir-2021-12, iso-22301]
+    related:
+      - control:incident-response-plan
+      - guidance:crisis-communications
+      - incident:aws-us-east-1-outage-2021
+    last_verified: 2026-12-20
+
+  - slug: forensic-readiness
+    name: Forensic readiness
+    category: Incident response
+    summary: Preparing in advance to collect and preserve evidence so that incidents can be investigated accurately and, if needed, support legal action.
+    details:
+      csf_function: Respond
+      objective: Enable reliable investigation of what happened, how and what was affected.
+      threats_addressed: [advanced-persistent-threats, data-breaches, insider-threats, ransomware]
+      description: Organisations decide in advance which logs and artefacts to retain, how to capture memory and disk images, how to maintain chain of custody and which tools and experts to use. CISA's SolarWinds directive asked agencies with capability to image affected systems before disconnecting them, and GAO noted that intact logs helped Equifax reconstruct the attackers' actions.
+      implementation_considerations:
+        - Retain sufficient log history for long-dwell intrusions
+        - Pre-approve forensic tooling and procedures
+        - Train responders on evidence handling
+        - Define cloud-specific evidence collection methods
+      roles:
+        - Incident responders
+        - Legal
+        - Platform teams
+      evidence:
+        - Forensic procedures
+        - Log retention configuration
+        - Chain-of-custody templates
+      verification:
+        - Practise evidence collection in exercises
+        - Verify that logs from the retention window can be retrieved
+      standards:
+        - NIST SP 800-86
+        - NIST SP 800-53 Rev. 5 AU-9 (Protection of Audit Information), IR-4
+        - ISO/IEC 27001:2022 Annex A 5.28 (collection of evidence)
+      limitations: Ephemeral cloud resources and encrypted traffic can limit available evidence.
+      availability_note: Preserve evidence in ways that allow service restoration to proceed, for example by snapshotting systems before rebuilding them.
+    sources: [nist-sp-800-86, gao, nist-sp-800-61]
+    related:
+      - control:centralized-logging
+      - control:incident-response-plan
+      - incident:solarwinds-orion-2020
+    last_verified: 2026-12-20
+
+  - slug: incident-reporting
+    name: Incident reporting
+    category: Incident response
+    summary: Meeting legal, regulatory and contractual duties to report cyber incidents to authorities, customers and regulators, and voluntarily sharing information with CISA and partners.
+    details:
+      csf_function: Respond
+      objective: Satisfy reporting obligations accurately and on time, and help others defend themselves.
+      threats_addressed: [ransomware, data-breaches, advanced-persistent-threats]
+      description: Obligations include SEC disclosure of material incidents by public companies, state breach notification laws, sector rules, contractual duties and, once its final rule takes effect, CIRCIA reporting for covered critical infrastructure entities. Organisations maintain a register of obligations and a process to assess materiality and deadlines.
+      implementation_considerations:
+        - Maintain a register of reporting obligations by jurisdiction
+        - Pre-define materiality assessment roles
+        - Prepare templates and contact points for CISA and the FBI
+        - Track the status of CIRCIA implementation
+      roles:
+        - Legal and compliance
+        - Incident commander
+        - Executive leadership
+      evidence:
+        - Reporting obligation register
+        - Records of reports submitted
+      verification:
+        - Exercise reporting timelines in tabletop exercises
+        - Review obligation register annually
+      standards:
+        - NIST CSF 2.0 RS.CO
+        - NIST SP 800-53 Rev. 5 IR-6 (Incident Reporting)
+        - ISO/IEC 27001:2022 Annex A 5.5 (contact with authorities), 6.8 (information security event reporting)
+      limitations: Requirements differ across jurisdictions and change frequently; legal advice is needed.
+      availability_note: Reporting tasks should run in parallel with restoration so that compliance work does not divert engineers from restoring service.
+    sources: [cisa-circia, sec-cyber-rule, nist-sp-800-61]
+    related:
+      - control:incident-communications
+      - "REGULATED_BY regulation:circia"
+      - "REGULATED_BY regulation:sec-cyber-disclosure-rule"
+      - "REGULATED_BY regulation:nis2-directive"
+    last_verified: 2026-12-20
+
+  # ================================================================ RECOVER
+  - slug: disaster-recovery
+    name: Disaster recovery
+    category: Recovery
+    summary: Plans, infrastructure and procedures for restoring IT services after major disruptions, measured against recovery time and recovery point objectives.
+    details:
+      csf_function: Recover
+      objective: Restore critical services within the time and data loss the business can tolerate.
+      threats_addressed: [ransomware, third-party-service-outages, faulty-updates-and-change-failures, denial-of-service]
+      description: Disaster recovery plans prioritise services by business impact, define RTO and RPO, describe recovery sites or regions and document step-by-step restoration, including dependencies such as identity and DNS. Plans address both cyber and non-cyber disruptions.
+      implementation_considerations:
+        - Base priorities on a business impact analysis
+        - Include identity, DNS, networking and logging in recovery order
+        - Plan for recovery when primary tools and access paths are unavailable
+        - Keep plans accessible offline
+      roles:
+        - IT operations
+        - Service owners
+        - Business continuity
+      evidence:
+        - DR plans with RTO and RPO
+        - Recovery architecture documentation
+        - Test results
+      verification:
+        - Conduct DR tests and compare results to objectives
+        - Review plans after architecture changes
+      standards:
+        - NIST SP 800-34 Rev. 1
+        - NIST CSF 2.0 RC.RP (Incident Recovery Plan Execution)
+        - NIST SP 800-53 Rev. 5 CP-2 (Contingency Plan), CP-10 (System Recovery and Reconstitution)
+        - ISO/IEC 27001:2022 Annex A 5.30 (ICT readiness for business continuity)
+        - ISO 22301
+      limitations: Plans that are not tested regularly often fail in real events.
+      availability_note: This control exists to restore availability; ensure recovery procedures themselves are safe, for example by restoring into isolated environments before reconnecting.
+    sources: [nist-sp-800-34, iso-22301, nist-csf-2]
+    related:
+      - control:backup-restore-testing
+      - control:immutable-backups
+      - guidance:recovery-objectives
+      - guidance:business-continuity-planning
+      - "GUIDED_BY regulation:iso-22301"
+    last_verified: 2026-12-20
+
+  - slug: backup-restore-testing
+    name: Backup restore testing
+    category: Recovery
+    summary: Regularly restoring data and systems from backups to prove that they work and that recovery times meet objectives.
+    details:
+      csf_function: Recover
+      objective: Turn backups from an assumption into a demonstrated capability.
+      threats_addressed: [ransomware, faulty-updates-and-change-failures, insider-threats]
+      description: Restore tests range from single files to full environment rebuilds, including identity systems and infrastructure from code. Results are timed and compared with recovery time objectives, and failures are fixed.
+      implementation_considerations:
+        - Test restores of critical systems at least annually and after major changes
+        - Include full-scale restores, not only sample files
+        - Restore into isolated environments
+        - Track restore duration against RTOs
+      roles:
+        - Backup and storage teams
+        - Service owners
+      evidence:
+        - Restore test records with timings
+        - Remediation actions for failures
+      verification:
+        - Review restore test frequency and success rate
+        - Confirm restored data integrity
+      standards:
+        - NIST CSF 2.0 PR.DS-11 and RC.RP
+        - NIST SP 800-53 Rev. 5 CP-4 (Contingency Plan Testing), CP-9(1) (Testing for Reliability and Integrity)
+        - CIS Controls v8 Control 11 (Data Recovery)
+      limitations: Tests in clean conditions may not reflect the pressure and constraints of a real incident.
+      availability_note: Run restore tests in isolated environments so they do not interfere with production data, networks or identities.
+    sources: [cis-controls-v8, nist-sp-800-53, cisa-stopransomware]
+    related:
+      - control:immutable-backups
+      - control:disaster-recovery
+      - component:backup-and-replication
+    last_verified: 2026-12-20
+
+  - slug: resilience-testing
+    name: Resilience testing
+    category: Recovery
+    summary: Deliberately testing how systems and teams cope with failures, through failover drills, game days, chaos experiments and recovery exercises.
+    details:
+      csf_function: Recover
+      objective: Find weaknesses in resilience before real incidents do.
+      threats_addressed: [third-party-service-outages, faulty-updates-and-change-failures, denial-of-service, ransomware]
+      description: Tests include failing over between zones or regions, simulating loss of a dependency, testing out-of-band access and running chaos experiments with controlled blast radius. Facebook's 2021 post-incident review described its "storm" drills and plans to simulate a backbone outage in future exercises.
+      implementation_considerations:
+        - Start with tabletop and non-production tests
+        - Define hypotheses, scope and abort criteria
+        - Include people and process, not only technology
+        - Track findings to closure
+      roles:
+        - Site reliability engineers
+        - Service owners
+        - Incident commanders
+      evidence:
+        - Test plans and reports
+        - Findings and remediation tracking
+      verification:
+        - Confirm critical failover paths have been tested recently
+        - Review closure of findings
+      standards:
+        - NIST SP 800-160 Vol. 2 Rev. 1 (cyber resiliency engineering)
+        - NIST SP 800-53 Rev. 5 CP-4, CA-8 (Penetration Testing)
+        - ISO 22301 (exercising and testing)
+      limitations: Tests cannot cover every failure combination; overconfidence from passing tests is a risk.
+      availability_note: Run experiments with limited blast radius, clear abort conditions and stakeholder awareness, and start outside peak business periods.
+    sources: [meta-pir-2021-10, sre-book, iso-22301]
+    related:
+      - reliability:chaos-engineering
+      - reliability:redundancy-and-failover
+      - incident:facebook-outage-2021
+    last_verified: 2026-12-20
+
+  - slug: post-incident-review
+    name: Post-incident review
+    category: Recovery
+    summary: Structured, blameless review after incidents and near misses to understand causes and contributing factors and to track improvements to completion.
+    details:
+      csf_function: Recover
+      objective: Learn from incidents so the same failures do not recur.
+      threats_addressed: [faulty-updates-and-change-failures, ransomware, third-party-service-outages, data-breaches]
+      description: Reviews reconstruct timelines, identify contributing technical and organisational factors, and agree corrective actions with owners and dates. Public post-incident reviews by providers, such as those published by AWS, Fastly, Meta and CrowdStrike, and independent reviews by the Cyber Safety Review Board, help the whole sector learn.
+      implementation_considerations:
+        - Focus on systems and conditions, not individual blame
+        - Include near misses
+        - Track actions to completion and verify effectiveness
+        - Share lessons appropriately inside and outside the organisation
+      roles:
+        - Incident commander
+        - Service owners
+        - Leadership sponsor
+      evidence:
+        - Review reports
+        - Action tracking records
+      verification:
+        - Check completion rates of corrective actions
+        - Look for repeat incidents with similar causes
+      standards:
+        - NIST SP 800-61 Rev. 3
+        - NIST CSF 2.0 ID.IM (Improvement)
+        - NIST SP 800-53 Rev. 5 IR-4(4)
+        - ISO/IEC 27001:2022 Annex A 5.27 (learning from information security incidents)
+      limitations: Reviews lose value if actions are not funded and completed.
+      availability_note: Prioritise corrective actions that reduce the likelihood and duration of future outages, and schedule them through normal change processes.
+    sources: [nist-sp-800-61, sre-book, cisa-csrb]
+    related:
+      - reliability:blameless-postmortems
+      - control:incident-response-plan
+      - org:cisa
+    last_verified: 2026-12-20

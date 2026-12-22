@@ -1,0 +1,427 @@
+table: reliability_practices
+# Site reliability engineering and resilience engineering practices for IT services.
+# Educational summaries; they explain widely published practices and do not replace an
+# organisation's own engineering standards. Incident references point to public post-incident
+# reviews in incidents.yaml.
+sources:
+  - {slug: sre-workbook, name: "The Site Reliability Workbook (free online edition)", publisher: Google / O'Reilly Media, url: "https://sre.google/workbook/table-of-contents/", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: nist-sp-800-160v2, name: "SP 800-160 Vol. 2 Rev. 1, Developing Cyber-Resilient Systems: A Systems Security Engineering Approach", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: crowdstrike-rca-cf291, name: "External Technical Root Cause Analysis, Channel File 291 (6 August 2024)", publisher: CrowdStrike, url: "https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: aws-pir-2021-12, name: "Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region", publisher: Amazon Web Services, url: "https://aws.amazon.com/message/12721/", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: meta-pir-2021-10, name: "More details about the October 4 outage", publisher: Meta (Engineering at Meta), url: "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: nist-sp-800-92, name: "SP 800-92, Guide to Computer Security Log Management", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/92/final", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: service-level-objectives
+    name: Service level objectives
+    category: Reliability targets
+    summary: A service level objective (SLO) is a measurable reliability target, such as "99.9% of requests succeed within 300 milliseconds over 30 days", chosen to reflect what users actually need.
+    details:
+      what_it_is: SLOs are built on service level indicators (SLIs), which are carefully defined measurements of user-visible behaviour such as availability, latency, throughput or correctness. An SLO sets a target value for an SLI over a time window. A service level agreement (SLA) is a contractual promise, usually looser than the internal SLO, with consequences if missed.
+      why_it_matters: Without explicit targets, teams either over-invest in reliability that users do not notice or under-invest until customers complain. SLOs create a shared, data-based language between engineering, product and business teams about how reliable a service needs to be.
+      key_elements:
+        - User-centred indicators measured as close to the user as practical
+        - Targets set below 100%, because perfect reliability is neither achievable nor worth its cost
+        - A defined measurement window, such as a rolling 28 or 30 days
+        - Documented ownership and a review cadence
+        - Alerting based on the rate at which the SLO is being consumed
+      common_pitfalls:
+        - Measuring server health instead of user experience
+        - Setting targets based on what the system currently achieves rather than what users need
+        - Too many SLOs, so none receive attention
+        - Treating SLOs as fixed forever instead of revisiting them
+      related_requirements:
+        - Service level agreements with customers
+        - Cloud provider SLAs for dependencies
+        - Recovery time and recovery point objectives in continuity plans
+    sources: [sre-book, sre-workbook]
+    related:
+      - reliability:error-budgets
+      - reliability:observability
+      - ontology:service-level-agreement
+      - guidance:recovery-objectives
+      - course:site-reliability-engineering
+    last_verified: 2026-12-20
+
+  - slug: error-budgets
+    name: Error budgets
+    category: Reliability targets
+    summary: An error budget is the amount of unreliability an SLO allows. If a service's target is 99.9% success, the remaining 0.1% is a budget that can be "spent" on releases, experiments and unavoidable failures.
+    details:
+      what_it_is: The error budget is calculated as one minus the SLO over the measurement window. Teams track how quickly the budget is being consumed. An agreed policy says what happens when it is exhausted, for example pausing feature releases to focus on reliability work.
+      why_it_matters: Error budgets turn the tension between shipping changes quickly and keeping services stable into an objective, pre-agreed rule. They give product teams freedom to move fast when reliability is good and give reliability work priority when it is not.
+      key_elements:
+        - A clear SLO from which the budget is derived
+        - A written error budget policy agreed by product and engineering leadership
+        - Burn-rate alerts that warn when the budget is being consumed too fast
+        - Regular review of budget consumption and its causes
+      common_pitfalls:
+        - Having a budget but no policy, so nothing changes when it is spent
+        - Spending budget on preventable failures and calling it acceptable
+        - Applying error budgets to services without meaningful SLOs
+      related_requirements:
+        - Change management and release policies
+        - Customer SLAs and contractual credits
+    sources: [sre-book, sre-workbook]
+    related:
+      - reliability:service-level-objectives
+      - reliability:staged-rollouts
+      - reliability:change-management
+    last_verified: 2026-12-20
+
+  - slug: redundancy-and-failover
+    name: Redundancy and failover
+    category: Resilient architecture
+    summary: Redundancy means having more than one of each critical component, and failover means automatically or manually switching to a healthy copy when one fails.
+    details:
+      what_it_is: Redundancy can be applied at many layers, including power and cooling, network links, servers, storage, databases, availability zones, regions and providers. Failover may be active-active, where all copies serve traffic, or active-passive, where standby copies take over when needed. Data replication keeps copies consistent within defined limits.
+      why_it_matters: Hardware, software and facilities fail regularly at scale. Redundancy prevents single failures from becoming outages, and well-tested failover limits the duration of disruption.
+      key_elements:
+        - Identification and removal of single points of failure
+        - Health checks that reliably detect failure
+        - Capacity in remaining components to carry the full load after a failure
+        - Data replication matched to recovery point objectives
+        - Regular failover testing
+      common_pitfalls:
+        - Redundant components that share a hidden dependency, such as one control plane or DNS provider
+        - Failover mechanisms that are never tested and fail when needed
+        - Insufficient spare capacity, so failover causes overload
+        - Automatic failover that flaps between sites during partial failures
+      related_requirements:
+        - Uptime Institute Tier classifications for data centre infrastructure
+        - NIST SP 800-34 contingency planning
+        - ISO/IEC 27001:2022 Annex A 8.14 (redundancy of information processing facilities)
+    sources: [sre-book, uptime-institute, nist-sp-800-34]
+    related:
+      - reliability:multi-region-architecture
+      - reliability:dependency-mapping
+      - control:disaster-recovery
+      - ontology:availability-zone
+      - guidance:geographic-diversity
+    last_verified: 2026-12-20
+
+  - slug: staged-rollouts
+    name: Staged rollouts
+    category: Change safety
+    summary: A staged rollout releases a change to a small portion of systems or users first, watches for problems, and expands only when health checks pass, so that a bad change harms few users and can be reversed quickly.
+    details:
+      what_it_is: Also called progressive delivery, canary releases or deployment rings, staged rollouts move a change through successively larger groups with a bake period at each stage. Automated analysis compares health indicators between the new and old versions and halts or rolls back on degradation. The practice applies to code, configuration, feature flags and security content.
+      why_it_matters: Testing cannot catch every problem before production. Several widely reported outages, including the 2024 CrowdStrike Channel File 291 incident, involved changes that reached a very large population at once. CrowdStrike's root cause analysis lists staged deployment of its content updates and customer control over deployment as mitigations.
+      key_elements:
+        - Small initial cohort that is representative of production
+        - Automated health checks and comparison against a baseline
+        - Bake time between stages
+        - Fast, tested rollback
+        - Customer or operator control over update timing where appropriate
+      common_pitfalls:
+        - Exempting "low-risk" configuration or content changes from staging
+        - Stages that are too short to reveal problems
+        - Canary groups that do not represent the diversity of production
+        - Rollback paths that depend on the system being healthy
+      related_requirements:
+        - NIST SP 800-53 Rev. 5 CM-3 and CM-4
+        - Vendor update policies and customer contracts
+    sources: [sre-book, sre-workbook, crowdstrike-rca-cf291]
+    related:
+      - reliability:change-management
+      - reliability:error-budgets
+      - control:change-management-control
+      - control:patch-management
+      - threat:faulty-updates-and-change-failures
+      - incident:crowdstrike-channel-file-2024
+      - incident:fastly-outage-2021
+    last_verified: 2026-12-20
+
+  - slug: change-management
+    name: Change management
+    category: Change safety
+    summary: Change management is the set of practices that make changes to production systems safe, including review, testing, approval, scheduling, progressive rollout, monitoring and rollback.
+    details:
+      what_it_is: Modern change management relies heavily on automation, such as CI/CD pipelines, policy checks and infrastructure as code, rather than only manual approval boards. Changes are classified by risk, peer reviewed, tested and deployed progressively. Every change is recorded so it can be correlated with incidents.
+      why_it_matters: A large proportion of outages are triggered by changes. Meta's post-incident review of its October 2021 outage describes a maintenance command that unintentionally disconnected its backbone, and noted that a bug in an audit tool prevented it from stopping the command.
+      key_elements:
+        - Peer review and automated policy checks
+        - Testing in environments that resemble production
+        - Progressive deployment with automated halts
+        - Safeguards and second checks for high-impact commands
+        - Change records linked to incident timelines
+      common_pitfalls:
+        - Heavy manual approvals that slow change without adding safety
+        - Treating configuration changes as exempt
+        - Safety tooling that is itself untested
+        - No record of emergency changes
+      related_requirements:
+        - NIST SP 800-53 Rev. 5 CM-3 (Configuration Change Control)
+        - ISO/IEC 27001:2022 Annex A 8.32 (change management)
+        - ITIL change enablement practices
+    sources: [sre-book, meta-pir-2021-10, nist-sp-800-53]
+    related:
+      - reliability:staged-rollouts
+      - control:change-management-control
+      - component:ci-cd-pipelines
+      - component:infrastructure-as-code
+      - incident:facebook-outage-2021
+    last_verified: 2026-12-20
+
+  - slug: capacity-planning
+    name: Capacity planning
+    category: Resilient architecture
+    summary: Capacity planning forecasts demand and ensures enough compute, storage, network, power and people are available to meet it, including headroom for failures and traffic spikes.
+    details:
+      what_it_is: Teams model expected organic growth, planned launches and seasonal peaks, run load tests and maintain headroom so that the loss of a zone or cluster does not overload the remainder. Automated scaling handles short-term variation but must itself be tested, because scaling events can trigger unexpected behaviour.
+      why_it_matters: Running out of capacity causes slowdowns and outages, while over-provisioning wastes money and energy. AWS's summary of its December 2021 US-EAST-1 event attributes the disruption to an automated capacity scaling activity that triggered unexpected client behaviour and congestion on internal network devices.
+      key_elements:
+        - Demand forecasts linked to business plans
+        - Load and stress testing
+        - N+1 or greater headroom for failure scenarios
+        - Testing of automated scaling under unusual conditions
+        - Retry and backoff behaviour that avoids overload during recovery
+      common_pitfalls:
+        - Planning only for average load
+        - Ignoring capacity of shared internal services and control planes
+        - Retry storms when clients reconnect after an outage
+        - Forgetting non-compute limits such as power, cooling and quotas
+      related_requirements:
+        - Uptime Institute guidance for facility capacity
+        - Cloud provider service quotas
+        - Energy and cooling constraints for data centres
+    sources: [sre-book, aws-pir-2021-12, doe-data-centers]
+    related:
+      - reliability:graceful-degradation
+      - reliability:observability
+      - incident:aws-us-east-1-outage-2021
+      - material:electricity
+      - guidance:emergency-power-and-cooling
+    last_verified: 2026-12-20
+
+  - slug: chaos-engineering
+    name: Chaos engineering
+    category: Testing and learning
+    summary: Chaos engineering runs careful, controlled experiments that inject failures, such as stopping servers or adding network delay, to confirm that systems behave as expected when things go wrong.
+    details:
+      what_it_is: Each experiment starts with a hypothesis about steady-state behaviour, introduces a realistic fault within a limited blast radius, observes the result and stops automatically if harm exceeds defined limits. Experiments mature from test environments to production as confidence grows. Game days extend the idea to people and processes.
+      why_it_matters: Complex distributed systems have failure modes that only appear under real conditions. Finding them in a controlled experiment is far cheaper than discovering them during a real outage. Meta's 2021 post-incident review credits its "storm" drills with helping it restore services carefully and says it would simulate a backbone outage in future.
+      key_elements:
+        - Clear hypothesis and steady-state metrics
+        - Limited blast radius and automatic abort conditions
+        - Stakeholder awareness and scheduling
+        - Follow-up actions tracked to completion
+      common_pitfalls:
+        - Running experiments without observability to measure the effect
+        - Starting in production without prior confidence
+        - Treating chaos engineering as random breakage rather than science
+        - Not acting on findings
+      related_requirements:
+        - NIST SP 800-160 Vol. 2 cyber resiliency techniques
+        - Business continuity exercise programmes (ISO 22301)
+    sources: [sre-workbook, meta-pir-2021-10, nist-sp-800-160v2]
+    related:
+      - reliability:redundancy-and-failover
+      - reliability:observability
+      - control:resilience-testing
+      - incident:facebook-outage-2021
+    last_verified: 2026-12-20
+
+  - slug: incident-management
+    name: Incident management
+    category: Response
+    summary: Incident management is the coordinated way teams detect, respond to and resolve service disruptions, with clear roles such as incident commander, communications lead and operations lead.
+    details:
+      what_it_is: When an incident is declared, an incident commander coordinates, specialists investigate and mitigate, a communications lead keeps stakeholders informed and a scribe records the timeline. Severity levels determine escalation. Mitigation, such as rolling back or failing over, comes before full root-cause analysis.
+      why_it_matters: Disorganised responses waste time, duplicate effort and confuse customers. Structured incident management shortens outages and supports learning afterwards. Several provider reviews, including AWS's December 2021 summary, describe how impaired monitoring and communication tools slowed response.
+      key_elements:
+        - Clear declaration criteria and severity levels
+        - Defined roles with a single incident commander
+        - Mitigate first, then investigate
+        - Out-of-band communication and status tools
+        - Timeline recorded during the incident
+      common_pitfalls:
+        - Too many people in one channel with no coordinator
+        - Waiting for root cause before mitigating
+        - Response tools that depend on the failing infrastructure
+        - No handover process for long incidents
+      related_requirements:
+        - NIST SP 800-61 Rev. 3 for security incidents
+        - ISO/IEC 20000 and ITIL incident management
+        - FEMA Incident Command System concepts
+    sources: [sre-book, nist-sp-800-61, aws-pir-2021-12]
+    related:
+      - reliability:blameless-postmortems
+      - reliability:runbooks-and-automation
+      - control:incident-response-plan
+      - control:incident-communications
+      - facility:network-operations-center
+      - course:incident-response-for-it
+    last_verified: 2026-12-20
+
+  - slug: blameless-postmortems
+    name: Blameless postmortems
+    category: Testing and learning
+    summary: A blameless postmortem is a written review after an incident that focuses on what happened and why the system allowed it, rather than on who made a mistake, so that people share information openly.
+    details:
+      what_it_is: Postmortems document impact, timeline, contributing factors, what went well, what went poorly and corrective actions with owners. They assume people acted reasonably given what they knew. Many providers publish external versions; AWS, Fastly, Meta and CrowdStrike each published post-incident reviews of the incidents in this Atlas.
+      why_it_matters: Blame discourages people from reporting problems and hides the system conditions that made failure likely. Learning-focused reviews surface latent issues and lead to lasting fixes.
+      key_elements:
+        - Written for every significant incident and valuable near miss
+        - Contributing factors rather than a single root cause
+        - Actionable follow-ups with owners and deadlines
+        - Wide sharing within the organisation
+      common_pitfalls:
+        - Concluding "human error" and stopping there
+        - Action items that are never completed
+        - Reviews written only for leadership, not for engineers
+      related_requirements:
+        - NIST CSF 2.0 Improvement (ID.IM)
+        - ISO/IEC 27001:2022 Annex A 5.27 (learning from information security incidents)
+    sources: [sre-book, sre-workbook]
+    related:
+      - reliability:incident-management
+      - control:post-incident-review
+      - threat:faulty-updates-and-change-failures
+    last_verified: 2026-12-20
+
+  - slug: observability
+    name: Observability
+    category: Monitoring
+    summary: Observability is the ability to understand what a system is doing from the outside by collecting metrics, logs, traces and events, so that teams can detect problems and diagnose unfamiliar failures.
+    details:
+      what_it_is: Metrics show trends and drive alerts, logs record discrete events, and distributed traces follow requests across services. Monitoring the "golden signals" of latency, traffic, errors and saturation covers most user-facing problems. Synthetic checks from outside the provider confirm what users actually experience.
+      why_it_matters: You cannot fix what you cannot see. During AWS's December 2021 event, network congestion impaired the real-time monitoring data that operators relied on, slowing diagnosis.
+      key_elements:
+        - Golden signals for every user-facing service
+        - Alerting on symptoms that affect users, tied to SLOs
+        - Distributed tracing for multi-service requests
+        - Monitoring paths that are independent of the monitored system
+        - Retention sufficient for trend analysis and investigations
+      common_pitfalls:
+        - Alerting on every metric, causing alert fatigue
+        - Monitoring that shares failure modes with production
+        - High-cardinality data costs growing uncontrolled
+        - Dashboards nobody looks at
+      related_requirements:
+        - Security logging requirements (NIST SP 800-92)
+        - OpenTelemetry (CNCF) for vendor-neutral telemetry
+    sources: [sre-book, aws-pir-2021-12, nist-sp-800-92]
+    related:
+      - reliability:service-level-objectives
+      - control:centralized-logging
+      - control:anomaly-detection
+      - component:observability-tooling
+      - org:cncf
+    last_verified: 2026-12-20
+
+  - slug: graceful-degradation
+    name: Graceful degradation
+    category: Resilient architecture
+    summary: Graceful degradation means a service keeps providing its most important functions, perhaps more slowly or with fewer features, when parts of it or its dependencies fail, rather than failing completely.
+    details:
+      what_it_is: Techniques include load shedding, serving cached or static content, disabling non-essential features, timeouts, circuit breakers, bulkheads that isolate failures, and retries with exponential backoff and jitter. Designs decide in advance which functions matter most.
+      why_it_matters: Total failure is rarely necessary. Degraded service protects users and revenue and reduces pressure on teams during recovery. Poorly designed retries can make outages worse, as AWS described when client back-off did not work as intended in December 2021.
+      key_elements:
+        - Prioritised list of critical functions
+        - Timeouts and circuit breakers on every dependency call
+        - Retries with backoff, jitter and limits
+        - Load shedding and admission control
+        - Tested fallback behaviour
+      common_pitfalls:
+        - Fallbacks that are never exercised and fail when needed
+        - Unbounded retries that amplify overload
+        - Hidden hard dependencies on non-critical services
+      related_requirements:
+        - Customer SLAs for core versus optional features
+        - Business continuity minimum service levels
+    sources: [sre-book, aws-pir-2021-12]
+    related:
+      - reliability:capacity-planning
+      - reliability:dependency-mapping
+      - threat:denial-of-service
+      - service:web-request-path
+    last_verified: 2026-12-20
+
+  - slug: dependency-mapping
+    name: Dependency mapping
+    category: Resilient architecture
+    summary: Dependency mapping documents what each service relies on, including internal services, cloud providers, DNS, identity, certificates and third-party APIs, so that hidden single points of failure and concentration risks become visible.
+    details:
+      what_it_is: Maps combine architecture documentation, configuration management data, service catalogues and observed traffic from tracing. They include "dependencies of dependencies" such as a SaaS tool's own cloud provider. Maps are used for impact analysis, recovery ordering and supplier risk management.
+      why_it_matters: Outages such as the 2016 Dyn DNS attack, the 2021 Fastly outage and the 2024 CrowdStrike incident affected many organisations that did not realise how much they depended on a single provider or product.
+      key_elements:
+        - Service catalogue with declared dependencies
+        - Automated discovery from traces and network flows
+        - Classification of hard versus soft dependencies
+        - Identification of shared providers across critical services
+        - Recovery order derived from the map
+      common_pitfalls:
+        - Static diagrams that go out of date
+        - Ignoring DNS, certificates, identity and time services
+        - Not asking suppliers about their own dependencies
+      related_requirements:
+        - NIST SP 800-161 Rev. 1 supply chain mapping
+        - NIST SP 800-34 business impact analysis
+        - DORA and NIS2 ICT third-party risk requirements in the EU
+    sources: [nist-sp-800-161, nist-sp-800-34, applied-insight-editorial]
+    related:
+      - reliability:redundancy-and-failover
+      - threat:third-party-service-outages
+      - guidance:concentration-risk
+      - component:configuration-management-database
+      - incident:dyn-ddos-2016
+    last_verified: 2026-12-20
+
+  - slug: multi-region-architecture
+    name: Multi-region architecture
+    category: Resilient architecture
+    summary: Multi-region architecture runs a service in more than one geographic cloud region so that it can survive the loss of an entire region, whether caused by a provider failure, a natural disaster or a regional network problem.
+    details:
+      what_it_is: Patterns range from backup-and-restore into a second region, through pilot-light and warm standby, to active-active deployment in several regions. Each pattern trades cost and complexity against recovery time and data loss. Control-plane and global services, such as identity, DNS and configuration stores, need special attention because they may themselves be regional.
+      why_it_matters: Availability zones protect against facility failures, but some events affect a whole region or its shared services. AWS's December 2021 event in US-EAST-1 affected many services in that region, including some that customers used for monitoring and support.
+      key_elements:
+        - Choice of pattern matched to RTO, RPO and budget
+        - Data replication strategy with clear consistency guarantees
+        - Global traffic management and health checks
+        - Avoidance of dependencies on a single region's control plane
+        - Regular regional failover exercises
+      common_pitfalls:
+        - Hidden dependencies on a "home" region
+        - Failover that has never been tested end-to-end
+        - Data residency rules overlooked when replicating
+        - Underestimating cost and operational complexity
+      related_requirements:
+        - Data residency and sovereignty laws
+        - Cloud provider regional SLAs
+        - Business continuity requirements (ISO 22301)
+    sources: [aws-pir-2021-12, iso-22301, applied-insight-editorial]
+    related:
+      - reliability:redundancy-and-failover
+      - ontology:region
+      - ontology:data-residency
+      - guidance:geographic-diversity
+      - incident:aws-us-east-1-outage-2021
+    last_verified: 2026-12-20
+
+  - slug: runbooks-and-automation
+    name: Runbooks and automation
+    category: Response
+    summary: Runbooks are step-by-step procedures for routine operations and known failure scenarios, and automation turns well-understood runbooks into reliable tools that reduce manual toil and error.
+    details:
+      what_it_is: Runbooks are linked from alerts and describe how to diagnose and mitigate specific problems. Mature runbooks are partly or fully automated, with safeguards and human approval for risky steps. Recovery procedures for when normal tooling is unavailable are kept offline.
+      why_it_matters: During incidents people are under stress and time pressure. Clear runbooks shorten recovery, and automation applies fixes consistently at scale. The July 2024 CrowdStrike incident left many Windows hosts unable to boot normally, illustrating the importance of documented, practised recovery for systems that cannot be fixed remotely.
+      key_elements:
+        - Runbooks linked directly from alerts
+        - Regular review and testing of procedures
+        - Automation with safeguards, rate limits and dry-run modes
+        - Offline copies of critical recovery procedures
+        - Out-of-band access methods
+      common_pitfalls:
+        - Outdated runbooks that no longer match systems
+        - Automation that can cause damage at scale without checks
+        - Recovery tools that depend on the failed system
+      related_requirements:
+        - NIST SP 800-34 contingency procedures
+        - Change management for automation tooling
+    sources: [sre-book, crowdstrike-rca-cf291, nist-sp-800-34]
+    related:
+      - reliability:incident-management
+      - reliability:change-management
+      - component:it-service-management
+      - incident:crowdstrike-channel-file-2024
+    last_verified: 2026-12-20

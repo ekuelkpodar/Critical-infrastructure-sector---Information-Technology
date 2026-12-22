@@ -1,0 +1,594 @@
+table: incidents
+# Public, well-documented IT incidents summarised from official and primary sources for
+# lessons learned. Facts were checked on 2026-12-20 against the cited pages (CISA advisories and
+# directives, Cyber Safety Review Board reports, GAO, NIST NVD records and post-incident reviews
+# published by the affected providers). Anything not established by those sources is listed under
+# `unknowns`. `date` is the date the incident began, was discovered or was first officially
+# disclosed, as explained in the first documented fact of each item.
+# No exploit details, attack procedures or tooling are described. Attribution is stated only where
+# the cited official source states it, and in that source's words.
+sources:
+  - {slug: cisa-ed-21-01, name: "ED 21-01: Mitigate SolarWinds Orion Code Compromise", publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-aa20-352a, name: "AA20-352A: Advanced Persistent Threat Compromise of Government Agencies, Critical Infrastructure, and Private Sector Organizations", publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: csrb-log4j-2022, name: CSRB Review of the December 2021 Log4j Event, publisher: Cyber Safety Review Board (CISA), url: "https://www.cisa.gov/resources-tools/resources/csrb-review-december-2021-log4j-event", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: csrb-log4j-summary, name: "CSRB Review: December 2021 Log4j Event - Key Findings and Recommendations", publisher: Cyber Safety Review Board (CISA), url: "https://www.cisa.gov/sites/default/files/publications/CSRB-Log4J-Key-Findings-and-Recommendations-Summary-508c.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nvd-cve-2021-44228, name: "NVD record CVE-2021-44228 (Apache Log4j2)", publisher: NIST National Vulnerability Database, url: "https://nvd.nist.gov/vuln/detail/CVE-2021-44228", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: crowdstrike-rca-cf291, name: "External Technical Root Cause Analysis, Channel File 291 (6 August 2024)", publisher: CrowdStrike, url: "https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: crowdstrike-pir-2024, name: Falcon Content Update Preliminary Post Incident Report, publisher: CrowdStrike, url: "https://www.crowdstrike.com/blog/falcon-content-update-preliminary-post-incident-report/", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: microsoft-crowdstrike-2024, name: "Helping our customers through the CrowdStrike outage (20 July 2024)", publisher: Microsoft, url: "https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: cisa-aa23-158a, name: "AA23-158A: #StopRansomware: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability", publisher: "Cybersecurity and Infrastructure Security Agency and FBI", url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nvd-cve-2023-34362, name: "NVD record CVE-2023-34362 (Progress MOVEit Transfer)", publisher: NIST National Vulnerability Database, url: "https://nvd.nist.gov/vuln/detail/CVE-2023-34362", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-kaseya-2021, name: "Kaseya Ransomware Attack: Guidance for Affected MSPs and their Customers", publisher: "Cybersecurity and Infrastructure Security Agency and FBI", url: "https://www.cisa.gov/news-events/news/kaseya-ransomware-attack-guidance-affected-msps-and-their-customers", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nvd-cve-2021-30116, name: "NVD record CVE-2021-30116 (Kaseya VSA)", publisher: NIST National Vulnerability Database, url: "https://nvd.nist.gov/vuln/detail/CVE-2021-30116", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-ta17-181a, name: "Alert TA17-181A: Petya Ransomware", publisher: Cybersecurity and Infrastructure Security Agency (US-CERT), url: "https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-ta14-098a, name: "Alert TA14-098A: OpenSSL 'Heartbleed' vulnerability (CVE-2014-0160)", publisher: Cybersecurity and Infrastructure Security Agency (US-CERT), url: "https://www.cisa.gov/news-events/alerts/2014/04/08/openssl-heartbleed-vulnerability-cve-2014-0160", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nvd-cve-2014-0160, name: "NVD record CVE-2014-0160 (OpenSSL Heartbleed)", publisher: NIST National Vulnerability Database, url: "https://nvd.nist.gov/vuln/detail/CVE-2014-0160", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-xz-2024, name: "Reported Supply Chain Compromise Affecting XZ Utils Data Compression Library, CVE-2024-3094", publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nvd-cve-2024-3094, name: "NVD record CVE-2024-3094 (xz / liblzma)", publisher: NIST National Vulnerability Database, url: "https://nvd.nist.gov/vuln/detail/CVE-2024-3094", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: meta-pir-2021-10, name: "More details about the October 4 outage", publisher: Meta (Engineering at Meta), url: "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: aws-pir-2021-12, name: "Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region", publisher: Amazon Web Services, url: "https://aws.amazon.com/message/12721/", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: fastly-pir-2021-06, name: "Summary of June 8 outage", publisher: Fastly, url: "https://www.fastly.com/blog/summary-of-june-8-outage", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: csrb-meo-2024, name: Cyber Safety Review Board Report on Summer 2023 Microsoft Online Exchange Incident, publisher: Cyber Safety Review Board (CISA), url: "https://www.cisa.gov/resources-tools/resources/CSRB-Review-Summer-2023-MEO-Intrusion", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: dhs-csrb-meo-release, name: "Cyber Safety Review Board Releases Report on Microsoft Online Exchange Incident from Summer 2023 (2 April 2024)", publisher: U.S. Department of Homeland Security, url: "https://www.dhs.gov/news/2024/04/02/cyber-safety-review-board-releases-report-microsoft-online-exchange-incident-summer", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-aa23-193a, name: "AA23-193A: Enhanced Monitoring to Detect APT Activity Targeting Outlook Online", publisher: "Cybersecurity and Infrastructure Security Agency and FBI", url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-193a", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: dhs-dyn-statement-2016, name: "Statement by Secretary Johnson on the Recent Cyber Incident (24 October 2016)", publisher: U.S. Department of Homeland Security, url: "https://www.dhs.gov/news/2016/10/24/statement-secretary-johnson-recent-cyber-incident", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-ta16-288a, name: "Alert TA16-288A: Heightened DDoS Threat Posed by Mirai and Other Botnets", publisher: Cybersecurity and Infrastructure Security Agency (US-CERT), url: "https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: gao-18-559, name: "GAO-18-559, Data Protection: Actions Taken by Equifax and Federal Agencies in Response to the 2017 Breach", publisher: U.S. Government Accountability Office, url: "https://www.gao.gov/products/gao-18-559", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- software supply chain
+  - slug: solarwinds-orion-2020
+    name: SolarWinds Orion supply chain compromise (2020)
+    category: Software supply chain
+    summary: Malicious code inserted into updates of SolarWinds Orion, a widely used IT monitoring product, gave a patient, well-resourced intruder a path into U.S. government agencies, critical infrastructure and private companies. CISA issued an emergency directive ordering federal agencies to disconnect affected versions.
+    date: "2020-12-13"
+    incident_category: Software supply chain
+    investigation_status: CISA response complete; Emergency Directive 21-01 has since been closed by CISA, which states its intended purposes were met
+    official_url: "https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise"
+    details:
+      documented_facts:
+        - CISA issued Emergency Directive 21-01 on 13 December 2020, the date used here as the public disclosure date.
+        - The directive covered SolarWinds Orion versions 2019.4 through 2020.2.1 HF1 and required federal agencies to disconnect or power down affected products.
+        - CISA Alert AA20-352A (17 December 2020) reported that an advanced persistent threat actor had compromised U.S. government agencies, critical infrastructure entities and private sector organisations, with activity beginning in at least March 2020.
+        - CISA stated that the Orion supply chain compromise was one initial access vector but not the only one, and that compromised credentials were among the others.
+        - Later supplemental guidance required forensic analysis on networks that had run affected versions and set minimum versions and hardening conditions for continued use of Orion.
+      consequences: Intrusions into multiple federal agencies and private organisations, extensive investigation and eviction work, rebuilding of affected hosts and identity services, and a lasting policy focus on software supply chain security.
+      findings:
+        - CISA advised that where identity systems or administrative credentials were compromised, isolated fixes might not remove the actor and a full rebuild of identity and trust services could be necessary.
+        - CISA recommended preserving forensic images before remediation, resetting credentials used by or stored in affected systems, and retaining logs centrally for at least 180 days.
+        - The directive required agencies to treat monitored hosts as compromised and rebuild them from trusted sources once the actor's access was removed.
+      unknowns:
+        - The cited CISA documents do not name the responsible actor; public government attribution statements are outside the scope of these sources and are not restated here.
+        - The full number of organisations that installed affected updates, and how many experienced follow-on activity, is not stated in the cited documents.
+      remediation: Agencies disconnected affected Orion instances, preserved evidence, reset credentials, rebuilt hosts and, where follow-on activity was found, completed CISA-provided eviction steps. The incident informed Executive Order 14028 and subsequent federal secure software development requirements.
+    lessons:
+      - {lesson: "Monitoring and management software runs with broad privileges and network reach; restrict its outbound connectivity and monitor it like any other high-risk system.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "When identity infrastructure may be compromised, plan for rebuilding trust services rather than relying on point fixes.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Centralised, long-retention logging and forensic readiness are essential for investigating long-dwell intrusions.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Build systems and update channels are critical assets that require the same protection as production.", kind: resilience_lesson, evidence_status: verified}
+    sources: [cisa-ed-21-01, cisa-aa20-352a]
+    related:
+      - "ASSOCIATED_WITH threat:software-supply-chain-compromise"
+      - "ASSOCIATED_WITH threat:advanced-persistent-threats"
+      - control:supply-chain-risk-management
+      - control:code-signing
+      - control:forensic-readiness
+      - control:centralized-logging
+      - "REPORTED_BY org:cisa"
+      - regulation:eo-14028
+      - component:ci-cd-pipelines
+    last_verified: 2026-12-20
+
+  - slug: xz-utils-backdoor-2024
+    name: xz utils backdoor (2024)
+    category: Software supply chain
+    summary: Malicious code was discovered in versions 5.6.0 and 5.6.1 of xz utils, an open-source compression library included in many Linux distributions. It was found and reported before the affected versions reached most stable releases, prompting CISA to advise an immediate downgrade.
+    date: "2024-03-29"
+    incident_category: Software supply chain
+    investigation_status: CVE-2024-3094 assigned; CISA alert issued 29 March 2024
+    official_url: "https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094"
+    details:
+      documented_facts:
+        - CISA published an alert on 29 March 2024, the date NVD also published CVE-2024-3094.
+        - CISA reported that XZ Utils versions 5.6.0 and 5.6.1 contained embedded malicious code that could allow unauthorised access to affected systems.
+        - NVD's description states that the malicious code was discovered in the upstream release tarballs of xz, starting with version 5.6.0.
+        - CISA advised developers and users to downgrade to an uncompromised version such as 5.4.6 Stable, hunt for malicious activity and report findings.
+        - CISA noted that Red Hat had published an advisory for Fedora 41 and Fedora Rawhide users.
+      consequences: Emergency checks and downgrades across Linux distributions and organisations, and renewed attention to the security of thinly resourced open-source projects and their release processes.
+      findings:
+        - The compromise was introduced through the project's own release artefacts, so it would have been trusted by downstream distributions.
+        - Rapid detection and coordinated disclosure limited the spread of affected versions.
+      unknowns:
+        - Official sources cited here do not identify who was responsible for inserting the malicious code.
+        - The cited sources do not quantify how many systems installed the affected versions.
+      remediation: Distributions withdrew or reverted the affected versions and users downgraded to safe releases as advised by CISA and distribution vendors.
+    lessons:
+      - {lesson: "Open-source projects that underpin critical infrastructure may depend on very few maintainers; organisations that rely on them should contribute to their security and sustainability.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Verify that released artefacts match reviewed source code, and favour reproducible builds and provenance attestations.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Software inventories and SBOMs let organisations determine quickly whether an affected component version is present.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cisa-xz-2024, nvd-cve-2024-3094]
+    related:
+      - "ASSOCIATED_WITH threat:software-supply-chain-compromise"
+      - control:dependency-management
+      - control:software-inventory
+      - guidance:open-source-sustainability
+      - component:open-source-dependencies
+      - org:openssf
+      - "REPORTED_BY org:cisa"
+    last_verified: 2026-12-20
+
+  - slug: kaseya-vsa-2021
+    name: Kaseya VSA ransomware attack (2021)
+    category: Ransomware
+    summary: Threat actors exploited a vulnerability in on-premises Kaseya VSA, remote monitoring and management software used by managed service providers, to deploy ransomware to providers and their downstream customers. Kaseya shut down its SaaS service as a precaution while CISA and the FBI issued guidance.
+    date: "2021-07-02"
+    incident_category: Ransomware
+    investigation_status: CISA and FBI guidance issued 12 July 2021 (page now archived)
+    official_url: "https://www.cisa.gov/news-events/news/kaseya-ransomware-attack-guidance-affected-msps-and-their-customers"
+    details:
+      documented_facts:
+        - According to CISA, beginning on 2 July 2021 CISA and the FBI responded to a global incident in which threat actors deployed ransomware against managed service providers and their downstream customers.
+        - CISA stated the actors exploited a vulnerability in Kaseya VSA on-premises products.
+        - On 2 July Kaseya shut down its SaaS servers as a precaution and advised on-premises customers to shut down their VSA servers; Kaseya said it had no evidence that SaaS customers were compromised.
+        - On 11 July Kaseya began restoring SaaS servers and released a patch for on-premises VSA servers.
+        - The vulnerability is recorded in NVD as CVE-2021-30116.
+      consequences: Ransomware reached many organisations through their IT service providers, demonstrating how a single remote management platform can extend the blast radius of an attack across many customers.
+      findings:
+        - CISA advised MSPs to apply least privilege to customer environments, logically separate customer data and avoid sharing client network access.
+        - CISA advised customers to integrate MSP system logs into their own monitoring, keep MSP accounts out of administrator groups and require contract terms covering monitoring, logging and incident notification.
+      unknowns:
+        - The cited CISA guidance does not state the number of affected MSPs or downstream organisations.
+        - The cited guidance does not attribute the attack to a named group.
+      remediation: Kaseya released patches and restored its SaaS service; CISA and the FBI provided detection, hardening and backup guidance for MSPs and customers.
+    lessons:
+      - {lesson: "Remote monitoring and management tools are high-value targets; restrict, segment and monitor their access to customer environments.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Customers of managed service providers should include provider activity in their own monitoring and require notification and logging in contracts.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Air-gapped or otherwise isolated backups determine whether organisations can recover without paying.", kind: resilience_lesson, evidence_status: verified}
+    sources: [cisa-kaseya-2021, nvd-cve-2021-30116]
+    related:
+      - "ASSOCIATED_WITH threat:ransomware"
+      - "ASSOCIATED_WITH threat:software-supply-chain-compromise"
+      - "ASSOCIATED_WITH threat:unpatched-vulnerabilities"
+      - control:third-party-risk-management
+      - control:immutable-backups
+      - control:least-privilege
+      - category:managed-service-providers
+      - "REPORTED_BY org:cisa"
+    last_verified: 2026-12-20
+
+  - slug: notpetya-2017
+    name: NotPetya destructive malware (2017)
+    category: Software supply chain
+    summary: Malware resembling ransomware spread rapidly through organisations in many countries after being delivered through a compromised update of a Ukrainian tax accounting product. US-CERT assessed that it behaved more like destructive malware than ransomware, because recovery might not be possible even if a ransom were paid.
+    date: "2017-06-27"
+    incident_category: Software supply chain
+    investigation_status: US-CERT alert TA17-181A issued 1 July 2017, last revised 15 February 2018
+    official_url: "https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware"
+    details:
+      documented_facts:
+        - US-CERT (NCCIC) reported being notified on 27 June 2017 of Petya ransomware events occurring in multiple countries.
+        - The alert states that the malware was delivered through the compromised M.E.Doc tax accounting software, with that compromise dating back to at least 14 April 2017.
+        - The alert describes the malware spreading within networks using stolen credentials, legitimate Windows administration tools and SMBv1 vulnerabilities.
+        - US-CERT assessed that the malware behaved more like destructive malware than ransomware and that recovery might be impossible even if a ransom was paid.
+        - Organisations in finance, transportation, energy, commercial facilities and healthcare were affected, according to the alert.
+        - A February 2018 update to the alert attributes the NotPetya variant to the Russian military.
+      consequences: Rapid loss of IT systems at affected organisations in several sectors and countries, with prolonged business disruption and costly rebuilds.
+      findings:
+        - Flat networks and reusable administrative credentials allowed very fast internal spread.
+        - Systems running the compromised software were treated as suspicious by responders.
+      unknowns:
+        - The cited alert does not quantify the total number of affected organisations or the overall cost.
+      remediation: US-CERT advised not paying ransoms, applying the Microsoft MS17-010 update, disabling SMBv1 where feasible, limiting administrative privileges, segregating networks, maintaining tested backups and having incident response and business continuity plans.
+    lessons:
+      - {lesson: "Network segmentation and restricted administrative credentials limit how fast and far destructive malware can spread.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Offline, tested backups and rebuild plans are essential because some attacks are designed to destroy rather than extort.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Regional or niche software in a supply chain can become a route to global impact for multinational organisations.", kind: resilience_lesson, evidence_status: verified}
+    sources: [cisa-ta17-181a]
+    related:
+      - "ASSOCIATED_WITH threat:software-supply-chain-compromise"
+      - "ASSOCIATED_WITH threat:ransomware"
+      - "ASSOCIATED_WITH threat:advanced-persistent-threats"
+      - control:network-segmentation
+      - control:immutable-backups
+      - control:patch-management
+      - control:privileged-access-management
+      - "REPORTED_BY org:cisa"
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- vulnerabilities
+  - slug: log4shell-2021
+    name: Log4Shell vulnerability in Apache Log4j (2021)
+    category: Vulnerability
+    summary: A critical vulnerability in Log4j, a popular open-source Java logging library built into thousands of software products, triggered one of the most intensive cybersecurity community responses in history. The Cyber Safety Review Board called it an "endemic vulnerability".
+    date: "2021-12-10"
+    incident_category: Vulnerability
+    investigation_status: Cyber Safety Review Board review published 11 July 2022
+    official_url: "https://www.cisa.gov/resources-tools/resources/csrb-review-december-2021-log4j-event"
+    details:
+      documented_facts:
+        - NVD published CVE-2021-44228 on 10 December 2021.
+        - NVD lists affected versions as Apache Log4j2 2.0-beta9 through 2.15.0, excluding security releases 2.12.2, 2.12.3 and 2.3.1.
+        - The Cyber Safety Review Board made Log4j its inaugural review and engaged with nearly 80 organisations and individuals.
+        - The Board described Log4j as an endemic vulnerability and stated that unpatched versions would remain in systems for years to come, perhaps a decade or longer.
+        - The Board issued 19 recommendations grouped under addressing continued risks of Log4j, driving existing best practices, building a better software ecosystem and investments in the future.
+      consequences: Organisations worldwide spent weeks searching for vulnerable components inside their own and their suppliers' software, with lasting risk from unpatched instances.
+      findings:
+        - Many companies could not quickly identify where in their environments they had vulnerable code.
+        - The event highlighted security risks unique to the thinly resourced, volunteer-led open-source community.
+        - The Board raised concerns about PRC government regulations on vulnerability disclosure.
+        - Software developers often lack access to training in secure software development.
+      unknowns:
+        - The cited summary does not provide a count of organisations that were successfully compromised through this vulnerability.
+      remediation: Organisations upgraded Log4j, applied vendor patches and mitigations, and continued monitoring. The CSRB recommended accurate IT asset and application inventories, documented vulnerability response and disclosure programmes, improved SBOM tooling and increased investment in open-source security.
+    lessons:
+      - {lesson: "Accurate software inventories and SBOMs are needed to find vulnerable components quickly.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Organisations should be prepared to address vulnerabilities in widely embedded components for years, not weeks.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Documented vulnerability response and disclosure processes speed coordinated action.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Industry and government should commit more resources to open-source software security.", kind: resilience_lesson, evidence_status: verified}
+    sources: [csrb-log4j-2022, csrb-log4j-summary, nvd-cve-2021-44228]
+    related:
+      - "ASSOCIATED_WITH threat:unpatched-vulnerabilities"
+      - "ASSOCIATED_WITH threat:software-supply-chain-compromise"
+      - control:software-inventory
+      - control:vulnerability-management
+      - control:vulnerability-disclosure-program
+      - control:dependency-management
+      - guidance:open-source-sustainability
+      - org:apache-software-foundation
+      - "REPORTED_BY org:cisa"
+      - component:software-bill-of-materials
+    last_verified: 2026-12-20
+
+  - slug: heartbleed-2014
+    name: Heartbleed vulnerability in OpenSSL (2014)
+    category: Vulnerability
+    summary: Heartbleed was a flaw in the widely used OpenSSL cryptographic library that could let a remote attacker read portions of a server's memory, potentially exposing private keys, passwords and other protected data. It showed how much of the internet depended on a small open-source project.
+    date: "2014-04-07"
+    incident_category: Vulnerability
+    investigation_status: Fixed in OpenSSL 1.0.1g; US-CERT alert TA14-098A issued
+    official_url: "https://www.cisa.gov/news-events/alerts/2014/04/08/openssl-heartbleed-vulnerability-cve-2014-0160"
+    details:
+      documented_facts:
+        - NVD published CVE-2014-0160 on 7 April 2014.
+        - US-CERT reported that the flaw was in OpenSSL's handling of the TLS/DTLS heartbeat extension and could allow a remote attacker to read private memory of applications using the vulnerable library.
+        - Affected versions were OpenSSL 1.0.1 through 1.0.1f and 1.0.2-beta; the fix was released in OpenSSL 1.0.1g.
+        - US-CERT stated that exposed data could include secret keys, usernames and passwords, and advised that keys generated with a vulnerable version should be considered compromised.
+      consequences: Organisations using affected OpenSSL versions had to patch servers and devices, regenerate keys, reissue certificates and reset credentials, which was harder for embedded and long-lived devices.
+      findings:
+        - Patching alone was not sufficient; keys and credentials that might have been exposed also had to be replaced.
+        - The incident drew attention to the limited resources behind critical open-source infrastructure.
+      unknowns:
+        - The cited sources do not establish the extent to which the flaw was exploited before public disclosure.
+      remediation: Upgrade to OpenSSL 1.0.1g or later, regenerate and redeploy keys, reissue certificates, reset credentials, and consider perfect forward secrecy to limit the impact of future key disclosure.
+    lessons:
+      - {lesson: "After a cryptographic library flaw, rotate keys and certificates as well as patching software.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Perfect forward secrecy limits the damage if a server's private key is later exposed.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Critical open-source components need sustained funding and security review.", kind: resilience_lesson, evidence_status: preliminary}
+    sources: [cisa-ta14-098a, nvd-cve-2014-0160]
+    related:
+      - "ASSOCIATED_WITH threat:unpatched-vulnerabilities"
+      - control:patch-management
+      - control:key-management
+      - control:encryption-in-transit
+      - component:public-key-infrastructure
+      - guidance:open-source-sustainability
+    last_verified: 2026-12-20
+
+  - slug: moveit-transfer-2023
+    name: MOVEit Transfer mass exploitation (2023)
+    category: Data breach
+    summary: A previously unknown vulnerability in Progress Software's MOVEit Transfer, a managed file transfer application, was exploited to steal data from organisations that used it. CISA and the FBI attributed the activity to the CL0P ransomware gang.
+    date: "2023-05-27"
+    incident_category: Data breach
+    investigation_status: "CISA/FBI advisory AA23-158A released 7 June 2023 (re-released 16 June 2023)"
+    official_url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a"
+    details:
+      documented_facts:
+        - CISA and the FBI reported, citing open-source information, that exploitation began on 27 May 2023.
+        - The advisory identifies the vulnerability as CVE-2023-34362, a SQL injection vulnerability in MOVEit Transfer.
+        - The advisory names the CL0P Ransomware Gang, also known as TA505, as responsible for the exploitation.
+        - NVD published CVE-2023-34362 on 2 June 2023 and lists fixed MOVEit Transfer versions for each supported release line.
+      consequences: Theft of data from organisations that used the product, followed by extortion, notification obligations and investigations, including at organisations whose data was held by their service providers.
+      findings:
+        - Internet-facing file transfer systems that hold large volumes of sensitive data are attractive targets for mass exploitation.
+        - The advisory recommends inventories of assets and data, prompt patching of known exploited vulnerabilities on internet-facing systems, segmentation, monitoring and immutable, offline backups.
+      unknowns:
+        - The cited advisory does not state the total number of affected organisations or individuals.
+      remediation: Progress released patches; organisations applied them, hunted for indicators listed in the advisory, notified affected parties and reviewed what data their file transfer systems retained.
+    lessons:
+      - {lesson: "Prioritise patching and monitoring of internet-facing systems, especially those that store or move sensitive data.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Minimise the data retained on transfer platforms so that a compromise exposes less.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Third-party risk includes data your suppliers process on your behalf; contracts should cover notification and logging.", kind: resilience_lesson, evidence_status: preliminary}
+    sources: [cisa-aa23-158a, nvd-cve-2023-34362]
+    related:
+      - "ASSOCIATED_WITH threat:unpatched-vulnerabilities"
+      - "ASSOCIATED_WITH threat:data-breaches"
+      - "ASSOCIATED_WITH threat:ransomware"
+      - control:vulnerability-management
+      - control:data-classification
+      - control:third-party-risk-management
+      - "REPORTED_BY org:cisa"
+      - regulation:cisa-bod-22-01
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- faulty updates and outages
+  - slug: crowdstrike-channel-file-2024
+    name: CrowdStrike Channel File 291 faulty update (2024)
+    category: Faulty update
+    summary: A defective content configuration update for CrowdStrike's Falcon sensor caused Windows computers that received it to crash, disrupting organisations across many sectors worldwide. CrowdStrike attributes it to a defect in the update rather than malicious activity; it showed how a single security product update can have global impact.
+    date: "2024-07-19"
+    incident_category: Faulty update
+    investigation_status: CrowdStrike preliminary post-incident review and external root cause analysis (6 August 2024) published
+    official_url: "https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf"
+    details:
+      documented_facts:
+        - CrowdStrike reports that the content update was released on 19 July 2024 at 04:09 UTC and reverted at 05:27 UTC.
+        - Windows hosts running sensor version 7.11 or later that were online and received the update during that window were affected; CrowdStrike states that Mac and Linux hosts were not impacted.
+        - Microsoft estimated on 20 July 2024 that the update affected 8.5 million Windows devices, or less than one percent of all Windows machines.
+        - CrowdStrike's root cause analysis states that a new interprocess communication Template Type defined 21 input fields while the sensor code supplied only 20, and that this mismatch evaded multiple layers of validation and testing.
+        - CrowdStrike reports that by 29 July 2024 approximately 99% of Windows sensors were online compared with before the update.
+      consequences: Affected computers crashed and many required hands-on recovery, causing widespread disruption to organisations in many sectors that depended on affected Windows systems.
+      findings:
+        - The number of input fields was not validated at sensor compile time.
+        - A runtime array bounds check was missing in the content interpreter for these inputs.
+        - Testing used wildcard matching criteria for the 21st field, so the defect was not exposed before production.
+        - The content validator contained a logic error.
+        - Template instances were not deployed in stages.
+      unknowns:
+        - The cited sources do not provide a verified total economic cost of the outage.
+      remediation: CrowdStrike reported adding compile-time validation, runtime bounds checks, expanded testing, additional content validator checks, staged deployment rings with bake time and acceptance checks, customer control over when Rapid Response Content is deployed, and engaging two independent third-party vendors to review sensor code and its quality process.
+    lessons:
+      - {lesson: "Security content and configuration updates need the same staged rollout, canary testing and rollback as software releases.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Customers should be able to control when updates are deployed to critical systems.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Validate inputs at both build time and run time, especially in privileged components.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Plan manual recovery procedures for endpoints that cannot be repaired remotely, and assess concentration risk in security tooling.", kind: resilience_lesson, evidence_status: preliminary}
+    sources: [crowdstrike-rca-cf291, crowdstrike-pir-2024, microsoft-crowdstrike-2024]
+    related:
+      - "ASSOCIATED_WITH threat:faulty-updates-and-change-failures"
+      - "ASSOCIATED_WITH threat:third-party-service-outages"
+      - reliability:staged-rollouts
+      - reliability:runbooks-and-automation
+      - control:change-management-control
+      - control:endpoint-detection-and-response
+      - guidance:concentration-risk
+      - category:cybersecurity-providers
+    last_verified: 2026-12-20
+
+  - slug: facebook-outage-2021
+    name: Facebook global outage (2021)
+    category: Routing/DNS outage
+    summary: A command issued during routine network maintenance unintentionally disconnected Facebook's global backbone, causing its DNS servers to withdraw their BGP route announcements. Facebook's services and many of its internal tools became unreachable, and recovery required engineers on site.
+    date: "2021-10-04"
+    incident_category: Routing/DNS outage
+    investigation_status: Post-incident details published by Facebook (Meta) engineering on 5 October 2021
+    official_url: "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/"
+    details:
+      documented_facts:
+        - The outage occurred on 4 October 2021; Facebook published a detailed explanation the next day.
+        - A command issued during routine maintenance to assess global backbone capacity unintentionally took down all backbone connections, disconnecting Facebook's data centres globally.
+        - Facebook stated that its systems were designed to audit such commands, but a bug in the audit tool prevented it from properly stopping the command.
+        - Facebook's DNS servers, unable to reach the data centres, disabled their BGP advertisements, making Facebook's DNS unreachable from the rest of the internet.
+        - Loss of the network also broke internal tools and normal remote access, so engineers had to work on site, where physical and system security measures slowed access.
+        - Facebook described restoring services gradually because a sudden return of load risked new failures, with data centre power usage having dropped by tens of megawatts.
+      consequences: Global unavailability of Facebook's consumer and business services and disruption of internal tools and communications.
+      findings:
+        - Safety tooling intended to stop dangerous commands contained a bug.
+        - Dependencies of DNS on backbone health turned a network failure into a complete external outage.
+        - Recovery depended on physical access and out-of-band paths that were also affected.
+      unknowns:
+        - Facebook's post did not state an exact outage duration.
+      remediation: Facebook said it would review the incident, strengthen testing, drills and overall resilience, and add a simulated backbone outage to its "storm" exercises.
+    lessons:
+      - {lesson: "Safety checks for high-impact commands must themselves be tested.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Out-of-band management and incident tooling should not depend on the production network they help to repair.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Restore load gradually after large outages to avoid secondary failures in power, caches and systems.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Regular disaster drills improve recovery under real conditions.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [meta-pir-2021-10]
+    related:
+      - "ASSOCIATED_WITH threat:faulty-updates-and-change-failures"
+      - "ASSOCIATED_WITH threat:routing-and-dns-hijacking"
+      - reliability:change-management
+      - reliability:chaos-engineering
+      - control:resilience-testing
+      - control:routing-security
+      - component:bgp-routing
+      - component:domain-name-system
+    last_verified: 2026-12-20
+
+  - slug: aws-us-east-1-outage-2021
+    name: AWS US-EAST-1 service event (December 2021)
+    category: Cloud outage
+    summary: An automated scaling activity inside Amazon Web Services' Northern Virginia region triggered a surge of connections that congested internal network devices, impairing many AWS services and the tools AWS used to monitor and communicate about the event.
+    date: "2021-12-07"
+    incident_category: Cloud outage
+    investigation_status: AWS published its summary on 10 December 2021
+    official_url: "https://aws.amazon.com/message/12721/"
+    details:
+      documented_facts:
+        - AWS reports that the event began on 7 December 2021 at 7:30 AM PST in the US-EAST-1 (Northern Virginia) region.
+        - AWS attributes the event to an automated activity to scale capacity of a service on its main network, which triggered unexpected behaviour from many clients on its internal network and congestion on devices connecting the two networks.
+        - AWS states that a latent issue prevented clients from adequately backing off during the event.
+        - Congestion impaired real-time monitoring data, slowing remediation, and delayed failover of the Service Health Dashboard; AWS states dashboard updates resumed at 8:22 AM PST.
+        - AWS reports that network devices fully recovered by 2:22 PM PST, with some services recovering later that afternoon and evening.
+        - AWS states support case creation was unavailable from 7:33 AM to 2:25 PM PST.
+      consequences: Impairment of many AWS services and of customer applications in the region, including some customers' ability to monitor and get support.
+      findings:
+        - Automated scaling activity, client retry behaviour and shared internal network capacity combined to cause congestion.
+        - Monitoring and communication systems shared failure modes with the affected infrastructure.
+      unknowns:
+        - The summary does not quantify the number of affected customers.
+      remediation: AWS disabled the triggering scaling activity until remediations were deployed, added network configuration to protect devices during congestion, worked on a fix for the back-off issue, and planned a new Service Health Dashboard and a support system architecture spanning multiple regions.
+    lessons:
+      - {lesson: "Retries without effective back-off can turn a small disturbance into sustained overload.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Monitoring, status pages and support channels should not share failure modes with the services they cover.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Customers should design critical workloads to tolerate the impairment of a single region where the business case supports it.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [aws-pir-2021-12]
+    related:
+      - "ASSOCIATED_WITH threat:third-party-service-outages"
+      - "ASSOCIATED_WITH threat:faulty-updates-and-change-failures"
+      - reliability:capacity-planning
+      - reliability:multi-region-architecture
+      - reliability:observability
+      - control:incident-communications
+      - ontology:region
+      - category:cloud-and-hosting-providers
+    last_verified: 2026-12-20
+
+  - slug: fastly-outage-2021
+    name: Fastly global CDN outage (2021)
+    category: Faulty update
+    summary: A latent software bug in Fastly's content delivery network, triggered by a valid customer configuration change, caused most of its network to return errors for less than an hour, briefly taking many well-known websites offline.
+    date: "2021-06-08"
+    incident_category: Faulty update
+    investigation_status: Fastly published its summary of the outage
+    official_url: "https://www.fastly.com/blog/summary-of-june-8-outage"
+    details:
+      documented_facts:
+        - Fastly reports the global disruption began on 8 June 2021 at 09:47 UTC and was identified by its monitoring within one minute.
+        - Fastly states that a software deployment beginning on 12 May 2021 introduced a bug that was triggered by a specific, valid customer configuration change.
+        - Fastly reports that 85% of its network returned errors and that within 49 minutes 95% of the network was operating normally.
+        - Fastly's timeline lists the incident as mitigated at 12:35 UTC and the start of bug fix deployment at 17:25 UTC.
+      consequences: Brief but widespread unavailability of websites and services that relied on Fastly's CDN.
+      findings:
+        - A latent defect can sit undetected for weeks until a rare but valid input triggers it.
+        - Fast detection and an ability to identify the triggering configuration shortened the outage.
+      unknowns:
+        - Fastly's summary does not list the number of affected customers.
+      remediation: Fastly committed to deploying the bug fix across its network, conducting a post-mortem of its response, determining why the bug was missed in testing, evaluating ways to improve remediation time, and building greater isolation into its platform.
+    lessons:
+      - {lesson: "Test with a wide range of valid inputs and configurations, not only the expected ones.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Shared edge platforms concentrate risk; critical sites may need a plan for CDN unavailability.", kind: resilience_lesson, evidence_status: preliminary}
+      - {lesson: "Rapid detection and transparent post-incident reporting help customers understand and manage their exposure.", kind: resilience_lesson, evidence_status: verified}
+    sources: [fastly-pir-2021-06]
+    related:
+      - "ASSOCIATED_WITH threat:faulty-updates-and-change-failures"
+      - "ASSOCIATED_WITH threat:third-party-service-outages"
+      - reliability:staged-rollouts
+      - guidance:concentration-risk
+      - component:content-delivery-networks
+      - control:change-management-control
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- identity, DDoS and data breach
+  - slug: storm-0558-2023
+    name: Storm-0558 Microsoft Exchange Online intrusion (2023)
+    category: Identity compromise
+    summary: An intruder used a stolen Microsoft signing key to forge authentication tokens and access Exchange Online mailboxes at government and other organisations. The Cyber Safety Review Board concluded the intrusion was preventable and resulted from a cascade of security failures.
+    date: "2023-07-12"
+    incident_category: Identity compromise
+    investigation_status: Cyber Safety Review Board report released 2 April 2024
+    official_url: "https://www.cisa.gov/resources-tools/resources/CSRB-Review-Summer-2023-MEO-Intrusion"
+    details:
+      documented_facts:
+        - CISA and the FBI published joint advisory AA23-193A on 12 July 2023, the public disclosure date used here.
+        - The advisory states that in mid-June 2023 a federal civilian agency observed unexpected mailbox access events in its Microsoft 365 audit logs and reported them to Microsoft and CISA.
+        - According to the advisory, Microsoft determined that actors used a Microsoft account consumer key to forge tokens and access unclassified Exchange Online data in a small number of accounts.
+        - DHS states that the CSRB review concerned an intrusion by Storm-0558, a hacking group assessed to be affiliated with the People's Republic of China.
+        - DHS states that the Board concluded the intrusion was preventable and attributed it to a corporate culture that deprioritised enterprise security investments and rigorous risk management.
+      consequences: Unauthorised access to email of government and other organisations, and broad scrutiny of cloud identity, key management and logging practices.
+      findings:
+        - The agency detected the activity using enhanced audit logging and a baseline of normal mailbox activity, according to CISA and the FBI.
+        - The CSRB recommended modern control mechanisms and baseline practices for cloud identity and credential systems.
+        - The CSRB recommended a minimum standard for default audit logging in cloud services at no extra charge.
+        - The CSRB also recommended transparent incident and vulnerability disclosure, better victim notification and updates to FedRAMP.
+      unknowns:
+        - How and when the actor obtained the signing key is not established in the sources reviewed here.
+      remediation: Microsoft mitigated the activity in its cloud infrastructure. The CSRB recommended that Microsoft publish a plan with specific timelines for security-focused reforms and issued recommendations for all cloud service providers and the U.S. government.
+    lessons:
+      - {lesson: "Protect token-signing keys with strong key management, scoping and rotation, and monitor their use.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Detailed audit logs and behavioural baselines enable customers to detect intrusions in cloud services.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Essential security logging should be available by default rather than as a premium feature.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Security culture and leadership priorities are root causes as important as technical flaws.", kind: resilience_lesson, evidence_status: verified}
+    sources: [csrb-meo-2024, dhs-csrb-meo-release, cisa-aa23-193a]
+    related:
+      - "ASSOCIATED_WITH threat:advanced-persistent-threats"
+      - "ASSOCIATED_WITH threat:credential-abuse"
+      - control:key-management
+      - control:centralized-logging
+      - control:anomaly-detection
+      - component:identity-and-access-management
+      - ontology:cloud-identity
+      - regulation:fedramp
+      - "REPORTED_BY org:cisa"
+    last_verified: 2026-12-20
+
+  - slug: dyn-ddos-2016
+    name: Dyn DNS distributed denial-of-service attack (2016)
+    category: DDoS
+    summary: A large distributed denial-of-service attack on Dyn, a managed DNS provider, disrupted services that depended on it. DHS identified Mirai malware, which compromises poorly secured Internet of Things devices, as one malware type possibly used.
+    date: "2016-10-21"
+    incident_category: DDoS
+    investigation_status: DHS statement issued 24 October 2016
+    official_url: "https://www.dhs.gov/news/2016/10/24/statement-secretary-johnson-recent-cyber-incident"
+    details:
+      documented_facts:
+        - DHS described a distributed denial-of-service attack on Dyn on Friday, 21 October 2016.
+        - DHS stated that one malware type possibly used in the attack, Mirai, compromises Internet of Things devices such as surveillance cameras and entertainment systems.
+        - DHS held a conference call with about 18 major communication service providers and stated that it believed the attack had been mitigated.
+        - US-CERT alert TA16-288A, issued a week earlier on 14 October 2016, had warned that IoT devices were being infected with malware such as Mirai, which uses default usernames and passwords, to form botnets for large DDoS attacks.
+      consequences: Disruption to services that relied on Dyn for DNS resolution, illustrating the concentration of risk in shared internet infrastructure.
+      findings:
+        - Insecure consumer and IoT devices with default credentials can be recruited into botnets capable of disrupting critical internet services.
+        - Organisations that depended on a single DNS provider had no alternative resolution path during the attack.
+      unknowns:
+        - The cited official sources do not quantify the size or duration of the attack or the number of affected organisations.
+        - The cited official sources do not identify who launched the attack.
+      remediation: DHS announced it was developing strategic principles for securing the Internet of Things. US-CERT advised changing default passwords, patching devices and hardening networks against DDoS.
+    lessons:
+      - {lesson: "Avoid single points of failure in authoritative DNS, for example by using more than one provider.", kind: resilience_lesson, evidence_status: preliminary}
+      - {lesson: "Device manufacturers and owners should eliminate default passwords and keep devices patched so they cannot be recruited into botnets.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Shared infrastructure providers concentrate risk for many otherwise unrelated organisations.", kind: resilience_lesson, evidence_status: verified}
+    sources: [dhs-dyn-statement-2016, cisa-ta16-288a]
+    related:
+      - "ASSOCIATED_WITH threat:denial-of-service"
+      - "ASSOCIATED_WITH threat:third-party-service-outages"
+      - control:dns-security
+      - reliability:dependency-mapping
+      - guidance:concentration-risk
+      - component:domain-name-system
+      - service:dns-resolution-path
+    last_verified: 2026-12-20
+
+  - slug: equifax-breach-2017
+    name: Equifax data breach (2017)
+    category: Data breach
+    summary: Attackers exploited an unpatched vulnerability in a web application framework on Equifax's online dispute portal and extracted personal information of at least 145.5 million people over about 76 days before the breach was discovered, according to GAO.
+    date: "2017-07-29"
+    incident_category: Data breach
+    investigation_status: GAO report GAO-18-559 published August 2018
+    official_url: "https://www.gao.gov/products/gao-18-559"
+    details:
+      documented_facts:
+        - GAO reports that Equifax discovered the breach on 29 July 2017 and announced it publicly on 7 September 2017.
+        - According to GAO, the vulnerability involved the Apache Struts Web Framework and had been publicly identified by US-CERT in March 2017; the online dispute portal was running a vulnerable version.
+        - GAO reports that beginning on 13 May 2017 attackers accessed the portal and, using credentials found in a data repository, expanded access beyond the 3 portal databases to an additional 48 unrelated databases.
+        - GAO reports that the attackers ran approximately 9,000 queries and that the attack lasted about 76 days before discovery.
+        - GAO states the breach resulted in attackers accessing personal information of at least 145.5 million individuals.
+        - Equifax notified the FBI on 2 August 2017, according to GAO.
+      consequences: Exposure of personal information of a very large share of U.S. consumers, extensive notification and consumer support efforts, and significant regulatory and legal consequences.
+      findings:
+        - "Identification: the vulnerability notice was circulated to an out-of-date recipient list and a subsequent scan did not detect the vulnerable portal."
+        - "Detection: an expired digital certificate, which had expired about 10 months earlier, prevented a traffic inspection device from inspecting encrypted traffic."
+        - "Segmentation: databases were not isolated from each other, allowing access beyond those related to the portal."
+        - "Data governance: unencrypted credentials stored in a database allowed access to additional databases."
+        - A lack of restrictions on query frequency allowed far more queries than normal operations required.
+      unknowns:
+        - GAO states that it did not independently assess Equifax's remediation efforts.
+        - GAO describes the attackers as unidentified; the cited report does not attribute the breach.
+      remediation: According to GAO, Equifax reported implementing a new patch management process, new tools for continuous network monitoring, additional segmentation and traffic restrictions, a new security controls framework, an endpoint security tool and a new governance structure for reporting risk to its board.
+    lessons:
+      - {lesson: "Keep asset ownership and advisory distribution lists current so that patch notices reach the people responsible.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Monitor the health of security tools themselves, including certificate expiry on inspection devices.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Segment databases and remove stored plaintext credentials to limit how far an intrusion can spread.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Rate limits and anomaly detection on database queries can expose bulk data extraction.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [gao-18-559, gao]
+    related:
+      - "ASSOCIATED_WITH threat:data-breaches"
+      - "ASSOCIATED_WITH threat:unpatched-vulnerabilities"
+      - control:patch-management
+      - control:vulnerability-management
+      - control:network-segmentation
+      - control:secrets-management
+      - control:encryption-in-transit
+      - control:anomaly-detection
+      - component:relational-databases
+    last_verified: 2026-12-20

@@ -1,0 +1,601 @@
+table: workforce_roles
+# Core Information Technology occupations, keyed to the 2018 Standard Occupational Classification (SOC).
+# soc_title values were checked against the BLS SOC 2018 structure on 2026-12-20. NICE Framework work
+# role names and identifiers were checked against the NICE Framework Components v2.2.0 JSON published by
+# NIST. No wage or employment figures appear in prose; those come from BLS OEWS data loaded separately
+# with provenance. Mappings between SOC occupations and NICE work roles are editorial and approximate:
+# one occupation can perform several work roles and vice versa.
+sources:
+  - {slug: nice-components-v220, name: NICE Framework Components v2.2.0 (JSON), publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/csrc/media/Projects/cprt/documents/nice/v2-2-0_nf_components.json", license: U.S. Government work (public domain), access_method: bulk_download, notes: "Work role names and identifiers (for example DD-WRL-003) taken from this file on 2026-12-20."}
+items:
+  - slug: software-developers
+    name: Software developers
+    category: Software engineering
+    summary: Design, build and maintain applications, systems software and services, deciding how software should work and turning requirements into tested, deployable code.
+    soc_code: "15-1252"
+    soc_title: Software Developers
+    details:
+      what_they_do: Software developers analyze user needs, design software architectures and components, write and review code, and work with testers and operations teams to release and improve software. In the IT sector they build everything from operating systems and databases to cloud services and AI applications, and they increasingly own the security and reliability of what they ship.
+      core_skills:
+        - Programming in one or more general-purpose languages
+        - Data structures, algorithms and software design
+        - Version control and code review
+        - Automated testing and debugging
+        - Secure coding and threat modeling basics
+        - API design and integration
+      typical_tools:
+        - Integrated development environments and code editors
+        - Version control systems and code hosting platforms
+        - Build systems, package managers and CI/CD pipelines
+        - Static and dynamic application security testing tools
+        - Container and cloud development tooling
+      education_paths:
+        - Bachelor's degree in computer science, software engineering or a related field
+        - Associate degree or coding bootcamp combined with a portfolio of work
+        - Self-directed learning and open-source contributions
+      career_progression:
+        - Junior or associate developer
+        - Software developer or engineer
+        - Senior or staff engineer
+        - Principal engineer, software architect or engineering manager
+      related_frameworks:
+        - "NICE Framework work role: Secure Software Development (DD-WRL-003)"
+        - "NICE Framework work role: Secure Systems Development (DD-WRL-004)"
+        - NIST Secure Software Development Framework (SP 800-218)
+    sources: [bls-soc, bls-ooh, nist-nice, nice-components-v220]
+    related: ["segment:software-engineering", "component:version-control", "component:ci-cd-pipelines", "control:secure-software-development", "regulation:nist-sp-800-218", "service:software-delivery-pipeline", "course:it-workforce-pathways"]
+    last_verified: 2026-12-20
+
+  - slug: software-quality-assurance-analysts-and-testers
+    name: Software quality assurance analysts and testers
+    category: Software engineering
+    summary: Plan and run tests that find defects and confirm software meets requirements before and after release.
+    soc_code: "15-1253"
+    soc_title: Software Quality Assurance Analysts and Testers
+    details:
+      what_they_do: Quality assurance analysts and testers design test plans and cases, build automated test suites, run functional, performance and regression tests, record defects and work with developers to resolve them. Their work helps prevent faulty releases, which are a common cause of IT outages.
+      core_skills:
+        - Test planning and test case design
+        - Test automation scripting
+        - Defect tracking and root cause analysis
+        - Performance and load testing concepts
+        - Understanding of requirements and user workflows
+      typical_tools:
+        - Test automation frameworks
+        - Defect and issue tracking systems
+        - Performance and load testing tools
+        - CI/CD pipelines and test reporting dashboards
+      education_paths:
+        - Bachelor's degree in computer science or a related field
+        - Associate degree or certificate plus testing experience
+        - Transition from support or development roles
+      career_progression:
+        - QA analyst or tester
+        - Test automation engineer
+        - Senior QA engineer or software development engineer in test
+        - QA lead or quality engineering manager
+      related_frameworks:
+        - "NICE Framework work role: Systems Testing and Evaluation (DD-WRL-007)"
+        - "NICE Framework work role: Software Security Assessment (DD-WRL-005)"
+    sources: [bls-soc, bls-ooh, nice-components-v220]
+    related: ["segment:software-engineering", "threat:faulty-updates-and-change-failures", "reliability:staged-rollouts", "control:change-management-control", "component:ci-cd-pipelines"]
+    last_verified: 2026-12-20
+
+  - slug: web-developers
+    name: Web developers
+    category: Software engineering
+    summary: Create and maintain websites and web applications, handling the code that determines how a site works, performs and connects to back-end services.
+    soc_code: "15-1254"
+    soc_title: Web Developers
+    details:
+      what_they_do: Web developers build the front-end and back-end parts of websites and web applications, integrate APIs and content systems, optimize performance and keep sites secure and accessible. They work closely with designers and with operations teams that run hosting and content delivery.
+      core_skills:
+        - HTML, CSS and JavaScript or TypeScript
+        - Server-side programming and web frameworks
+        - Web security fundamentals (for example input validation and session handling)
+        - Web performance and accessibility
+        - Working with APIs and databases
+      typical_tools:
+        - Code editors and browser developer tools
+        - Front-end and back-end web frameworks
+        - Version control and deployment pipelines
+        - Content management systems
+        - Web application scanners
+      education_paths:
+        - Associate or bachelor's degree in web development, computer science or a related field
+        - Bootcamps and self-taught learning with a portfolio
+      career_progression:
+        - Junior web developer
+        - Web developer (front-end, back-end or full-stack)
+        - Senior web developer
+        - Lead developer or web architect
+      related_frameworks:
+        - "NICE Framework work role: Secure Software Development (DD-WRL-003)"
+        - OWASP application security guidance
+        - W3C Web Content Accessibility Guidelines
+    sources: [bls-soc, bls-ooh, nice-components-v220, owasp]
+    related: ["service:web-request-path", "component:application-programming-interfaces", "component:content-delivery-networks", "control:api-security", "org:w3c"]
+    last_verified: 2026-12-20
+
+  - slug: web-and-digital-interface-designers
+    name: Web and digital interface designers
+    category: Software engineering
+    summary: Design the look, layout and interaction of websites, applications and other digital interfaces so that they are usable and accessible.
+    soc_code: "15-1255"
+    soc_title: Web and Digital Interface Designers
+    details:
+      what_they_do: Web and digital interface designers research user needs, create wireframes, prototypes and visual designs, test usability and work with developers to implement interfaces. Good interface design also supports security, for example by making safe choices the easy default.
+      core_skills:
+        - User research and usability testing
+        - Interaction and visual design
+        - Prototyping
+        - Accessibility principles
+        - Collaboration with developers and product teams
+      typical_tools:
+        - Interface design and prototyping software
+        - Design systems and component libraries
+        - Usability testing and analytics tools
+      education_paths:
+        - Bachelor's degree in design, human-computer interaction or a related field
+        - Certificate programs with a design portfolio
+      career_progression:
+        - Junior designer
+        - UI, UX or interaction designer
+        - Senior or lead designer
+        - Design manager or design director
+      related_frameworks:
+        - W3C Web Content Accessibility Guidelines
+        - Usability and human-centered design methods
+    sources: [bls-soc, bls-ooh]
+    related: ["service:web-request-path", "segment:software-engineering", "technology:passkeys", "org:w3c"]
+    last_verified: 2026-12-20
+
+  - slug: computer-programmers
+    name: Computer programmers
+    category: Software engineering
+    summary: Write, modify and test code and scripts that make software and applications function, usually following designs created by developers and engineers.
+    soc_code: "15-1251"
+    soc_title: Computer Programmers
+    details:
+      what_they_do: Computer programmers translate software designs into working code, update and expand existing programs, test and fix errors and maintain legacy systems. Many work on long-lived enterprise systems where careful change control matters.
+      core_skills:
+        - Programming in languages used by the employer's systems
+        - Debugging and testing
+        - Reading and maintaining existing code
+        - Version control
+        - Secure coding basics
+      typical_tools:
+        - Code editors and integrated development environments
+        - Debuggers and profilers
+        - Version control systems
+        - Build and test automation
+      education_paths:
+        - Bachelor's degree in computer science or a related field
+        - Associate degree or certificate with programming experience
+      career_progression:
+        - Programmer
+        - Senior programmer
+        - Software developer or systems analyst
+        - Technical lead
+      related_frameworks:
+        - "NICE Framework work role: Secure Software Development (DD-WRL-003)"
+    sources: [bls-soc, bls-ooh, nice-components-v220]
+    related: ["segment:software-engineering", "component:version-control", "technology:memory-safe-languages", "control:secure-software-development"]
+    last_verified: 2026-12-20
+
+  - slug: information-security-analysts
+    name: Information security analysts
+    category: Cybersecurity
+    summary: Plan and carry out measures to protect an organization's networks, systems and data, monitor for threats and help respond to incidents.
+    soc_code: "15-1212"
+    soc_title: Information Security Analysts
+    details:
+      what_they_do: Information security analysts monitor systems for suspicious activity, investigate alerts, assess vulnerabilities, recommend and implement controls, and help prepare and run incident response. They also support policy, awareness training and compliance with frameworks and regulations.
+      core_skills:
+        - Network and operating system security fundamentals
+        - Log analysis and security monitoring
+        - Vulnerability assessment and prioritization
+        - Incident response procedures
+        - Identity and access management
+        - Risk assessment and communication
+      typical_tools:
+        - Security information and event management (SIEM) platforms
+        - Endpoint detection and response tools
+        - Vulnerability scanners
+        - Identity and access management systems
+        - Cloud security posture management tools
+      education_paths:
+        - Bachelor's degree in cybersecurity, computer science or a related field
+        - Transition from IT support, networking or systems administration with security training
+        - Industry certifications as a supplement to experience
+      career_progression:
+        - Security operations center analyst
+        - Information security analyst
+        - Senior analyst, incident responder or security engineer
+        - Security architect or security manager
+      related_frameworks:
+        - "NICE Framework work role: Defensive Cybersecurity (PD-WRL-001)"
+        - "NICE Framework work role: Incident Response (PD-WRL-003)"
+        - "NICE Framework work role: Vulnerability Analysis (PD-WRL-007)"
+        - NIST Cybersecurity Framework 2.0
+    sources: [bls-soc, bls-ooh, nist-nice, nice-components-v220]
+    related: ["facility:security-operations-center", "control:security-monitoring", "control:vulnerability-management", "control:incident-response-plan", "regulation:nist-csf-2", "course:incident-response-for-it"]
+    last_verified: 2026-12-20
+
+  - slug: computer-systems-analysts
+    name: Computer systems analysts
+    category: Systems and architecture
+    summary: Study an organization's current computer systems and procedures and design ways to make them more efficient and effective, bridging business needs and IT.
+    soc_code: "15-1211"
+    soc_title: Computer Systems Analysts
+    details:
+      what_they_do: Computer systems analysts gather requirements from business users, analyze costs and benefits of system changes, design solutions, oversee implementation and testing, and document how systems work. They often coordinate between vendors, developers and operations.
+      core_skills:
+        - Requirements analysis and documentation
+        - Process and data modeling
+        - Understanding of business operations
+        - Systems integration concepts
+        - Cost-benefit analysis
+      typical_tools:
+        - Modeling and diagramming tools
+        - Requirements and project tracking systems
+        - Database query tools
+        - Enterprise application platforms
+      education_paths:
+        - Bachelor's degree in computer or information science
+        - Business or domain degree combined with technical experience
+      career_progression:
+        - Junior systems analyst
+        - Systems analyst
+        - Senior analyst or IT business partner
+        - Solution architect or IT manager
+      related_frameworks:
+        - "NICE Framework work role: Systems Requirements Planning (DD-WRL-006)"
+        - TOGAF Standard (enterprise architecture method)
+    sources: [bls-soc, bls-ooh, nice-components-v220]
+    related: ["segment:enterprise-architecture", "component:business-capability-maps", "component:enterprise-integration", "regulation:togaf"]
+    last_verified: 2026-12-20
+
+  - slug: computer-and-information-research-scientists
+    name: Computer and information research scientists
+    category: Research
+    summary: Invent and design new approaches to computing technology and find new uses for existing technology, in areas such as algorithms, AI, systems and security.
+    soc_code: "15-1221"
+    soc_title: Computer and Information Research Scientists
+    details:
+      what_they_do: Computer and information research scientists explore fundamental computing problems, develop new algorithms, models and system designs, run experiments and publish findings. In the IT sector their work drives advances in AI, chip and system architecture, cryptography and distributed systems.
+      core_skills:
+        - Advanced mathematics and algorithms
+        - Experimental design and evaluation
+        - Programming for research prototypes
+        - Scientific writing and communication
+        - Deep expertise in a specialty area
+      typical_tools:
+        - High-performance and GPU computing environments
+        - Machine learning and scientific computing libraries
+        - Simulation and modeling software
+        - Research data management tools
+      education_paths:
+        - Master's degree in computer science or a related field
+        - Doctoral degree for many research positions
+      career_progression:
+        - Research assistant or engineer
+        - Research scientist
+        - Senior or principal research scientist
+        - Research director or professor
+      related_frameworks:
+        - "NICE Framework work role: Technology Research and Development (DD-WRL-008)"
+        - NIST AI Risk Management Framework
+    sources: [bls-soc, bls-ooh, nice-components-v220]
+    related: ["segment:ai-infrastructure", "technology:quantum-computing", "technology:post-quantum-cryptography", "technology:neuromorphic-computing", "component:ai-training-clusters"]
+    last_verified: 2026-12-20
+
+  - slug: computer-network-architects
+    name: Computer network architects
+    category: Networks and infrastructure
+    summary: Design and build data communication networks, including local and wide area networks, data center networks and cloud network connections.
+    soc_code: "15-1241"
+    soc_title: Computer Network Architects
+    details:
+      what_they_do: Computer network architects plan network layouts, choose hardware and software, design for capacity, redundancy and security, and oversee implementation. They decide how traffic is segmented, routed and protected across offices, data centers and cloud environments.
+      core_skills:
+        - Routing and switching design
+        - Network security architecture and segmentation
+        - Capacity planning and performance analysis
+        - Cloud networking
+        - Redundancy and failover design
+      typical_tools:
+        - Network design and simulation tools
+        - Routers, switches and firewalls
+        - Network monitoring and flow analysis platforms
+        - Software-defined networking controllers
+      education_paths:
+        - Bachelor's degree in computer science, information systems or engineering
+        - Progression from network administration with substantial experience
+      career_progression:
+        - Network administrator or engineer
+        - Senior network engineer
+        - Network architect
+        - Principal architect or infrastructure director
+      related_frameworks:
+        - "NICE Framework work role: Cybersecurity Architecture (DD-WRL-001)"
+        - "NICE Framework work role: Network Operations (IO-WRL-004)"
+        - NIST SP 800-207 Zero Trust Architecture
+    sources: [bls-soc, bls-ooh, nice-components-v220]
+    related: ["segment:digital-infrastructure", "component:network-switches-routers", "component:bgp-routing", "control:network-segmentation", "technology:software-defined-networking", "reliability:redundancy-and-failover"]
+    last_verified: 2026-12-20
+
+  - slug: network-and-computer-systems-administrators
+    name: Network and computer systems administrators
+    category: Networks and infrastructure
+    summary: Keep an organization's networks, servers and systems running day to day, including installation, configuration, patching, backups and troubleshooting.
+    soc_code: "15-1244"
+    soc_title: Network and Computer Systems Administrators
+    details:
+      what_they_do: Network and computer systems administrators install and configure hardware and software, manage user accounts and permissions, apply updates, monitor performance, maintain backups and restore service when problems occur. They are often first to see operational and security issues.
+      core_skills:
+        - Operating system and server administration
+        - Networking fundamentals
+        - Scripting and automation
+        - Backup and recovery procedures
+        - Patch and configuration management
+        - Troubleshooting
+      typical_tools:
+        - Directory and identity services
+        - Configuration management and infrastructure-as-code tools
+        - Monitoring and alerting systems
+        - Backup and replication software
+        - Virtualization and cloud management consoles
+      education_paths:
+        - Bachelor's degree in computer or information science
+        - Associate degree or certificate plus hands-on experience
+        - Vendor and industry certifications as supplements
+      career_progression:
+        - IT support or junior administrator
+        - Systems or network administrator
+        - Senior administrator or site reliability engineer
+        - Infrastructure architect or IT operations manager
+      related_frameworks:
+        - "NICE Framework work role: Systems Administration (IO-WRL-005)"
+        - "NICE Framework work role: Network Operations (IO-WRL-004)"
+    sources: [bls-soc, bls-ooh, nice-components-v220]
+    related: ["control:patch-management", "control:secure-configuration", "control:immutable-backups", "component:infrastructure-as-code", "reliability:runbooks-and-automation", "facility:network-operations-center"]
+    last_verified: 2026-12-20
+
+  - slug: database-administrators
+    name: Database administrators
+    category: Data
+    summary: Operate and protect databases, making sure data is available, performant, backed up and accessible only to authorized users.
+    soc_code: "15-1242"
+    soc_title: Database Administrators
+    details:
+      what_they_do: Database administrators install and upgrade database software, tune performance, manage access, plan and test backups and replication, and recover data after failures. They work with security teams on encryption, auditing and data protection requirements.
+      core_skills:
+        - Database installation, configuration and tuning
+        - SQL and query optimization
+        - Backup, replication and recovery
+        - Access control and auditing
+        - Scripting and automation
+      typical_tools:
+        - Relational and NoSQL database management systems
+        - Database monitoring and performance tools
+        - Backup and replication tools
+        - Managed cloud database services
+      education_paths:
+        - Bachelor's degree in computer or information science
+        - Progression from development or systems administration with database experience
+      career_progression:
+        - Junior database administrator
+        - Database administrator
+        - Senior DBA or database reliability engineer
+        - Database architect or data platform manager
+      related_frameworks:
+        - "NICE Framework work role: Database Administration (IO-WRL-002)"
+    sources: [bls-soc, bls-ooh, nice-components-v220]
+    related: ["segment:databases", "component:relational-databases", "component:backup-and-replication", "component:database-encryption", "control:backup-restore-testing", "course:databases-and-data-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: database-architects
+    name: Database architects
+    category: Data
+    summary: Design databases and data platforms, deciding how data is structured, stored, integrated and governed to meet business and technical needs.
+    soc_code: "15-1243"
+    soc_title: Database Architects
+    details:
+      what_they_do: Database architects design data models, choose database technologies, plan data warehouses and lakes, define integration and retention approaches, and set standards that database administrators and developers follow. They balance performance, cost, resilience and security in data design.
+      core_skills:
+        - Data modeling and schema design
+        - Knowledge of relational, NoSQL and analytical data stores
+        - Data integration and pipeline design
+        - Data governance and classification
+        - Resilience and replication design
+      typical_tools:
+        - Data modeling tools
+        - Database and data warehouse platforms
+        - Data integration and stream processing tools
+        - Data catalogs
+      education_paths:
+        - Bachelor's degree in computer science or information systems
+        - Progression from database administration or data engineering
+      career_progression:
+        - Database administrator or data engineer
+        - Database architect
+        - Senior or principal data architect
+        - Chief data architect or data platform leader
+      related_frameworks:
+        - "NICE Framework work role: Database Administration (IO-WRL-002)"
+        - "NICE Framework work role: Enterprise Architecture (DD-WRL-002)"
+    sources: [bls-soc, bls-ooh, nice-components-v220]
+    related: ["segment:databases", "component:data-warehouses", "component:data-lakes", "service:data-platform-pipeline", "control:data-classification"]
+    last_verified: 2026-12-20
+
+  - slug: computer-network-support-specialists
+    name: Computer network support specialists
+    category: Support
+    summary: Analyze, test, troubleshoot and evaluate existing network systems so that local and wide area networks and Internet connectivity keep working.
+    soc_code: "15-1231"
+    soc_title: Computer Network Support Specialists
+    details:
+      what_they_do: Computer network support specialists monitor network performance, diagnose connectivity problems, perform routine maintenance and testing, and escalate complex issues. Many work in network operations centers or as part of managed service providers.
+      core_skills:
+        - Network troubleshooting
+        - Understanding of TCP/IP, DNS and routing basics
+        - Use of monitoring tools
+        - Documentation and ticket handling
+        - Customer communication
+      typical_tools:
+        - Network monitoring systems
+        - Packet capture and diagnostic utilities
+        - Ticketing and IT service management platforms
+      education_paths:
+        - Associate degree or certificate in networking
+        - Bachelor's degree for some roles
+        - Vendor networking certifications
+      career_progression:
+        - Network support technician
+        - Network support specialist
+        - Network administrator or engineer
+        - Network operations lead
+      related_frameworks:
+        - "NICE Framework work role: Network Operations (IO-WRL-004)"
+        - "NICE Framework work role: Technical Support (IO-WRL-007)"
+    sources: [bls-soc, bls-ooh, nice-components-v220]
+    related: ["facility:network-operations-center", "service:dns-resolution-path", "component:domain-name-system", "component:it-service-management", "course:how-the-internet-works"]
+    last_verified: 2026-12-20
+
+  - slug: computer-user-support-specialists
+    name: Computer user support specialists
+    category: Support
+    summary: Help people use computers, software and devices, answering questions, resolving problems and guiding users through fixes.
+    soc_code: "15-1232"
+    soc_title: Computer User Support Specialists
+    details:
+      what_they_do: Computer user support specialists respond to help desk requests, set up equipment and accounts, troubleshoot software and hardware issues, and document solutions. They are often the first to notice phishing attempts or unusual account activity reported by users.
+      core_skills:
+        - Troubleshooting common hardware and software problems
+        - Customer service and clear communication
+        - Account and access administration basics
+        - Recognizing and escalating security issues
+        - Documentation
+      typical_tools:
+        - Ticketing and IT service management platforms
+        - Remote support tools
+        - Device management systems
+        - Knowledge bases
+      education_paths:
+        - Postsecondary certificate or associate degree
+        - Some positions accept a high school diploma with relevant experience
+        - Entry-level industry certifications
+      career_progression:
+        - Help desk technician
+        - User support specialist
+        - Systems or network administrator
+        - IT support manager or security analyst
+      related_frameworks:
+        - "NICE Framework work role: Technical Support (IO-WRL-007)"
+    sources: [bls-soc, bls-ooh, nice-components-v220]
+    related: ["component:it-service-management", "threat:phishing-and-social-engineering", "control:security-awareness-training", "course:it-workforce-pathways"]
+    last_verified: 2026-12-20
+
+  - slug: computer-and-information-systems-managers
+    name: Computer and information systems managers
+    category: Management
+    summary: Plan, coordinate and direct an organization's computer-related activities, setting IT goals and overseeing the teams and vendors that deliver them.
+    soc_code: "11-3021"
+    soc_title: Computer and Information Systems Managers
+    details:
+      what_they_do: Computer and information systems managers, including IT directors, chief information officers and chief information security officers, set technology strategy, manage budgets and staff, select vendors, oversee risk and security programs and report to executives and boards.
+      core_skills:
+        - IT strategy and planning
+        - Risk management and governance
+        - Budgeting and vendor management
+        - Leadership and communication
+        - Understanding of security and compliance obligations
+      typical_tools:
+        - Portfolio and project management systems
+        - Governance, risk and compliance platforms
+        - IT service management and reporting dashboards
+      education_paths:
+        - Bachelor's degree in computer or information science plus significant experience
+        - Graduate degree in business or technology management for some roles
+      career_progression:
+        - IT team lead or project manager
+        - IT manager
+        - Director of IT, engineering or security
+        - Chief information officer, chief technology officer or chief information security officer
+      related_frameworks:
+        - "NICE Framework work role: Executive Cybersecurity Leadership (OG-WRL-007)"
+        - "NICE Framework work role: Technology Portfolio Management (OG-WRL-015)"
+        - NIST Cybersecurity Framework 2.0 (Govern function)
+    sources: [bls-soc, bls-ooh, nice-components-v220]
+    related: ["control:executive-accountability", "control:cyber-risk-management", "control:third-party-risk-management", "regulation:nist-csf-2", "regulation:sec-cyber-disclosure-rule", "guidance:concentration-risk"]
+    last_verified: 2026-12-20
+
+  - slug: computer-hardware-engineers
+    name: Computer hardware engineers
+    category: Hardware and semiconductors
+    summary: Research, design, develop and test computer systems and components such as processors, circuit boards, memory devices and networking hardware.
+    soc_code: "17-2061"
+    soc_title: Computer Hardware Engineers
+    details:
+      what_they_do: Computer hardware engineers design hardware components and systems, create and test prototypes, work with manufacturers on production, and update designs for new software and standards. Their work increasingly includes hardware security features such as roots of trust and secure firmware update.
+      core_skills:
+        - Digital logic and computer architecture
+        - Circuit and board design
+        - Hardware verification and testing
+        - Firmware and low-level software interaction
+        - Hardware security concepts
+      typical_tools:
+        - Electronic design automation software
+        - Hardware description languages and simulators
+        - Test and measurement equipment
+        - Prototyping boards and lab instruments
+      education_paths:
+        - Bachelor's degree in computer engineering or electrical engineering
+        - Master's degree for some design and research roles
+      career_progression:
+        - Associate hardware engineer
+        - Hardware engineer
+        - Senior or staff hardware engineer
+        - Principal engineer, chip architect or engineering manager
+      related_frameworks:
+        - "NICE Framework work role: Secure Systems Development (DD-WRL-004)"
+        - IEEE and JEDEC hardware standards
+    sources: [bls-soc, bls-ooh, nice-components-v220]
+    related: ["segment:hardware", "segment:semiconductors", "component:processors-cpus", "component:electronic-design-automation", "component:trusted-platform-modules", "threat:firmware-and-hardware-threats", "org:ieee", "org:jedec"]
+    last_verified: 2026-12-20
+
+  - slug: data-scientists
+    name: Data scientists
+    category: Data
+    summary: Use analytical, statistical and machine learning techniques to find patterns in data and build models that support decisions and products.
+    soc_code: "15-2051"
+    soc_title: Data Scientists
+    details:
+      what_they_do: Data scientists collect and clean data, explore it, build and evaluate statistical and machine learning models, and communicate results. In the IT sector they develop AI features, forecast capacity and demand, and build detection models for fraud and security anomalies.
+      core_skills:
+        - Statistics and probability
+        - Programming for data analysis
+        - Machine learning methods and evaluation
+        - Data wrangling and SQL
+        - Communicating results to non-specialists
+        - Awareness of bias, privacy and model risk
+      typical_tools:
+        - Notebook environments and statistical languages
+        - Machine learning libraries and ML pipeline platforms
+        - Data warehouses and query engines
+        - Visualization tools
+      education_paths:
+        - Bachelor's degree in mathematics, statistics, computer science or a related field
+        - Master's or doctoral degree for many roles
+      career_progression:
+        - Data analyst or junior data scientist
+        - Data scientist
+        - Senior data scientist or machine learning engineer
+        - Principal data scientist or head of data science
+      related_frameworks:
+        - "NICE Framework work role: Data Analysis (IO-WRL-001)"
+        - NIST AI Risk Management Framework
+    sources: [bls-soc, bls-ooh, nice-components-v220, nist-ai-rmf]
+    related: ["segment:ai-infrastructure", "component:ml-pipelines", "component:data-lakes", "control:anomaly-detection", "regulation:nist-ai-rmf", "course:ai-infrastructure-fundamentals"]
+    last_verified: 2026-12-20

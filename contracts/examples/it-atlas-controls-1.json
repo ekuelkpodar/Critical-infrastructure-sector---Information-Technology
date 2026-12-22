@@ -1,0 +1,382 @@
+{
+ "schema_version": "1",
+ "id": "it-atlas-controls-1",
+ "name": "Information Technology Intelligence Atlas defensive control library",
+ "version": "1.0.0",
+ "publisher": "Applied Insight",
+ "source": {
+  "title": "IT Intelligence Atlas - Cyber Defense Center control library",
+  "url": "https://github.com/ekuelkpodar/Critical-infrastructure-sector---Information-Technology",
+  "published": "2026-12-20",
+  "retrieved": "2026-12-20",
+  "notes": "Educational control library grouped by NIST CSF 2.0 function. The grouping is editorial, not an official NIST mapping. Control ids are assigned in library order and are stable within version 1."
+ },
+ "controls": [
+  {
+   "id": "ITA-GV",
+   "title": "Govern",
+   "kind": "function"
+  },
+  {
+   "id": "ITA-ID",
+   "title": "Identify",
+   "kind": "function"
+  },
+  {
+   "id": "ITA-PR",
+   "title": "Protect",
+   "kind": "function"
+  },
+  {
+   "id": "ITA-DE",
+   "title": "Detect",
+   "kind": "function"
+  },
+  {
+   "id": "ITA-RS",
+   "title": "Respond",
+   "kind": "function"
+  },
+  {
+   "id": "ITA-RC",
+   "title": "Recover",
+   "kind": "function"
+  },
+  {
+   "id": "ITA-GV-01",
+   "title": "Cyber risk management programme",
+   "kind": "requirement",
+   "parent": "ITA-GV",
+   "family": "Governance"
+  },
+  {
+   "id": "ITA-GV-02",
+   "title": "Executive accountability",
+   "kind": "requirement",
+   "parent": "ITA-GV",
+   "family": "Governance"
+  },
+  {
+   "id": "ITA-GV-03",
+   "title": "Security policies",
+   "kind": "requirement",
+   "parent": "ITA-GV",
+   "family": "Governance"
+  },
+  {
+   "id": "ITA-GV-04",
+   "title": "Cybersecurity supply chain risk management",
+   "kind": "requirement",
+   "parent": "ITA-GV",
+   "family": "Governance"
+  },
+  {
+   "id": "ITA-GV-05",
+   "title": "Roles and responsibilities",
+   "kind": "requirement",
+   "parent": "ITA-GV",
+   "family": "Governance"
+  },
+  {
+   "id": "ITA-GV-06",
+   "title": "Third-party risk management",
+   "kind": "requirement",
+   "parent": "ITA-GV",
+   "family": "Governance"
+  },
+  {
+   "id": "ITA-ID-01",
+   "title": "Asset inventory",
+   "kind": "requirement",
+   "parent": "ITA-ID",
+   "family": "Asset management"
+  },
+  {
+   "id": "ITA-ID-02",
+   "title": "Software inventory and SBOMs",
+   "kind": "requirement",
+   "parent": "ITA-ID",
+   "family": "Asset management"
+  },
+  {
+   "id": "ITA-ID-03",
+   "title": "Data classification",
+   "kind": "requirement",
+   "parent": "ITA-ID",
+   "family": "Asset management"
+  },
+  {
+   "id": "ITA-ID-04",
+   "title": "Vulnerability management",
+   "kind": "requirement",
+   "parent": "ITA-ID",
+   "family": "Vulnerability management"
+  },
+  {
+   "id": "ITA-ID-05",
+   "title": "Risk assessment",
+   "kind": "requirement",
+   "parent": "ITA-ID",
+   "family": "Risk management"
+  },
+  {
+   "id": "ITA-ID-06",
+   "title": "Threat intelligence",
+   "kind": "requirement",
+   "parent": "ITA-ID",
+   "family": "Risk management"
+  },
+  {
+   "id": "ITA-PR-01",
+   "title": "Multifactor authentication",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Identity and access"
+  },
+  {
+   "id": "ITA-PR-02",
+   "title": "Privileged access management",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Identity and access"
+  },
+  {
+   "id": "ITA-PR-03",
+   "title": "Least privilege",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Identity and access"
+  },
+  {
+   "id": "ITA-PR-04",
+   "title": "Zero trust access",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Identity and access"
+  },
+  {
+   "id": "ITA-PR-05",
+   "title": "Network segmentation",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Network protection"
+  },
+  {
+   "id": "ITA-PR-06",
+   "title": "Secure configuration",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Platform security"
+  },
+  {
+   "id": "ITA-PR-07",
+   "title": "Patch management",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Platform security"
+  },
+  {
+   "id": "ITA-PR-08",
+   "title": "Encryption at rest",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Data protection"
+  },
+  {
+   "id": "ITA-PR-09",
+   "title": "Encryption in transit",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Data protection"
+  },
+  {
+   "id": "ITA-PR-10",
+   "title": "Cryptographic key management",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Data protection"
+  },
+  {
+   "id": "ITA-PR-11",
+   "title": "Secure software development",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Application security"
+  },
+  {
+   "id": "ITA-PR-12",
+   "title": "Code and artifact signing",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Application security"
+  },
+  {
+   "id": "ITA-PR-13",
+   "title": "Dependency management",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Application security"
+  },
+  {
+   "id": "ITA-PR-14",
+   "title": "Secrets management",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Identity and access"
+  },
+  {
+   "id": "ITA-PR-15",
+   "title": "Email security",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Email and web protection"
+  },
+  {
+   "id": "ITA-PR-16",
+   "title": "Endpoint protection",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Platform security"
+  },
+  {
+   "id": "ITA-PR-17",
+   "title": "Cloud security posture management",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Cloud security"
+  },
+  {
+   "id": "ITA-PR-18",
+   "title": "Immutable and offline backups",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Data protection"
+  },
+  {
+   "id": "ITA-PR-19",
+   "title": "Security awareness training",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Awareness and training"
+  },
+  {
+   "id": "ITA-PR-20",
+   "title": "API security",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Application security"
+  },
+  {
+   "id": "ITA-PR-21",
+   "title": "DNS security",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Network protection"
+  },
+  {
+   "id": "ITA-PR-22",
+   "title": "Routing security",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Network protection"
+  },
+  {
+   "id": "ITA-PR-23",
+   "title": "Change management",
+   "kind": "requirement",
+   "parent": "ITA-PR",
+   "family": "Platform security"
+  },
+  {
+   "id": "ITA-DE-01",
+   "title": "Centralised logging",
+   "kind": "requirement",
+   "parent": "ITA-DE",
+   "family": "Logging and monitoring"
+  },
+  {
+   "id": "ITA-DE-02",
+   "title": "Security monitoring",
+   "kind": "requirement",
+   "parent": "ITA-DE",
+   "family": "Logging and monitoring"
+  },
+  {
+   "id": "ITA-DE-03",
+   "title": "Endpoint detection and response",
+   "kind": "requirement",
+   "parent": "ITA-DE",
+   "family": "Logging and monitoring"
+  },
+  {
+   "id": "ITA-DE-04",
+   "title": "Anomaly detection",
+   "kind": "requirement",
+   "parent": "ITA-DE",
+   "family": "Logging and monitoring"
+  },
+  {
+   "id": "ITA-DE-05",
+   "title": "Vulnerability disclosure programme",
+   "kind": "requirement",
+   "parent": "ITA-DE",
+   "family": "Vulnerability management"
+  },
+  {
+   "id": "ITA-RS-01",
+   "title": "Incident response plan",
+   "kind": "requirement",
+   "parent": "ITA-RS",
+   "family": "Incident response"
+  },
+  {
+   "id": "ITA-RS-02",
+   "title": "Incident communications",
+   "kind": "requirement",
+   "parent": "ITA-RS",
+   "family": "Incident response"
+  },
+  {
+   "id": "ITA-RS-03",
+   "title": "Forensic readiness",
+   "kind": "requirement",
+   "parent": "ITA-RS",
+   "family": "Incident response"
+  },
+  {
+   "id": "ITA-RS-04",
+   "title": "Incident reporting",
+   "kind": "requirement",
+   "parent": "ITA-RS",
+   "family": "Incident response"
+  },
+  {
+   "id": "ITA-RC-01",
+   "title": "Disaster recovery",
+   "kind": "requirement",
+   "parent": "ITA-RC",
+   "family": "Recovery"
+  },
+  {
+   "id": "ITA-RC-02",
+   "title": "Backup restore testing",
+   "kind": "requirement",
+   "parent": "ITA-RC",
+   "family": "Recovery"
+  },
+  {
+   "id": "ITA-RC-03",
+   "title": "Resilience testing",
+   "kind": "requirement",
+   "parent": "ITA-RC",
+   "family": "Recovery"
+  },
+  {
+   "id": "ITA-RC-04",
+   "title": "Post-incident review",
+   "kind": "requirement",
+   "parent": "ITA-RC",
+   "family": "Recovery"
+  }
+ ]
+}

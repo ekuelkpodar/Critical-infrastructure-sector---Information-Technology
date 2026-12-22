@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://applied-insight.example/contracts/ci-platform/graph.v1.schema.json",
+  "title": "Knowledge graph records, v1",
+  "description": "Records are nodes or edges. Node keys are `<prefix>:<slug>`; sector nodes use `sector:<cisa-slug>` so graphs from different sector atlases join on shared sector, industry (NAICS) and regulation keys. Every edge carries provenance.",
+  "type": "object",
+  "oneOf": [
+    {"additionalProperties": false, "required": ["kind", "key", "type", "label"],
+     "properties": {"kind": {"const": "node"}, "key": {"type": "string", "pattern": "^[a-z][a-z0-9-]*:[A-Za-z0-9._-]+$"}, "type": {"type": "string"}, "label": {"type": "string"}, "summary": {"type": ["string", "null"]}, "route": {"type": ["string", "null"]}}},
+    {"additionalProperties": false, "required": ["kind", "source", "target", "rel", "confidence", "verification_status"],
+     "properties": {"kind": {"const": "edge"}, "source": {"type": "string"}, "target": {"type": "string"}, "rel": {"type": "string", "pattern": "^[A-Z_]+$"}, "confidence": {"enum": ["high", "medium", "low"]}, "verification_status": {"type": "string"}, "source_identifier": {"type": ["string", "null"]}, "citation_url": {"type": ["string", "null"]}, "evidence": {"type": ["string", "null"]}}}
+  ]
+}

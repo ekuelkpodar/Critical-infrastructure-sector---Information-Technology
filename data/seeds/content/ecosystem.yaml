@@ -1,0 +1,236 @@
+# Ecosystem categories for the Information Technology Sector (Sector 13).
+# Crosswalk codes and titles checked on 2026-12-20 against the official "2-6 digit 2022 Codes" file
+# published at https://www.census.gov/naics/ .
+# A crosswalk entry means "businesses doing this activity are often classified here". NAICS classifies
+# each establishment by its primary activity, so one category can span several codes, one code can
+# serve several categories, and many listed industries also serve customers outside the IT sector.
+# Statistics for crosswalk industries must therefore never be added together as an "IT total".
+table: industry_categories
+items:
+  - slug: semiconductor-design
+    name: Semiconductor design
+    category: Semiconductors
+    summary: Organisations that architect and design chips, develop design software and license reusable circuit blocks, often without owning a fabrication plant.
+    details:
+      role: Designers turn product requirements into chip layouts that a fab can manufacture. They depend on electronic design automation tools, licensed IP cores and close collaboration with foundries, and they determine much of a chip's performance and security features.
+      examples: [Design-only ("fabless") chip companies, Design teams inside integrated device manufacturers, Electronic design automation software publishers, Semiconductor IP licensors, Design services and verification firms, University and government research groups]
+      relationship_to_core_naics: Design-only firms may be classified in semiconductor manufacturing (334413), engineering services (541330) or research and development (541715) depending on how the statistical agencies treat their activity; design software publishers fall in 513210 and IP licensing can fall in 533110. Statistics for these industries also include non-chip activity.
+    crosswalk:
+      - {system: NAICS2022, code: "334413", title: Semiconductor and Related Device Manufacturing, note: Integrated device makers and some design-led chip firms.}
+      - {system: NAICS2022, code: "541330", title: Engineering Services, note: Contract chip design and verification services; mostly non-semiconductor engineering.}
+      - {system: NAICS2022, code: "541715", title: "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)", note: Chip research and early-stage design; covers many other fields.}
+      - {system: NAICS2022, code: "513210", title: Software Publishers, note: Electronic design automation software publishers.}
+      - {system: NAICS2022, code: "533110", title: Lessors of Nonfinancial Intangible Assets (except Copyrighted Works), note: Licensing of patents and IP such as processor architectures; not chip-specific.}
+    sources: [census-naics, semi, nist-chips]
+    related: ["segment:semiconductors", "component:electronic-design-automation", "component:semiconductor-ip-cores", "component:logic-chips", "category:semiconductor-fabrication", "category:ai-platform-providers", "RELATED_TO industry:334413", "role:computer-hardware-engineers", "course:semiconductors-101"]
+    last_verified: 2026-12-20
+
+  - slug: semiconductor-fabrication
+    name: Semiconductor fabrication
+    category: Semiconductors
+    summary: Wafer fabs, foundries, and assembly, packaging and test operations that physically manufacture chips, together with the equipment makers that supply them.
+    details:
+      role: Fabrication turns designs into working devices through hundreds of precise processing steps on silicon wafers, followed by packaging and test. It is extremely capital-intensive and depends on specialised tools, materials, utilities and a highly skilled workforce.
+      examples: [Foundries that manufacture chips for other companies, Integrated device manufacturers, Memory manufacturers, Outsourced semiconductor assembly and test providers, Semiconductor equipment makers, Wafer and materials suppliers]
+      relationship_to_core_naics: Device fabrication, packaging and test are classified mainly in 334413 within 3344. Fabrication tools are classified separately in Semiconductor Machinery Manufacturing (333242), and many materials suppliers fall in chemical or mining industries outside the IT sector's core codes.
+    crosswalk:
+      - {system: NAICS2022, code: "334413", title: Semiconductor and Related Device Manufacturing, note: Primary classification for wafer fabs and many assembly and test operations.}
+      - {system: NAICS2022, code: "333242", title: Semiconductor Machinery Manufacturing, note: Lithography, deposition, etch and other fab equipment makers.}
+      - {system: NAICS2022, code: "334419", title: Other Electronic Component Manufacturing, note: Some related electronic components; mostly non-semiconductor products.}
+    sources: [census-naics, semi, nist-chips]
+    related: ["segment:semiconductors", "facility:semiconductor-fab", "facility:assembly-and-test-facility", "component:wafer-fabrication", "component:photolithography", "component:advanced-packaging", "category:semiconductor-design", "category:electronics-manufacturing", "material:silicon-wafers", "material:specialty-chemicals-and-photoresists", "BELONGS_TO industry:334413", "REGULATED_BY regulation:chips-and-science-act", "org:semi"]
+    last_verified: 2026-12-20
+
+  - slug: electronics-manufacturing
+    name: Electronics manufacturing
+    category: Hardware
+    summary: Makers of printed circuit boards and contract manufacturers that assemble components into boards, modules and finished electronic products.
+    details:
+      role: Electronics manufacturers sit between chip makers and branded system makers. They produce bare boards, load components onto them and often build complete products to customers' designs, providing scale, testing and logistics.
+      examples: [Bare printed circuit board manufacturers, Electronics manufacturing services providers, Original design manufacturers, Component makers for connectors and passive parts, Cable and module assemblers]
+      relationship_to_core_naics: Boards and assemblies are classified in 334412 and 334418, and other components in 3344. Contract manufacturers that build complete computers may instead be classified with computer manufacturing in 3341.
+    crosswalk:
+      - {system: NAICS2022, code: "334412", title: Bare Printed Circuit Board Manufacturing, note: Unloaded circuit boards.}
+      - {system: NAICS2022, code: "334418", title: Printed Circuit Assembly (Electronic Assembly) Manufacturing, note: Loaded boards and electronics manufacturing services.}
+      - {system: NAICS2022, code: "334417", title: Electronic Connector Manufacturing, note: Connectors used in IT and many other products.}
+      - {system: NAICS2022, code: "334419", title: Other Electronic Component Manufacturing, note: Miscellaneous components; mostly sold beyond the IT sector.}
+    sources: [census-naics, cisa-it-sector]
+    related: ["segment:hardware", "facility:electronics-assembly-plant", "category:computer-hardware-makers", "category:semiconductor-fabrication", "BELONGS_TO industry:3344", "RELATED_TO industry:334412", "RELATED_TO industry:334418", "material:copper", "material:tantalum", "guidance:hardware-chain-of-custody"]
+    last_verified: 2026-12-20
+
+  - slug: computer-hardware-makers
+    name: Computer hardware makers
+    category: Hardware
+    summary: Companies that design and build servers, storage systems, personal computers, peripherals and networking equipment.
+    details:
+      role: Hardware makers integrate chips, boards and firmware into complete systems, test and certify them, and provide firmware updates, spare parts and support throughout the equipment's life.
+      examples: [Server and storage system makers, Personal computer makers, Networking equipment makers, Peripheral and terminal makers, Firmware and baseboard management developers, Original design manufacturers for large data centre operators]
+      relationship_to_core_naics: Computers and peripherals are classified in 3341 (334111, 334112, 334118); routers, switches and other networking equipment are classified in Communications Equipment Manufacturing (3342), mainly 334210 and 334220.
+    crosswalk:
+      - {system: NAICS2022, code: "334111", title: Electronic Computer Manufacturing, note: Servers, personal computers and other computers.}
+      - {system: NAICS2022, code: "334112", title: Computer Storage Device Manufacturing, note: Drives and storage systems.}
+      - {system: NAICS2022, code: "334118", title: Computer Terminal and Other Computer Peripheral Equipment Manufacturing, note: Terminals, printers, displays and other peripherals.}
+      - {system: NAICS2022, code: "334210", title: Telephone Apparatus Manufacturing, note: Includes data networking equipment such as routers and switches.}
+      - {system: NAICS2022, code: "334220", title: Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing, note: Wireless networking equipment; shared with the Communications Sector.}
+    sources: [census-naics, cisa-it-sector]
+    related: ["segment:hardware", "BELONGS_TO industry:3341", "RELATED_TO industry:3342", "component:servers", "component:storage-devices", "component:network-switches-routers", "component:firmware-uefi", "category:electronics-manufacturing", "category:technology-distribution", "threat:firmware-and-hardware-threats", "role:computer-hardware-engineers"]
+    last_verified: 2026-12-20
+
+  - slug: software-publishers
+    name: Software publishers
+    category: Software
+    summary: Organisations that develop and distribute packaged, downloadable or subscription software, from operating systems and databases to business and security applications.
+    details:
+      role: Software publishers create and maintain products used by many customers. They are responsible for secure development, vulnerability handling and safe update delivery, which makes them a key link in the software supply chain.
+      examples: [Operating system publishers, Enterprise application publishers, Database software publishers, Developer tool publishers, Security software publishers, Software-as-a-service companies]
+      relationship_to_core_naics: Software publishers are classified in 513210 (within 5132). Software made to order for a single client belongs in custom programming (541511), and companies whose main activity is running cloud infrastructure may be classified in 518210.
+    crosswalk:
+      - {system: NAICS2022, code: "513210", title: Software Publishers, note: Primary classification, including software offered as a subscription service.}
+      - {system: NAICS2022, code: "423430", title: Computer and Computer Peripheral Equipment and Software Merchant Wholesalers, note: Distribution of software products; not publishing.}
+    sources: [census-naics, cisa-secure-by-design]
+    related: ["segment:software-engineering", "segment:databases", "BELONGS_TO industry:5132", "BELONGS_TO industry:513210", "component:software-as-a-service", "component:software-bill-of-materials", "category:open-source-communities", "category:cybersecurity-providers", "GUIDED_BY regulation:cisa-secure-by-design", "GUIDED_BY regulation:nist-sp-800-218", "threat:software-supply-chain-compromise", "threat:faulty-updates-and-change-failures", "role:software-developers"]
+    last_verified: 2026-12-20
+
+  - slug: cloud-and-hosting-providers
+    name: Cloud and hosting providers
+    category: Computing services
+    summary: Providers of infrastructure, platform and hosting services that let customers run applications and store data on shared computing resources.
+    details:
+      role: Cloud and hosting providers operate the computing infrastructure that many organisations and other sectors now depend on, offering elastic capacity, managed services and global reach under a shared responsibility model.
+      examples: [Large-scale public cloud providers, Regional and specialised cloud providers, Web and application hosting companies, Managed platform providers, Sovereign and government cloud offerings, GPU and AI compute providers]
+      relationship_to_core_naics: Cloud computing, hosting and data processing services are classified in 518210. Providers whose main product is a software application delivered online may be classified as software publishers (513210) instead.
+    crosswalk:
+      - {system: NAICS2022, code: "518210", title: "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services", note: Primary classification for cloud and hosting providers.}
+      - {system: NAICS2022, code: "513210", title: Software Publishers, note: Software-as-a-service providers are often classified here.}
+    sources: [census-naics, nist-sp-800-145, fedramp]
+    related: ["segment:cloud-computing", "BELONGS_TO industry:518", "BELONGS_TO industry:518210", "component:infrastructure-as-a-service", "component:platform-as-a-service", "ontology:cloud-provider", "category:data-center-operators", "category:ai-platform-providers", "facility:hyperscale-data-center", "REGULATED_BY regulation:fedramp", "guidance:concentration-risk", "threat:third-party-service-outages"]
+    last_verified: 2026-12-20
+
+  - slug: data-center-operators
+    name: Data centre operators
+    category: Facilities
+    summary: Organisations that build and run the buildings that house servers, storage and network equipment, supplying power, cooling, connectivity and physical security.
+    details:
+      role: Data centre operators provide the physical environment that computing depends on. Some run facilities for their own services, while colocation operators lease space, power and interconnection to many tenants.
+      examples: [Hyperscale operators running their own facilities, Colocation and interconnection providers, Enterprise in-house data centres, Edge data centre operators, Facilities management contractors, Data centre design and construction firms]
+      relationship_to_core_naics: Colocation and hosting are generally classified in 518210, outsourced operation of a client's facilities in 541513, and leasing of buildings without services may fall in real estate (531120). Enterprise data centres are counted with their parent organisation's industry.
+    crosswalk:
+      - {system: NAICS2022, code: "518210", title: "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services", note: Colocation and hosting facilities.}
+      - {system: NAICS2022, code: "541513", title: Computer Facilities Management Services, note: Operating data centres on behalf of clients.}
+      - {system: NAICS2022, code: "531120", title: Lessors of Nonresidential Buildings (except Miniwarehouses), note: Building leasing without IT services; mostly non-IT property.}
+    sources: [census-naics, uptime-institute, doe-data-centers]
+    related: ["segment:cloud-computing", "segment:ai-infrastructure", "facility:hyperscale-data-center", "facility:colocation-data-center", "facility:edge-data-center", "facility:enterprise-data-center", "facility:ai-compute-facility", "RELATED_TO industry:518210", "RELATED_TO industry:541513", "material:electricity", "material:cooling-water", "guidance:data-center-physical-security", "guidance:emergency-power-and-cooling", "org:uptime-institute", "DEPENDS_ON_CATEGORY sector:energy"]
+    last_verified: 2026-12-20
+
+  - slug: internet-infrastructure-operators
+    name: Internet infrastructure operators
+    category: Internet infrastructure
+    summary: Operators of the shared systems that make the internet work - DNS, routing, internet exchanges, content delivery, certificates and the registries that coordinate names and numbers.
+    details:
+      role: These organisations keep traffic flowing and names resolving between independent networks. Their services are used by almost every online organisation, so their reliability and security practices affect the whole internet.
+      examples: [Domain name registries and registrars, DNS service providers, Internet exchange point operators, Transit and backbone network operators, Content delivery network providers, Certificate authorities, Regional internet registries]
+      relationship_to_core_naics: There is no single NAICS code for internet infrastructure. DNS, content delivery and hosting are often in 518210; backbone and transit carriers are classified in telecommunications (517111), shared with the Communications Sector; some registries and information services fall in 519290.
+    crosswalk:
+      - {system: NAICS2022, code: "518210", title: "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services", note: DNS hosting, content delivery and related infrastructure services.}
+      - {system: NAICS2022, code: "517111", title: Wired Telecommunications Carriers, note: Backbone and transit networks; primarily Communications Sector.}
+      - {system: NAICS2022, code: "519290", title: Web Search Portals and All Other Information Services, note: Some internet information services.}
+    sources: [census-naics, icann, manrs, cisa-it-sector]
+    related: ["segment:digital-infrastructure", "component:domain-name-system", "component:bgp-routing", "component:content-delivery-networks", "component:public-key-infrastructure", "component:ip-address-registries", "facility:internet-exchange-point", "facility:cable-landing-station", "RELATED_TO industry:519290", "org:icann", "org:arin", "org:ietf", "threat:routing-and-dns-hijacking", "DEPENDS_ON_CATEGORY sector:communications"]
+    last_verified: 2026-12-20
+
+  - slug: it-services-and-consulting
+    name: IT services and consulting
+    category: Services
+    summary: Firms that write custom software, design and integrate systems, and advise organisations on technology strategy and architecture.
+    details:
+      role: IT services firms supply expertise that client organisations do not have in-house, from building applications to integrating systems and modernising infrastructure. They often hold privileged access to client environments, which makes their security practices part of their clients' risk.
+      examples: [Custom software development firms, Systems integrators, IT strategy and architecture consultancies, Cloud migration specialists, Government IT contractors, Testing and quality assurance services]
+      relationship_to_core_naics: Custom programming is classified in 541511 and systems design and integration in 541512, both within 5415. Purely managerial consulting may be classified in 5416 instead.
+    crosswalk:
+      - {system: NAICS2022, code: "541511", title: Custom Computer Programming Services, note: Software written for specific clients.}
+      - {system: NAICS2022, code: "541512", title: Computer Systems Design Services, note: Systems integration and IT consulting.}
+      - {system: NAICS2022, code: "541519", title: Other Computer Related Services, note: Installation, disaster recovery and other IT services.}
+    sources: [census-naics]
+    related: ["segment:enterprise-architecture", "segment:software-engineering", "BELONGS_TO industry:5415", "BELONGS_TO industry:54151", "RELATED_TO industry:541511", "RELATED_TO industry:541512", "category:managed-service-providers", "PROTECTED_BY control:third-party-risk-management", "role:computer-systems-analysts", "role:software-developers"]
+    last_verified: 2026-12-20
+
+  - slug: managed-service-providers
+    name: Managed service providers
+    category: Services
+    summary: Companies that operate and support IT on behalf of their clients, such as networks, servers, end-user devices, backup and help desks, usually under ongoing contracts.
+    details:
+      role: Managed service providers let organisations, particularly small and mid-sized ones, rely on outsourced IT operations. Because one provider may manage many customers through shared remote management tools, a compromise of the provider can affect all of its customers, so CISA and partners publish specific guidance for providers and their customers.
+      examples: [Managed IT service providers, Managed hosting and infrastructure operators, Outsourced data centre operations, Help desk and end-user support providers, Managed backup and disaster recovery providers]
+      relationship_to_core_naics: Outsourced operation of client systems and facilities is classified in 541513, and other ongoing IT services such as disaster recovery in 541519. Some providers are classified in 541512 or 518210 depending on their main activity.
+    crosswalk:
+      - {system: NAICS2022, code: "541513", title: Computer Facilities Management Services, note: Operating clients' systems and facilities.}
+      - {system: NAICS2022, code: "541519", title: Other Computer Related Services, note: Disaster recovery and other ongoing services.}
+      - {system: NAICS2022, code: "541512", title: Computer Systems Design Services, note: Providers that combine design, integration and management.}
+    sources: [census-naics, cisa-it-sector]
+    related: ["segment:enterprise-architecture", "BELONGS_TO industry:5415", "RELATED_TO industry:541513", "RELATED_TO industry:541519", "category:it-services-and-consulting", "category:cybersecurity-providers", "threat:software-supply-chain-compromise", "PROTECTED_BY control:third-party-risk-management", "PROTECTED_BY control:privileged-access-management", "incident:kaseya-vsa-2021", "role:network-and-computer-systems-administrators", "role:computer-user-support-specialists"]
+    last_verified: 2026-12-20
+
+  - slug: cybersecurity-providers
+    name: Cybersecurity providers
+    category: Services
+    summary: Organisations that build security products or provide defensive services such as monitoring, incident response, assessments and training.
+    details:
+      role: Cybersecurity providers help other organisations prevent, detect, respond to and recover from cyber incidents. Their products often run with high privileges across many systems, so their own secure development and update practices matter greatly.
+      examples: [Security software publishers, Managed detection and response providers, Security operations centre services, Incident response and forensics firms, Penetration testing and assessment firms, Security awareness training providers, Information sharing organisations]
+      relationship_to_core_naics: There is no dedicated NAICS code for cybersecurity. Security software publishers fall in 513210; security consulting and integration in 541512; monitoring and other services in 541519 or 541690. Physical alarm monitoring (561621) is a different activity.
+    crosswalk:
+      - {system: NAICS2022, code: "513210", title: Software Publishers, note: Security software products.}
+      - {system: NAICS2022, code: "541512", title: Computer Systems Design Services, note: Security architecture, consulting and integration.}
+      - {system: NAICS2022, code: "541519", title: Other Computer Related Services, note: Some managed security and incident response services.}
+      - {system: NAICS2022, code: "541690", title: Other Scientific and Technical Consulting Services, note: Some specialised security consulting; mostly non-IT consulting.}
+    sources: [census-naics, cisa-it-sector, nist-nice]
+    related: ["facility:security-operations-center", "category:managed-service-providers", "category:software-publishers", "control:security-monitoring", "control:endpoint-detection-and-response", "control:incident-response-plan", "GUIDED_BY regulation:nist-csf-2", "org:first", "org:it-isac", "role:information-security-analysts", "incident:crowdstrike-channel-file-2024", "course:incident-response-for-it"]
+    last_verified: 2026-12-20
+
+  - slug: open-source-communities
+    name: Open-source communities
+    category: Software
+    summary: Volunteer and professional communities, foundations and projects that develop and maintain freely licensed software that the whole industry builds on.
+    details:
+      role: Open-source projects provide shared components - operating systems, libraries, languages, databases and tools - used inside most commercial and government software. Their health and security practices therefore affect the entire software supply chain.
+      examples: [Individual project maintainer teams, Software foundations, Industry security initiatives for open source, Package registry operators, Academic and research software groups, Corporate open-source program offices]
+      relationship_to_core_naics: Open-source contributors are spread across almost every industry, and much contribution is unpaid, so it is poorly captured by industry statistics. Foundations are commonly classified as business associations (813910) or professional organisations (813920), and commercial open-source companies as software publishers (513210).
+    crosswalk:
+      - {system: NAICS2022, code: "813910", title: Business Associations, note: Many industry-backed software foundations; mostly non-IT associations.}
+      - {system: NAICS2022, code: "813920", title: Professional Organizations, note: Some professional and technical societies.}
+      - {system: NAICS2022, code: "513210", title: Software Publishers, note: Companies that commercialise open-source software.}
+    sources: [openssf, census-naics, applied-insight-editorial]
+    related: ["segment:software-engineering", "component:open-source-dependencies", "category:software-publishers", "guidance:open-source-sustainability", "org:linux-foundation", "org:openssf", "org:apache-software-foundation", "org:cncf", "threat:software-supply-chain-compromise", "PROTECTED_BY control:dependency-management", "incident:xz-utils-backdoor-2024", "incident:log4shell-2021", "incident:heartbleed-2014"]
+    last_verified: 2026-12-20
+
+  - slug: ai-platform-providers
+    name: AI platform providers
+    category: Computing services
+    summary: Organisations that develop AI models and offer the platforms, tools and compute that others use to build, train and run AI applications.
+    details:
+      role: AI platform providers supply foundation models, model hosting, training infrastructure, and machine learning tooling. They are increasingly part of other organisations' critical workflows, so their availability, security and governance practices carry wider consequences.
+      examples: [Foundation model developers, AI model hosting and inference services, Machine learning platform and tooling providers, GPU and accelerator cloud providers, Model and dataset repositories, AI evaluation and safety tooling providers]
+      relationship_to_core_naics: There is no dedicated NAICS code for AI. Model APIs and AI applications are often classified as software publishers (513210), compute and hosting in 518210, and model research in research and development (541715).
+    crosswalk:
+      - {system: NAICS2022, code: "513210", title: Software Publishers, note: AI applications and model access offered as software services.}
+      - {system: NAICS2022, code: "518210", title: "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services", note: AI compute and model hosting.}
+      - {system: NAICS2022, code: "541715", title: "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)", note: AI research organisations; covers many other fields.}
+    sources: [census-naics, nist-ai-rmf]
+    related: ["segment:ai-infrastructure", "component:model-serving", "component:ai-model-supply-chain", "component:gpu-accelerators", "category:cloud-and-hosting-providers", "facility:ai-compute-facility", "technology:generative-ai", "threat:ai-system-threats", "GUIDED_BY regulation:nist-ai-rmf", "REGULATED_BY regulation:eu-ai-act", "role:data-scientists"]
+    last_verified: 2026-12-20
+
+  - slug: technology-distribution
+    name: Technology distribution
+    category: Distribution
+    summary: Distributors, value-added resellers and brokers that move hardware, components and software from manufacturers to the organisations that use them.
+    details:
+      role: Distribution connects a relatively small number of manufacturers and publishers with a very large number of buyers. Distributors hold inventory, configure and bundle products, manage licensing and logistics, and are an important control point for preventing counterfeit or tampered products from entering the supply chain.
+      examples: [Broadline technology distributors, Electronic component distributors, Value-added resellers, Software licensing resellers, IT asset disposition and refurbishment firms, Wholesale agents and brokers]
+      relationship_to_core_naics: Distributors are wholesale trade businesses, classified mainly in 423430 for computers and software and 423690 for electronic parts; agents and brokers fall in 425120. Resellers that integrate systems may be classified in 541512.
+    crosswalk:
+      - {system: NAICS2022, code: "423430", title: Computer and Computer Peripheral Equipment and Software Merchant Wholesalers, note: Primary classification for IT product distributors.}
+      - {system: NAICS2022, code: "423690", title: Other Electronic Parts and Equipment Merchant Wholesalers, note: Electronic component distribution.}
+      - {system: NAICS2022, code: "425120", title: Wholesale Trade Agents and Brokers, note: Brokers; includes many non-IT products.}
+    sources: [census-naics, nist-sp-800-161]
+    related: ["segment:hardware", "category:computer-hardware-makers", "category:electronics-manufacturing", "PROTECTED_BY control:supply-chain-risk-management", "guidance:hardware-chain-of-custody", "GUIDED_BY regulation:nist-sp-800-161r1", "threat:firmware-and-hardware-threats"]
+    last_verified: 2026-12-20

@@ -1,0 +1,340 @@
+# Segment profiles for the eight technology domains of the Information Technology Sector (Sector 13).
+# Educational, industry-level descriptions. No statistics are stated here: quantitative figures are
+# served from statistical_observations with provenance. Nothing here describes a specific company,
+# site or network.
+table: segments
+items:
+  - slug: hardware
+    name: Hardware Intelligence
+    category: Physical computing
+    naics: ["334", "3341"]
+    summary: Hardware is the physical equipment that every digital service runs on - processors, memory, storage, servers and network gear. Its design, manufacture and supply chain determine how much computing is available and how trustworthy it is.
+    details:
+      what_it_is: The segment that designs, builds, integrates and supports physical computing equipment, from individual components such as processors and memory modules to complete servers, storage systems and network switches. Statistically, most manufacturers are classified in NAICS 334, Computer and Electronic Product Manufacturing, with computers and peripherals in 3341 and networking equipment in 3342.
+      why_it_matters: Software, cloud services and AI models all ultimately execute on hardware. Shortages, defects or tampering at the hardware level can affect very large numbers of systems at once, and hardware is harder to patch than software. Its trustworthiness underpins the security of everything built on top of it.
+      major_components:
+        - "Compute: central processing units (CPUs) and accelerators"
+        - "Memory: DRAM modules and high-bandwidth memory"
+        - "Storage: solid-state drives, hard disk drives and tape"
+        - "Systems: rack servers, blade systems, storage arrays and appliances"
+        - "Networking: switches, routers, network interface cards and optical transceivers"
+        - "Trust anchors: firmware, trusted platform modules and hardware security modules"
+      value_chain:
+        - "Inputs: semiconductors, printed circuit boards, metals, plastics and passive components"
+        - "Component manufacturing: chips, boards, drives and power supplies"
+        - "System assembly and integration: original design manufacturers, contract assemblers and branded system makers"
+        - "Distribution: distributors, resellers and direct sales to large buyers"
+        - "Operation: data centres, enterprises and end users"
+        - "End of life: refurbishment, reuse, secure data sanitisation and recycling"
+      key_uses: [Data centre and cloud servers, Enterprise networks, Personal computing, Storage of business and public records, Industrial and embedded systems, AI training and inference]
+      trends:
+        - Specialised accelerators alongside general-purpose processors
+        - Higher power density per rack, driving new power and cooling designs
+        - Open hardware specifications for large-scale data centres
+        - Firmware integrity, secure boot and hardware roots of trust as standard features
+        - Attention to supply chain transparency and component provenance
+        - Longer equipment life cycles and refurbishment to reduce cost and waste
+      resilience: Hardware supply chains are global and depend on a limited number of specialised suppliers for some components, so shortages or disruptions in one region can delay deliveries everywhere. Operators manage this through multi-sourcing where possible, spare inventories, standardised configurations, firmware and supply chain verification, and lifecycle planning that anticipates long lead times.
+      sections:
+        - "From components to systems :: A server is an assembly of many separately manufactured parts: processors, memory modules, storage drives, a motherboard, power supplies, fans and network adapters, all held together by firmware that starts the machine and manages its components. Each part has its own supply chain, and the finished system is only as available and trustworthy as its weakest link."
+        - "Firmware and roots of trust :: Firmware is the low-level software stored on the hardware itself. It runs before the operating system and has deep control over the machine, which makes its integrity especially important. Modern systems use secure boot, measured boot, trusted platform modules and signed firmware updates so that operators can check that only authorised code is running from the first instruction."
+        - "Data centre hardware :: Large operators buy servers, storage and network gear in standard configurations and in large volumes. Many work with design manufacturers directly or adopt open hardware specifications so they can tailor equipment for efficiency and serviceability. Accelerated computing for AI has raised the power and cooling needs of each rack significantly."
+        - "Hardware supply chain risk :: Risks include counterfeit or recycled parts sold as new, tampering during manufacture or transit, single-source components, long lead times and geopolitical or natural disruptions. Defensive practices include buying from authorised channels, verifying firmware and component identity, maintaining chain-of-custody records and following guidance such as NIST SP 800-161 on cybersecurity supply chain risk management."
+        - "End of life and sanitisation :: Retired drives and devices can still contain sensitive data. Organisations follow media sanitisation guidance, such as NIST SP 800-88, to clear, purge or destroy storage before reuse or recycling, and they keep records showing it was done. Responsible recycling also recovers valuable metals."
+        - "How to read this module responsibly :: This module explains hardware at a category level. It does not describe any organisation's equipment inventory or configuration. Statistics shown elsewhere in the atlas come from the named sources for the stated periods."
+    sources: [cisa-it-sector, census-naics, nist-sp-800-161, nist-sp-800-88, applied-insight-editorial]
+    related: ["BELONGS_TO industry:334", "BELONGS_TO industry:3341", "component:processors-cpus", "component:memory-dram", "component:storage-devices", "component:servers", "component:network-switches-routers", "component:firmware-uefi", "component:trusted-platform-modules", "component:hardware-security-modules", "DEPENDS_ON_CATEGORY segment:semiconductors", "category:computer-hardware-makers", "category:electronics-manufacturing", "category:technology-distribution", "facility:electronics-assembly-plant", "threat:firmware-and-hardware-threats", "PROTECTED_BY control:asset-inventory", "PROTECTED_BY control:supply-chain-risk-management", "GUIDED_BY regulation:nist-sp-800-161r1", "guidance:hardware-chain-of-custody", "guidance:media-sanitization", "role:computer-hardware-engineers", "DEPENDS_ON_CATEGORY material:copper", "DEPENDS_ON_CATEGORY material:tantalum", "DEPENDS_ON_CATEGORY material:rare-earth-elements", "course:it-sector-foundations"]
+    last_verified: 2026-12-20
+
+  - slug: semiconductors
+    name: Semiconductor Intelligence
+    category: Physical computing
+    naics: ["3344", "334413"]
+    summary: Semiconductors - chips - are the switching and memory devices inside every computer, phone and network device. Making them is one of the most complex manufacturing processes in the world and depends on a highly specialised global supply chain.
+    details:
+      what_it_is: The segment that designs, fabricates, packages and tests integrated circuits and related devices, including logic chips, memory chips, and analog and power devices. Device manufacturers are classified mainly in NAICS 334413, Semiconductor and Related Device Manufacturing, within 3344; design-only firms, equipment makers and materials suppliers are classified in other industries.
+      why_it_matters: Chips determine the performance, power efficiency and security features of all IT equipment. Because leading-edge fabrication is concentrated in a small number of facilities and suppliers, disruptions can cascade into shortages for many industries, which is why semiconductors are a policy priority, including under the CHIPS and Science Act.
+      major_components:
+        - "Logic: processors, accelerators, microcontrollers and custom chips"
+        - "Memory: DRAM, NAND flash and high-bandwidth memory"
+        - "Analog, mixed-signal and power devices"
+        - "Design tools and reusable intellectual property cores"
+        - "Front-end wafer fabrication and photolithography"
+        - "Back-end assembly, test and advanced packaging"
+      value_chain:
+        - "Materials and equipment: silicon wafers, gases, chemicals, photoresists and fabrication tools"
+        - "Design: architecture, electronic design automation and licensed IP cores"
+        - "Front-end fabrication: building transistors and wiring on wafers in cleanrooms"
+        - "Back-end: dicing, packaging, assembly and testing"
+        - "Integration: chips mounted on boards and built into systems"
+        - "Use and replacement across computing, communications, vehicles and industry"
+      key_uses: [Processors and accelerators for servers and PCs, Memory and storage, Network equipment, Mobile and embedded devices, Power management and conversion, Automotive and industrial controls]
+      trends:
+        - Continued transistor scaling alongside new device structures
+        - Chiplets and advanced packaging that combine several dies in one package
+        - Growth in high-bandwidth memory for AI workloads
+        - Public investment in domestic manufacturing and research capacity
+        - Supply chain diversification and export control considerations
+        - Hardware security features designed into chips
+      resilience: Leading-edge manufacturing depends on few fabs, few equipment suppliers for critical tools and specialised materials, so the segment is exposed to concentration risk, natural hazards, utility interruptions and geopolitical events. Resilience approaches include geographic diversification of capacity, inventory buffers, qualified second sources, long-term supply agreements and investment in workforce and research.
+      sections:
+        - "What a chip is :: An integrated circuit is a small piece of semiconductor, usually silicon, on which very large numbers of transistors and the wiring between them are built. Transistors act as switches; combined in patterns they perform logic, store data or manage power. Different chip types are optimised for different jobs, which is why a server contains several kinds."
+        - "Design and fabrication are often separate :: Some companies design chips and manufacture them in their own fabs. Many others design chips and contract a foundry to manufacture them, using electronic design automation software and licensed IP cores. This division of labour lets specialist firms focus on one stage, but it also creates dependencies between them."
+        - "Inside a fab :: Fabrication builds a chip layer by layer on a silicon wafer in an ultra-clean environment, repeating steps such as deposition, photolithography, etching, ion implantation and polishing many times. The process needs large amounts of electricity, ultrapure water, specialty gases and chemicals, and extremely precise equipment."
+        - "Packaging and test :: After fabrication, wafers are tested, cut into individual dies and packaged so the chip can connect to a circuit board and shed heat. Advanced packaging stacks or places several dies side by side, which has become an important way to improve performance as transistor scaling becomes harder."
+        - "Policy and supply security :: Governments treat semiconductors as strategic. In the United States, the CHIPS and Science Act funds manufacturing incentives and research programmes, administered in part through NIST's CHIPS for America programme. Export controls and trade policy also shape where chips and tools can be sold."
+        - "How to read this module responsibly :: This module describes semiconductor manufacturing in general terms. It does not describe processes, capacities or security arrangements at any specific facility. Figures shown elsewhere come from the named sources for the stated periods."
+    sources: [nist-chips, semi, census-naics, usgs-nmic, cisa-it-sector, applied-insight-editorial]
+    related: ["BELONGS_TO industry:3344", "BELONGS_TO industry:334413", "component:logic-chips", "component:memory-chips", "component:analog-and-power-chips", "component:electronic-design-automation", "component:wafer-fabrication", "component:photolithography", "component:advanced-packaging", "component:semiconductor-ip-cores", "SUPPLIES_CATEGORY segment:hardware", "SUPPLIES_CATEGORY segment:ai-infrastructure", "category:semiconductor-design", "category:semiconductor-fabrication", "facility:semiconductor-fab", "facility:assembly-and-test-facility", "DEPENDS_ON_CATEGORY material:silicon-wafers", "DEPENDS_ON_CATEGORY material:neon-and-noble-gases", "DEPENDS_ON_CATEGORY material:helium", "DEPENDS_ON_CATEGORY material:gallium-and-germanium", "DEPENDS_ON_CATEGORY material:specialty-chemicals-and-photoresists", "DEPENDS_ON_CATEGORY material:high-purity-quartz", "REGULATED_BY regulation:chips-and-science-act", "technology:chiplets", "technology:silicon-photonics", "org:semi", "org:jedec", "threat:firmware-and-hardware-threats", "PROTECTED_BY control:supply-chain-risk-management", "guidance:concentration-risk", "course:semiconductors-101"]
+    last_verified: 2026-12-20
+
+  - slug: cloud-computing
+    name: Cloud Computing Intelligence
+    category: Computing services
+    naics: ["518", "518210"]
+    summary: Cloud computing delivers computing power, storage and software as on-demand services over a network. It lets organisations rent shared infrastructure instead of owning it, and it now hosts a large share of the world's digital services.
+    details:
+      what_it_is: "The segment that provides pooled computing resources as services, defined by NIST SP 800-145 through five essential characteristics: on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service. Services are delivered as infrastructure (IaaS), platforms (PaaS) or software (SaaS) through public, private, community or hybrid deployments. Providers are classified mainly in NAICS 518210."
+      why_it_matters: Businesses, governments and other critical infrastructure sectors increasingly run essential applications on cloud platforms. That brings scale, elasticity and strong baseline security, but it also concentrates dependence on a small number of providers, so a provider outage or a customer misconfiguration can have broad consequences.
+      major_components:
+        - "Infrastructure as a service: virtual machines, block storage and virtual networks"
+        - "Platform as a service: managed runtimes, databases and messaging"
+        - "Software as a service: complete applications delivered over the internet"
+        - "Virtualisation: hypervisors and containers that share physical hardware safely"
+        - "Orchestration: Kubernetes and other schedulers"
+        - "Serverless functions and object storage"
+      value_chain:
+        - "Inputs: data centres, servers, network capacity, electricity and software"
+        - "Infrastructure layer: regions and availability zones operated by providers"
+        - "Platform layer: managed services built on that infrastructure"
+        - "Application layer: SaaS products and customer workloads"
+        - "Intermediaries: brokers, managed service providers and systems integrators"
+        - "Consumers: enterprises, governments, developers and individuals"
+      key_uses: [Hosting web and mobile applications, Data storage and backup, Analytics and data platforms, AI model training and inference, Disaster recovery, Collaboration and business software]
+      trends:
+        - Multi-cloud and hybrid architectures to balance capability and dependence
+        - Sovereign cloud offerings that address data residency requirements
+        - Growth in AI-optimised infrastructure services
+        - Platform engineering and managed Kubernetes
+        - Confidential computing for data in use
+        - Cost management and FinOps practices
+      resilience: Cloud platforms are designed with redundancy across availability zones and regions, but resilience is a shared responsibility. Customers must architect for failure, back up data independently, test recovery and plan for provider exit, while providers maintain physical security, capacity and service isolation. Concentration risk is an active topic for regulators and operators.
+      sections:
+        - "The NIST definition :: NIST SP 800-145 gives the widely used definition of cloud computing: a model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources that can be rapidly provisioned and released with minimal management effort. It identifies five essential characteristics, three service models and four deployment models, which this atlas uses as the backbone of its cloud ontology."
+        - "Shared responsibility :: In the cloud, security and resilience tasks are split between provider and customer. The provider secures the facilities, hardware and core services; the customer is responsible for how they configure services, manage identities, protect data and design applications. The split shifts depending on whether a service is IaaS, PaaS or SaaS, and misunderstanding it is a common cause of incidents."
+        - "Regions, zones and failure domains :: Providers group data centres into availability zones that are designed to fail independently, and zones into geographic regions. Spreading workloads across zones protects against a single facility failure; spreading across regions protects against wider events but adds cost and complexity."
+        - "Government use and authorisation :: U.S. federal agencies use cloud services that have been assessed under FedRAMP, which standardises security assessment and continuous monitoring based on NIST SP 800-53 controls. Many private-sector buyers use similar frameworks, such as the Cloud Security Alliance Cloud Controls Matrix, ISO/IEC 27001 and SOC 2 reports."
+        - "Concentration and exit planning :: Because many organisations depend on a small number of large providers, a single provider incident can affect many sectors at once. Good practice includes understanding which services are critical, designing for graceful degradation, keeping independent backups and documenting a realistic exit or substitution plan."
+        - "How to read this module responsibly :: This module explains cloud computing in general terms and through fictional reference architectures. It does not describe any provider's internal design or any customer's configuration."
+    sources: [nist-sp-800-145, nist-sp-500-292, fedramp, csa-ccm, cisa-it-sector, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:518", "BELONGS_TO industry:518210", "component:infrastructure-as-a-service", "component:platform-as-a-service", "component:software-as-a-service", "component:hypervisors-virtualization", "component:containers", "component:kubernetes", "component:serverless-functions", "component:object-storage", "ontology:cloud-computing-concept", "ontology:shared-responsibility", "ontology:service-model", "ontology:deployment-model", "category:cloud-and-hosting-providers", "category:data-center-operators", "facility:hyperscale-data-center", "service:cloud-native-platform", "GUIDED_BY regulation:nist-sp-800-145", "REGULATED_BY regulation:fedramp", "GUIDED_BY regulation:csa-ccm", "threat:cloud-misconfiguration", "threat:third-party-service-outages", "PROTECTED_BY control:cloud-security-posture-management", "PROTECTED_BY control:third-party-risk-management", "guidance:concentration-risk", "guidance:cloud-exit-planning", "reliability:multi-region-architecture", "technology:sovereign-cloud", "technology:confidential-computing", "org:cloud-security-alliance", "org:cncf", "incident:aws-us-east-1-outage-2021", "course:cloud-computing-fundamentals", "course:cloud-ontologies-and-knowledge-graphs"]
+    last_verified: 2026-12-20
+
+  - slug: software-engineering
+    name: Software Engineering Intelligence
+    category: Software
+    naics: ["5132", "513210", "5415", "541511"]
+    summary: Software engineering is the discipline of designing, building, testing, delivering and maintaining software. Because almost every critical service is controlled by software, how it is made and updated directly affects safety, security and reliability.
+    details:
+      what_it_is: The segment that produces software, from operating systems and databases to business applications and the tools developers use. It includes software publishers (NAICS 5132), custom programming and IT services firms (NAICS 5415), in-house development teams in every other industry, and the open-source communities that maintain shared components.
+      why_it_matters: Modern software is assembled from many components, including large amounts of open-source code, and is updated continuously. A flaw or compromise in a widely used component or delivery pipeline can spread to thousands of organisations, while a faulty update can cause widespread outages. Secure and reliable engineering practices are therefore a core part of sector resilience.
+      major_components:
+        - "Source control and code review"
+        - "Build, test and continuous integration / continuous delivery pipelines"
+        - "Open-source dependencies and package registries"
+        - "Software bills of materials and provenance records"
+        - "APIs and microservice architectures"
+        - "Infrastructure as code and observability tooling"
+      value_chain:
+        - "Requirements and design, including threat modelling"
+        - "Implementation using languages, frameworks and third-party components"
+        - "Build and test in automated pipelines"
+        - "Signing, packaging and release through distribution channels"
+        - "Deployment, monitoring and staged rollout"
+        - "Maintenance: vulnerability handling, patches and eventual retirement"
+      key_uses: [Business and government applications, Operating systems and platforms, Embedded and device software, Cloud services, Security tools, Developer tools]
+      trends:
+        - Secure-by-design and secure-by-default expectations for software makers
+        - Software bills of materials and build provenance
+        - Memory-safe programming languages for new code
+        - AI-assisted coding and the need to review its output
+        - Platform engineering and internal developer platforms
+        - Greater attention to open-source sustainability
+      resilience: "Resilient software delivery depends on controlled change: automated testing, staged rollouts, the ability to roll back quickly, and monitoring that detects problems early. Supply chain resilience depends on knowing what components are included, keeping them updated, and protecting build systems. Frameworks such as the NIST Secure Software Development Framework (SP 800-218) describe these practices."
+      sections:
+        - "How modern software is built :: Developers write code in shared repositories, review each other's changes and rely on automated pipelines that compile, test and package software every time something changes. Most applications combine a relatively small amount of original code with many third-party libraries, frameworks and services."
+        - "The software supply chain :: Every dependency, build tool, registry and update channel is part of the software supply chain. Incidents have shown that attackers may target these links rather than the final product. Defences include dependency management, signed artifacts, protected build environments, provenance frameworks such as SLSA, and software bills of materials in formats such as SPDX and CycloneDX."
+        - "Secure by design :: The secure-by-design approach, promoted by CISA and international partners, asks software makers to take ownership of customer security outcomes: eliminate whole classes of vulnerabilities, ship secure defaults, publish vulnerability disclosure policies and be transparent about their practices. The NIST SSDF provides a common vocabulary of secure development practices."
+        - "Change, testing and safe rollout :: Many outages are caused not by attacks but by faulty changes. Careful engineering uses automated tests, canary and staged rollouts, feature flags, rapid rollback and clear change management so a bad update reaches as few systems as possible before it is caught."
+        - "Open source as shared infrastructure :: Open-source projects underpin most software, from operating systems to cryptographic libraries. Many critical projects are maintained by small volunteer teams. Foundations, industry groups such as the OpenSSF, and public agencies support funding, security reviews and better tooling for maintainers."
+        - "How to read this module responsibly :: This module explains software practices for learning and defence. It does not provide exploit details or describe any organisation's code or pipelines."
+    sources: [nist-ssdf, cisa-secure-by-design, openssf, slsa, spdx, cyclonedx, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:5132", "BELONGS_TO industry:513210", "BELONGS_TO industry:5415", "BELONGS_TO industry:541511", "component:version-control", "component:ci-cd-pipelines", "component:software-bill-of-materials", "component:open-source-dependencies", "component:application-programming-interfaces", "component:microservices", "component:infrastructure-as-code", "component:observability-tooling", "category:software-publishers", "category:open-source-communities", "category:it-services-and-consulting", "service:software-delivery-pipeline", "GUIDED_BY regulation:nist-sp-800-218", "GUIDED_BY regulation:cisa-secure-by-design", "REGULATED_BY regulation:eo-14028", "REGULATED_BY regulation:omb-m-22-18", "REGULATED_BY regulation:eu-cyber-resilience-act", "threat:software-supply-chain-compromise", "threat:unpatched-vulnerabilities", "threat:faulty-updates-and-change-failures", "PROTECTED_BY control:secure-software-development", "PROTECTED_BY control:code-signing", "PROTECTED_BY control:dependency-management", "PROTECTED_BY control:software-inventory", "reliability:staged-rollouts", "technology:memory-safe-languages", "org:openssf", "org:linux-foundation", "org:apache-software-foundation", "incident:log4shell-2021", "incident:solarwinds-orion-2020", "incident:xz-utils-backdoor-2024", "incident:crowdstrike-channel-file-2024", "role:software-developers", "role:software-quality-assurance-analysts-and-testers", "guidance:open-source-sustainability", "course:software-supply-chain-security"]
+    last_verified: 2026-12-20
+
+  - slug: digital-infrastructure
+    name: Digital Infrastructure Intelligence
+    category: Internet infrastructure
+    naics: ["518", "519"]
+    summary: Digital infrastructure is the shared plumbing of the internet - naming, routing, addressing, certificates, time and the physical cables and exchanges that carry traffic. Almost every online service depends on it, usually invisibly.
+    details:
+      what_it_is: The set of core internet functions and facilities that let networks find and trust each other, including the Domain Name System, Border Gateway Protocol routing, IP address registries, public key infrastructure, network time, content delivery networks, email infrastructure, internet exchange points and submarine cables. CISA identifies providing domain name resolution, internet routing and access, and identity management as critical functions of the IT Sector.
+      why_it_matters: These systems are shared by everyone, so a failure or abuse can make many unrelated services unreachable at once. Much of this infrastructure was designed for cooperation rather than adversarial conditions, and its security relies on coordinated operator practices and standards such as DNSSEC and RPKI.
+      major_components:
+        - "Domain Name System: root, top-level domain, authoritative and recursive resolvers"
+        - "Routing: BGP and the networks (autonomous systems) that exchange routes"
+        - "IP address registries and number resources"
+        - "Public key infrastructure and certificate authorities"
+        - "Network time synchronisation"
+        - "Content delivery networks, email infrastructure, exchange points and submarine cables"
+      value_chain:
+        - "Standards and coordination: IETF protocols, ICANN, regional internet registries"
+        - "Physical layer: fibre, submarine cables, landing stations and exchange facilities"
+        - "Network operators: transit, access and content networks"
+        - "Core services: DNS, certificates, time and content delivery"
+        - "Applications and users that depend on all of the above"
+      key_uses: [Finding services by name, Carrying traffic between networks, Establishing trusted encrypted connections, Delivering web content and software updates, Sending and receiving email, Synchronising clocks for logging and transactions]
+      trends:
+        - Wider adoption of route origin validation using RPKI
+        - Encrypted DNS transports and DNSSEC deployment
+        - Shorter-lived certificates and automated certificate management
+        - Planning for post-quantum cryptography in PKI
+        - More content served from edge locations close to users
+        - Attention to physical route diversity for cables and landing points
+      resilience: The internet's decentralised design provides a great deal of redundancy, but some functions concentrate in particular providers, facilities or routes. Operators improve resilience through anycast and geographically distributed services, diverse physical paths, routing security practices such as those promoted by MANRS, and coordinated incident response among network operators.
+      sections:
+        - "How a request finds a service :: When you type a web address, a recursive resolver asks the DNS hierarchy for the server's IP address. Your traffic then crosses several independent networks, which decide how to forward it using BGP route announcements. A certificate issued under public key infrastructure lets your browser confirm it reached the genuine site and encrypt the connection."
+        - "Routing security :: BGP lets networks tell each other which IP address blocks they can reach. Mistakes or malicious announcements can redirect or black-hole traffic. Defences include filtering, Resource Public Key Infrastructure (RPKI) to validate who may originate a prefix, and community norms such as the MANRS actions for network operators."
+        - "DNS security and resilience :: DNS is critical because almost every connection starts with a name lookup. Operators use redundancy, anycast, DNSSEC signing and validation, and monitoring of domain registrations. U.S. federal agencies have specific requirements for their own domains and vulnerability handling, such as those in CISA directives."
+        - "Physical infrastructure :: Data crosses oceans on submarine cables that come ashore at cable landing stations, and networks interconnect at internet exchange points and carrier-neutral facilities. These are physical sites that need power, cooling, physical protection and diverse routes, which links digital infrastructure to the Communications and Energy sectors."
+        - "Trust and time :: Certificate authorities, revocation services and time sources are less visible but equally essential: if certificates fail to validate or clocks drift, secure connections and logging can break. Automated certificate renewal and multiple trusted time sources reduce these risks."
+        - "How to read this module responsibly :: This module explains internet infrastructure in general terms. It does not describe the topology, addresses or security posture of any real network or facility."
+    sources: [cisa-it-sector, ietf-rfc, icann, manrs, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:518", "BELONGS_TO industry:519", "component:domain-name-system", "component:bgp-routing", "component:ip-address-registries", "component:content-delivery-networks", "component:submarine-cables", "component:public-key-infrastructure", "component:network-time-synchronization", "component:email-infrastructure", "category:internet-infrastructure-operators", "facility:internet-exchange-point", "facility:cable-landing-station", "service:dns-resolution-path", "service:web-request-path", "service:email-delivery-path", "threat:routing-and-dns-hijacking", "threat:denial-of-service", "PROTECTED_BY control:dns-security", "PROTECTED_BY control:routing-security", "PROTECTED_BY control:encryption-in-transit", "REGULATED_BY regulation:cisa-bod-22-01", "technology:post-quantum-cryptography", "org:icann", "org:ietf", "org:arin", "org:w3c", "incident:dyn-ddos-2016", "incident:facebook-outage-2021", "incident:fastly-outage-2021", "guidance:geographic-diversity", "DEPENDS_ON_CATEGORY sector:communications", "DEPENDS_ON_CATEGORY sector:energy", "course:how-the-internet-works"]
+    last_verified: 2026-12-20
+
+  - slug: databases
+    name: Database Intelligence
+    category: Data
+    naics: ["518210"]
+    summary: Databases store and organise the records that organisations run on - accounts, transactions, inventories, health and government records. Keeping that data correct, available, confidential and recoverable is central to IT resilience.
+    details:
+      what_it_is: The segment covering database management systems and the wider data platforms built around them, including relational and NoSQL databases, data warehouses and lakes, caches, streaming systems, and backup and replication. Database software is published by firms in NAICS 513210 and widely offered as managed cloud services by computing infrastructure providers in NAICS 518210.
+      why_it_matters: When a database is unavailable, corrupted, encrypted by ransomware or exposed, the services that depend on it stop or leak sensitive information. Data is often the hardest part of a system to recover, because it changes constantly and must remain consistent.
+      major_components:
+        - "Relational databases using SQL and transactions"
+        - "NoSQL databases: document, key-value, wide-column and graph"
+        - "Analytical data warehouses and data lakes"
+        - "Caching layers and stream processing"
+        - "Backup, replication and point-in-time recovery"
+        - "Encryption, access control and auditing"
+      value_chain:
+        - "Data creation by applications, devices and people"
+        - "Ingestion and integration pipelines"
+        - "Operational storage in transactional databases"
+        - "Analytical storage, processing and reporting"
+        - "Protection: backup, replication, archiving and retention"
+        - "Disposal under retention rules and sanitisation"
+      key_uses: [Financial and payment records, Customer and identity data, Inventory and logistics, Health and public records, Analytics and business intelligence, Training data for AI systems]
+      trends:
+        - Managed database services in the cloud
+        - Distributed databases that span zones and regions
+        - Vector search for AI applications
+        - Separation of storage and compute in analytics platforms
+        - Immutable and isolated backups as ransomware defences
+        - Data governance, classification and residency requirements
+      resilience: Resilient data management combines replication for availability with independent, tested backups for recoverability. Replication alone can copy corruption or malicious deletion, so organisations keep immutable or offline copies, define recovery point and recovery time objectives, and rehearse restoration regularly.
+      sections:
+        - "Different databases for different jobs :: Relational databases organise data into tables with strict consistency and are the backbone of transactional systems. NoSQL databases trade some of those guarantees for flexibility or scale. Warehouses and lakes are optimised for large-scale analysis rather than everyday transactions. Most organisations use several types together."
+        - "Consistency and availability :: Distributed databases must balance consistency, availability and tolerance of network failures. Designers choose replication strategies based on how much data loss and downtime a service can tolerate, and they document those choices as recovery objectives."
+        - "Backups that actually restore :: A backup has value only if it can be restored in time. Good practice follows the idea of multiple copies on different media with at least one isolated or immutable copy, plus regular restore tests. CISA's ransomware guidance stresses offline, encrypted backups and tested recovery."
+        - "Protecting sensitive data :: Data classification identifies which records are most sensitive. Controls include least-privilege access, strong authentication, encryption at rest and in transit, careful key management, auditing of queries and administrative actions, and minimising how much sensitive data is collected and retained."
+        - "Data for AI :: Machine learning systems depend on large, well-governed datasets and increasingly on vector databases for retrieval. Data provenance, quality and access controls become security and safety issues when data is used to train or ground AI models."
+        - "How to read this module responsibly :: This module explains database concepts generally. It does not describe any organisation's data stores, schemas or security configuration."
+    sources: [cisa-stopransomware, nist-sp-800-34, nist-csf-2, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:518210", "component:relational-databases", "component:nosql-databases", "component:data-warehouses", "component:data-lakes", "component:backup-and-replication", "component:caching-layers", "component:stream-processing", "component:database-encryption", "service:data-platform-pipeline", "threat:ransomware", "threat:data-breaches", "PROTECTED_BY control:immutable-backups", "PROTECTED_BY control:backup-restore-testing", "PROTECTED_BY control:encryption-at-rest", "PROTECTED_BY control:data-classification", "PROTECTED_BY control:key-management", "guidance:recovery-objectives", "reliability:redundancy-and-failover", "ontology:data-residency", "role:database-administrators", "role:database-architects", "incident:equifax-breach-2017", "incident:moveit-transfer-2023", "category:software-publishers", "category:cloud-and-hosting-providers", "course:databases-and-data-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: ai-infrastructure
+    name: AI Infrastructure Intelligence
+    category: Computing services
+    naics: ["518210", "334413"]
+    summary: AI infrastructure is the specialised hardware, networks, software and facilities used to train and run artificial intelligence models. It is one of the fastest-changing parts of the IT sector and places new demands on power, cooling and supply chains.
+    details:
+      what_it_is: The segment that provides the compute, storage, networking, data pipelines and serving platforms for machine learning and generative AI. It includes accelerator chips (semiconductors, NAICS 334413), large clusters operated by cloud and computing infrastructure providers (NAICS 518210), model serving and vector databases, and the tooling used to evaluate and govern AI systems.
+      why_it_matters: AI capabilities are being built into software, services and critical infrastructure operations. Their availability depends on scarce accelerators, very large and power-hungry facilities and complex software stacks, and their trustworthiness depends on model and data supply chains that are still maturing.
+      major_components:
+        - "GPU and other accelerators"
+        - "Training clusters with high-speed interconnects"
+        - "Model serving and inference platforms"
+        - "Vector databases and retrieval systems"
+        - "ML pipelines for data preparation, training and deployment"
+        - "Model supply chain, evaluation and governance tooling"
+      value_chain:
+        - "Inputs: accelerators, memory, networking, power and cooling"
+        - "Facilities: AI-optimised data centres and compute clusters"
+        - "Data: collection, curation, labelling and governance"
+        - "Training and fine-tuning of models"
+        - "Deployment: inference services, APIs and embedded models"
+        - "Monitoring, evaluation and incident handling in operation"
+      key_uses: [Generative AI assistants and content tools, Search and recommendation, Code generation, Scientific and engineering simulation, Fraud and anomaly detection, Security operations support]
+      trends:
+        - Rapid growth in accelerator demand and cluster scale
+        - Liquid cooling and higher rack power densities
+        - Inference efficiency becoming as important as training scale
+        - AI agents that take actions in software environments
+        - Risk management frameworks and regulation for AI systems
+        - Attention to grid capacity and siting of new facilities
+      resilience: AI infrastructure is exposed to accelerator supply constraints, concentrated manufacturing, long lead times for power connections and new classes of security risk such as data poisoning, model theft and prompt injection. Resilience practices include diversified capacity, careful capacity planning, model and dataset provenance, evaluation before deployment and guidance such as the NIST AI Risk Management Framework.
+      sections:
+        - "Why AI needs special infrastructure :: Training modern models involves enormous numbers of arithmetic operations on large datasets. Accelerators perform these in parallel, and clusters link many accelerators with high-bandwidth, low-latency interconnects so they can work as one system. Inference - running a trained model - has different needs, emphasising latency, cost and efficiency."
+        - "Power and cooling :: AI clusters concentrate a great deal of power in a small space. Many facilities are moving toward liquid cooling and need large new grid connections, which ties AI growth to the Energy Sector and to local planning decisions. The Department of Energy studies data centre energy use and efficiency."
+        - "The model supply chain :: Models, datasets, libraries and pretrained weights are often obtained from third parties. Like software, they can carry vulnerabilities or hidden behaviours. Good practice includes tracking provenance, scanning artifacts, controlling who can modify models and evaluating behaviour before deployment."
+        - "Security of AI systems :: AI systems face threats such as data poisoning, model extraction, adversarial inputs and prompt injection, alongside ordinary infrastructure threats. Defences combine conventional security controls with AI-specific testing, monitoring and governance, described in resources such as the NIST AI RMF and MITRE's adversarial ML work."
+        - "Governance and regulation :: The NIST AI Risk Management Framework offers voluntary guidance for managing AI risks across the lifecycle. The EU AI Act sets binding obligations in the European Union based on risk level. Organisations increasingly maintain AI inventories, impact assessments and evaluation records."
+        - "How to read this module responsibly :: This module describes AI infrastructure generically. It does not describe any facility's capacity, location or security arrangements, and it contains no instructions for attacking AI systems."
+    sources: [nist-ai-rmf, doe-data-centers, nist-chips, cisa-it-sector, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:518210", "BELONGS_TO industry:334413", "component:gpu-accelerators", "component:ai-training-clusters", "component:model-serving", "component:vector-databases", "component:ml-pipelines", "component:high-speed-interconnects", "component:ai-model-supply-chain", "component:ai-evaluation-and-governance-tooling", "DEPENDS_ON_CATEGORY segment:semiconductors", "category:ai-platform-providers", "facility:ai-compute-facility", "service:ai-inference-service", "threat:ai-system-threats", "GUIDED_BY regulation:nist-ai-rmf", "REGULATED_BY regulation:eu-ai-act", "technology:generative-ai", "technology:ai-agents", "technology:liquid-cooling", "DEPENDS_ON_CATEGORY material:electricity", "DEPENDS_ON_CATEGORY material:cooling-water", "DEPENDS_ON_CATEGORY sector:energy", "reliability:capacity-planning", "role:data-scientists", "role:computer-and-information-research-scientists", "course:ai-infrastructure-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: enterprise-architecture
+    name: Enterprise Architecture Intelligence
+    category: Architecture and governance
+    naics: ["5415", "541512"]
+    summary: Enterprise architecture is the practice of planning how an organisation's business capabilities, information, applications and technology fit together. It turns many separate systems into a coherent, governable and secure whole.
+    details:
+      what_it_is: The discipline and supporting tools for describing and guiding an organisation's structure across business, data, application and technology layers, using frameworks such as TOGAF, capability maps, reference architectures and configuration records. Practitioners work inside organisations and in IT consulting and systems design firms classified in NAICS 541512.
+      why_it_matters: Large organisations run hundreds or thousands of interconnected systems. Without architecture, dependencies are invisible, duplication grows, and security and resilience decisions are made in isolation. Architecture makes dependencies explicit so leaders can manage risk, cost and change.
+      major_components:
+        - "Architecture frameworks and methods"
+        - "Business capability maps"
+        - "Reference architectures and standards"
+        - "Zero trust architecture and identity and access management"
+        - "Enterprise integration: APIs, messaging and event platforms"
+        - "IT service management and configuration management databases"
+      value_chain:
+        - "Strategy: business goals and constraints"
+        - "Current-state discovery: inventories, dependencies and capabilities"
+        - "Target-state design: principles, standards and roadmaps"
+        - "Governance: architecture review and change management"
+        - "Implementation by delivery teams and integrators"
+        - "Operation and continuous improvement through service management"
+      key_uses: [Digital transformation planning, Cloud migration and modernisation, Mergers and system consolidation, Security architecture and zero trust programmes, Regulatory compliance mapping, Resilience and dependency analysis]
+      trends:
+        - Zero trust as an organising principle for security architecture
+        - Architecture as code and automated dependency discovery
+        - Knowledge graphs and ontologies to model enterprises
+        - Integration of cost, sustainability and risk data into architecture tools
+        - Business-capability-based planning for AI adoption
+        - Closer links between architecture and operational resilience regulation
+      resilience: "Architecture supports resilience by mapping which business services depend on which applications, data, infrastructure and suppliers. That map is the basis for setting recovery objectives, finding single points of failure and concentration risk, and planning for failure. Zero trust architecture, described in NIST SP 800-207, limits how far an intrusion can spread."
+      sections:
+        - "Layers of an enterprise :: Architects typically describe an organisation in layers: the business capabilities it needs, the information it uses, the applications that support it and the technology those applications run on. Mapping the links between layers shows what would be affected if any one element failed."
+        - "Frameworks and methods :: TOGAF, maintained by The Open Group, is a widely used framework that provides a method for developing architectures and a common vocabulary. Other approaches emphasise capability modelling or lightweight, continuously updated documentation. The value lies less in the framework than in consistent, maintained models."
+        - "Zero trust architecture :: Zero trust replaces implicit trust based on network location with continuous verification of users, devices and requests for each resource. NIST SP 800-207 defines its components, and CISA's Zero Trust Maturity Model helps agencies plan progress across identity, devices, networks, applications and data."
+        - "Configuration and service management :: A configuration management database records IT assets and their relationships, while IT service management processes govern incidents, problems and changes. Accurate configuration data is essential for incident response, impact analysis and vulnerability management."
+        - "Architecture and regulation :: Many regulations and standards expect organisations to know their critical services and dependencies, manage third-party risk and demonstrate resilience. Architecture models provide the evidence base for these expectations and for frameworks such as the NIST Cybersecurity Framework 2.0."
+        - "How to read this module responsibly :: This module uses fictional examples and generic patterns. It does not describe the architecture of any real organisation."
+    sources: [the-open-group-togaf, nist-sp-800-207, cisa-zero-trust, nist-csf-2, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:5415", "BELONGS_TO industry:541512", "component:architecture-frameworks", "component:business-capability-maps", "component:reference-architectures", "component:zero-trust-architecture", "component:enterprise-integration", "component:identity-and-access-management", "component:it-service-management", "component:configuration-management-database", "GUIDED_BY regulation:togaf", "GUIDED_BY regulation:nist-sp-800-207", "GUIDED_BY regulation:nist-csf-2", "service:identity-federation", "PROTECTED_BY control:zero-trust-access", "PROTECTED_BY control:asset-inventory", "PROTECTED_BY control:change-management-control", "reliability:dependency-mapping", "guidance:operational-resilience", "category:it-services-and-consulting", "category:managed-service-providers", "org:the-open-group", "role:computer-systems-analysts", "role:computer-network-architects", "role:computer-and-information-systems-managers", "course:enterprise-architecture-essentials", "course:zero-trust-architecture"]
+    last_verified: 2026-12-20

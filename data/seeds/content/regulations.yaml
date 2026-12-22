@@ -1,0 +1,730 @@
+table: regulatory_documents
+# Laws, regulations, programs, frameworks and standards relevant to the Information Technology Sector.
+# Legal status was re-checked against official pages (Federal Register API, NIST CSRC, CISA, FedRAMP,
+# European Commission, EUR-Lex, whitehouse.gov) and, where noted, against reputable secondary reporting
+# on 2026-12-20. Where a status could not be confirmed from an official source the text says so.
+# Plain-language summaries only: no standard's text is reproduced. Nothing here is legal advice;
+# applicability depends on the facts of each organization and must be confirmed against the official
+# text and with qualified counsel.
+sources:
+  - {slug: fr-api, name: Federal Register API (document metadata), publisher: Office of the Federal Register, url: "https://www.federalregister.gov/developers/documentation/api/v1", license: U.S. Government work (public domain), access_method: api, notes: "Used on 2026-12-20 to confirm publication and effective dates of the CMMC, DFARS, SEC, CIRCIA and executive order documents cited here, and to search for later actions."}
+  - {slug: fr-eo-14144, name: "Executive Order 14144, Strengthening and Promoting Innovation in the Nation's Cybersecurity", publisher: Federal Register, url: "https://www.federalregister.gov/documents/2025/01/17/2025-01470/strengthening-and-promoting-innovation-in-the-nations-cybersecurity", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-eo-14306, name: "Executive Order 14306, Sustaining Select Efforts To Strengthen the Nation's Cybersecurity and Amending Executive Order 13694 and Executive Order 14144", publisher: Federal Register, url: "https://www.federalregister.gov/documents/2025/06/11/2025-10804/sustaining-select-efforts-to-strengthen-the-nations-cybersecurity-and-amending-executive-order-13694", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: omb-m-26-05, name: "OMB M-26-05, Adopting a Risk-based Approach to Software and Hardware Security", publisher: Office of Management and Budget, url: "https://www.whitehouse.gov/wp-content/uploads/2026/01/M-26-05-Adopting-a-Risk-based-Approach-to-Software-and-Hardware-Security.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-circia-nprm, name: "Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) Reporting Requirements (proposed rule, 4 Apr 2024)", publisher: Federal Register / Cybersecurity and Infrastructure Security Agency, url: "https://www.federalregister.gov/documents/2024/04/04/2024-06526/cyber-incident-reporting-for-critical-infrastructure-act-circia-reporting-requirements", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-cmmc-program-rule, name: "Cybersecurity Maturity Model Certification (CMMC) Program (32 CFR part 170 final rule, 15 Oct 2024)", publisher: Federal Register / U.S. Department of Defense, url: "https://www.federalregister.gov/documents/2024/10/15/2024-22905/cybersecurity-maturity-model-certification-cmmc-program", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-cmmc-dfars-rule, name: "DFARS: Assessing Contractor Implementation of Cybersecurity Requirements (DFARS Case 2019-D041, final rule, 10 Sep 2025)", publisher: Federal Register / U.S. Department of Defense, url: "https://www.federalregister.gov/documents/2025/09/10/2025-17359/defense-federal-acquisition-regulation-supplement-assessing-contractor-implementation-of", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: dod-cmmc-phase2-suspension, name: "Implementing Suspension of CMMC Phase II (memorandum, July 2026)", publisher: U.S. Department of Defense (Department of War) CIO, url: "https://dodcio.defense.gov/Portals/0/Documents/Library/ImplementingSuspensionCMMC-PhaseII.pdf", license: U.S. Government work (public domain), access_method: manual, notes: "The host refuses automated requests; contents confirmed through several law-firm summaries published July 2026."}
+  - {slug: ecfr-32-cfr-170, name: "32 CFR part 170, CMMC Program (current eCFR text)", publisher: Office of the Federal Register / GPO, url: "https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-sec-cyber-rule, name: "Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure (Federal Register, 4 Aug 2023)", publisher: Federal Register / U.S. Securities and Exchange Commission, url: "https://www.federalregister.gov/documents/2023/08/04/2023-16194/cybersecurity-risk-management-strategy-governance-and-incident-disclosure", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-bod-22-01, name: "BOD 22-01: Reducing the Significant Risk of Known Exploited Vulnerabilities", publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/binding-operational-directive-22-01", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-secure-by-design-pledge, name: Secure by Design Pledge, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/securebydesign/pledge", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fedramp-20x, name: FedRAMP 20x, publisher: U.S. General Services Administration, url: "https://www.fedramp.gov/20x/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-ai-rmf-page, name: "AI Risk Management Framework (NIST page, including the December 2026 draft update)", publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/itl/ai-risk-management-framework", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-ssdf-r1-draft, name: "SP 800-218 Rev. 1 (initial public draft), SSDF Version 1.2", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/218/r1/ipd", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: eu-nis2-text, name: "Directive (EU) 2022/2555 (NIS2 Directive)", publisher: Publications Office of the European Union, url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj", license: "EU legal texts; reuse permitted with attribution", access_method: manual}
+  - {slug: ec-nis2-transposition, name: NIS2 transposition state of play, publisher: European Commission, url: "https://digital-strategy.ec.europa.eu/en/policies/nis-transposition", license: "European Commission; reuse permitted with attribution", access_method: manual}
+  - {slug: ec-nis2-cjeu-referral, name: "Commission refers Ireland, Spain, France and the Netherlands to the Court of Justice for failing to transpose NIS2 (8 Jul 2026)", publisher: European Commission, url: "https://digital-strategy.ec.europa.eu/en/news/commission-refers-ireland-spain-france-and-netherlands-court-justice-failing-transpose-rules", license: "European Commission; reuse permitted with attribution", access_method: manual}
+  - {slug: eu-ai-act-text, name: "Regulation (EU) 2024/1689 (Artificial Intelligence Act)", publisher: Publications Office of the European Union, url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", license: "EU legal texts; reuse permitted with attribution", access_method: manual}
+  - {slug: eu-ai-omnibus-text, name: "Regulation (EU) 2026/1744 (Digital Omnibus on AI, amending the AI Act)", publisher: Publications Office of the European Union, url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj", license: "EU legal texts; reuse permitted with attribution", access_method: manual}
+  - {slug: eu-cra-text, name: "Regulation (EU) 2024/2847 (Cyber Resilience Act)", publisher: Publications Office of the European Union, url: "https://eur-lex.europa.eu/eli/reg/2024/2847/oj", license: "EU legal texts; reuse permitted with attribution", access_method: manual}
+  - {slug: ec-cra-reporting, name: Cyber Resilience Act reporting obligations, publisher: European Commission, url: "https://digital-strategy.ec.europa.eu/en/policies/cra-reporting", license: "European Commission; reuse permitted with attribution", access_method: manual}
+  - {slug: ecfr, name: Electronic Code of Federal Regulations, publisher: U.S. Government Publishing Office / Office of the Federal Register, url: "https://www.ecfr.gov/", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: nist-csf-2
+    name: NIST Cybersecurity Framework (CSF) 2.0
+    category: Frameworks and standards
+    summary: A voluntary framework that organizes cybersecurity outcomes into six functions (Govern, Identify, Protect, Detect, Respond, Recover). It gives organizations of any size a common language for describing, prioritizing and communicating cyber risk.
+    issuing_authority: National Institute of Standards and Technology (NIST)
+    jurisdiction: United States (voluntary; used internationally)
+    doc_type: voluntary_standard
+    publication_date: "2024-02-26"
+    revision_date: "2024-02-26"
+    effective_date: null
+    legal_status: "Current version. NIST marked two years of CSF 2.0 in February 2026 and continues to publish supporting material (informative references, profiles, quick-start guides); no CSF 2.1 or successor was found as of 2026-12-20. Voluntary unless a contract, regulator or sector program requires it."
+    official_url: "https://www.nist.gov/cyberframework"
+    versions:
+      - {label: Framework 1.0, date: "2014-02-12", change_summary: "First version, developed with industry under Executive Order 13636; five functions (Identify, Protect, Detect, Respond, Recover)."}
+      - {label: Framework 1.1, date: "2018-04-16", change_summary: "Added supply chain risk management, authentication and identity refinements and a self-assessment section."}
+      - {label: CSF 2.0, date: "2024-02-26", change_summary: "Added the Govern function, broadened the audience beyond critical infrastructure, expanded supply chain risk management and added implementation examples, quick-start guides and online informative references."}
+    details:
+      scope: Cybersecurity risk management outcomes for any organization, expressed as Functions, Categories and Subcategories, with Profiles (current and target state) and Tiers (rigor of risk governance and management).
+      applicability: Voluntary for private organizations. U.S. federal agencies use it alongside FISMA and OMB requirements, and several sector regulators and CISA's Cybersecurity Performance Goals map to it. For IT companies it is commonly used to structure security programs, board reporting and supplier assessments.
+      relevant_controls: [cyber-risk-management, executive-accountability, supply-chain-risk-management, roles-and-responsibilities, asset-inventory, risk-assessment, multi-factor-authentication, security-monitoring, incident-response-plan, disaster-recovery, post-incident-review]
+    sources: [nist-csf-2]
+    related: ["org:nist", "regulation:cisa-cpg", "regulation:nist-sp-800-53r5", "regulation:nist-sp-800-61r3", "regulation:iso-27001", "course:nist-csf-2-for-it", "course:it-regulatory-landscape", "control:cyber-risk-management"]
+    last_verified: 2026-12-20
+
+  - slug: nist-sp-800-53r5
+    name: "NIST SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations"
+    category: Frameworks and standards
+    summary: The U.S. federal catalog of security and privacy controls, grouped into families such as access control, configuration management and incident response. Many commercial frameworks, including FedRAMP baselines, are built on it.
+    issuing_authority: National Institute of Standards and Technology (NIST)
+    jurisdiction: United States (mandatory for federal information systems; voluntary elsewhere)
+    doc_type: voluntary_standard
+    publication_date: "2020-09-23"
+    revision_date: "2025-08-27"
+    effective_date: null
+    legal_status: "Current revision (Rev. 5), now at Release 5.2.0 (27 August 2025), which added controls on software update and patch integrity (SA-15(13), SA-24, SI-02(07)) and revised SI-07(12). Required for federal information systems through FISMA, FIPS 200 and OMB policy; voluntary for others. No Revision 6 was found as of 2026-12-20."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+    versions:
+      - {label: Rev. 4, date: "2013-04-30", change_summary: "Expanded catalog including privacy appendix and supply chain controls; superseded by Rev. 5."}
+      - {label: Rev. 5, date: "2020-09-23", change_summary: "Made controls outcome-based and usable by any organization, integrated privacy controls into the catalog and added supply chain risk management and new families; baselines moved to SP 800-53B."}
+      - {label: Rev. 5 update 1, date: "2020-12-10", change_summary: "Errata and editorial update to the Rev. 5 publication."}
+      - {label: Release 5.2.0, date: "2025-08-27", change_summary: "Minor release adding controls and enhancements on secure, reliable software updates and patches, including root-cause analysis of failed updates; matching assessment updates in SP 800-53A."}
+    details:
+      scope: A catalog of controls for information systems and organizations covering 20 families, from access control and audit to supply chain risk management, with tailorable baselines in SP 800-53B and assessment procedures in SP 800-53A.
+      applicability: Federal agencies and contractors operating federal systems apply it through FISMA and agency policy; FedRAMP baselines for cloud services derive from it. Private IT organizations often use it as a reference catalog or map other frameworks to it.
+      relevant_controls: [security-policies, least-privilege, privileged-access-management, secure-configuration, patch-management, change-management-control, centralized-logging, incident-response-plan, supply-chain-risk-management, encryption-in-transit, disaster-recovery]
+    sources: [nist-sp-800-53]
+    related: ["org:nist", "regulation:fisma", "regulation:fedramp", "regulation:nist-sp-800-171r3", "regulation:nist-csf-2", "threat:faulty-updates-and-change-failures", "control:patch-management"]
+    last_verified: 2026-12-20
+
+  - slug: nist-sp-800-218
+    name: "NIST SP 800-218: Secure Software Development Framework (SSDF)"
+    category: Frameworks and standards
+    summary: A set of high-level secure software development practices, grouped into preparing the organization, protecting software, producing well-secured software and responding to vulnerabilities. It is designed to be added to any development life cycle.
+    issuing_authority: National Institute of Standards and Technology (NIST)
+    jurisdiction: United States (voluntary; referenced in federal procurement policy)
+    doc_type: voluntary_standard
+    publication_date: "2022-02-03"
+    revision_date: "2025-12-17"
+    effective_date: null
+    legal_status: "Version 1.1 (February 2022) is the current final version. A draft Rev. 1 (SSDF Version 1.2) was released on 17 December 2025 with comments closing 30 January 2026; no final Rev. 1 was found as of 2026-12-20. The federal self-attestation requirement that relied on the SSDF (OMB M-22-18) was rescinded by OMB M-26-05 in January 2026."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/218/final"
+    versions:
+      - {label: SSDF Version 1.0 (white paper), date: "2020-04-23", change_summary: "Initial set of secure software development practices published as a NIST white paper."}
+      - {label: SP 800-218 (SSDF Version 1.1), date: "2022-02-03", change_summary: "Published as a Special Publication in response to Executive Order 14028, with practices, tasks, implementation examples and references."}
+      - {label: SP 800-218 Rev. 1 initial public draft (SSDF Version 1.2), date: "2025-12-17", change_summary: "Draft update open for comment until 30 January 2026. Draft only; final content not known."}
+    details:
+      scope: Practices and tasks for software producers covering secure development environments, protection of code and build integrity, secure design and testing, and vulnerability response.
+      applicability: Voluntary. Software suppliers to U.S. federal agencies may still be asked about SSDF alignment by individual agencies under the risk-based approach of OMB M-26-05. Widely used by commercial software producers as a benchmark.
+      relevant_controls: [secure-software-development, code-signing, dependency-management, secrets-management, software-inventory, vulnerability-management, vulnerability-disclosure-program]
+    sources: [nist-ssdf, nist-ssdf-r1-draft, omb-m-26-05]
+    related: ["org:nist", "regulation:omb-m-22-18", "regulation:eo-14028", "regulation:cisa-secure-by-design", "threat:software-supply-chain-compromise", "component:software-bill-of-materials", "component:ci-cd-pipelines", "course:software-supply-chain-security"]
+    last_verified: 2026-12-20
+
+  - slug: nist-sp-800-161r1
+    name: "NIST SP 800-161 Rev. 1: Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations"
+    category: Frameworks and standards
+    summary: Guidance on identifying, assessing and responding to cybersecurity risks that come from suppliers, products and services throughout the supply chain, integrated into enterprise risk management.
+    issuing_authority: National Institute of Standards and Technology (NIST)
+    jurisdiction: United States (federal guidance; voluntary elsewhere)
+    doc_type: guidance
+    publication_date: "2022-05-05"
+    revision_date: "2024-11-01"
+    effective_date: null
+    legal_status: "Current. Rev. 1 with updates as of 1 November 2024 is final; NIST added a fillable scoping questionnaire in December 2025. No Revision 2 was found as of 2026-12-20."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final"
+    versions:
+      - {label: SP 800-161 (original), date: "2015-04-08", change_summary: "First NIST guidance on supply chain risk management for federal information systems."}
+      - {label: Rev. 1, date: "2022-05-05", change_summary: "Reorganized around enterprise-level C-SCRM, added SCRM controls and supplemental guidance aligned with SP 800-53 Rev. 5."}
+      - {label: Rev. 1 update 1, date: "2024-11-01", change_summary: "Updates and corrections to Rev. 1, including alignment with later NIST publications."}
+    details:
+      scope: Cybersecurity supply chain risk management across enterprise, mission and operational levels, including supplier assessment, acquisition, criticality analysis and C-SCRM controls.
+      applicability: Federal agencies use it to meet supply chain requirements in FISMA and agency policy. IT vendors, cloud providers and integrators use it to structure supplier programs and to answer customer due-diligence questions.
+      relevant_controls: [supply-chain-risk-management, third-party-risk-management, software-inventory, asset-inventory, risk-assessment, dependency-management]
+    sources: [nist-sp-800-161]
+    related: ["org:nist", "regulation:nist-sp-800-53r5", "threat:software-supply-chain-compromise", "threat:firmware-and-hardware-threats", "guidance:hardware-chain-of-custody", "control:supply-chain-risk-management"]
+    last_verified: 2026-12-20
+
+  - slug: nist-sp-800-207
+    name: "NIST SP 800-207: Zero Trust Architecture"
+    category: Frameworks and standards
+    summary: Defines zero trust as a set of principles that remove implicit trust based on network location, and describes the logical components and deployment models of a zero trust architecture.
+    issuing_authority: National Institute of Standards and Technology (NIST)
+    jurisdiction: United States (federal guidance; voluntary elsewhere)
+    doc_type: guidance
+    publication_date: "2020-08-11"
+    revision_date: null
+    effective_date: null
+    legal_status: "Final and current; no revision was found as of 2026-12-20. Companion practice guides from the NIST National Cybersecurity Center of Excellence build on it."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/207/final"
+    versions:
+      - {label: SP 800-207 (final), date: "2020-08-11", change_summary: "Defined zero trust tenets, the policy engine, policy administrator and policy enforcement point model, and deployment approaches."}
+    details:
+      scope: Zero trust principles, logical architecture components, deployment variations, threats to zero trust architectures and migration considerations.
+      applicability: Voluntary. U.S. federal agencies referenced it in zero trust strategies, and CISA's Zero Trust Maturity Model builds on it. Enterprises use it to plan identity-centric access and segmentation.
+      relevant_controls: [zero-trust-access, least-privilege, multi-factor-authentication, network-segmentation, security-monitoring, encryption-in-transit]
+    sources: [nist-sp-800-207, cisa-zero-trust]
+    related: ["org:nist", "component:zero-trust-architecture", "component:identity-and-access-management", "service:identity-federation", "course:zero-trust-architecture", "control:zero-trust-access"]
+    last_verified: 2026-12-20
+
+  - slug: nist-sp-800-145
+    name: "NIST SP 800-145: The NIST Definition of Cloud Computing"
+    category: Frameworks and standards
+    summary: A short, widely cited definition of cloud computing built on five essential characteristics, three service models and four deployment models. It is the conceptual basis for the Atlas cloud ontology.
+    issuing_authority: National Institute of Standards and Technology (NIST)
+    jurisdiction: United States (reference definition; used internationally)
+    doc_type: guidance
+    publication_date: "2011-09-28"
+    revision_date: null
+    effective_date: null
+    legal_status: "Final and unchanged since 2011; still listed as current by NIST as of 2026-12-20."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/145/final"
+    versions:
+      - {label: SP 800-145 (final), date: "2011-09-28", change_summary: "Final definition after fifteen drafts; five essential characteristics, IaaS/PaaS/SaaS service models and public, private, community and hybrid deployment models."}
+    details:
+      scope: Definitions of on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service; the IaaS, PaaS and SaaS service models; and the public, private, community and hybrid deployment models.
+      applicability: Not a requirement. Used as common vocabulary in procurement, contracts, policy and architecture. Later service types such as functions-as-a-service are not in the original definition.
+      relevant_controls: [cloud-security-posture-management, third-party-risk-management, data-classification]
+    sources: [nist-sp-800-145, nist-sp-500-292]
+    related: ["org:nist", "segment:cloud-computing", "ontology:cloud-computing-concept", "ontology:essential-characteristic", "ontology:service-model", "ontology:deployment-model", "course:cloud-computing-fundamentals", "course:cloud-ontologies-and-knowledge-graphs"]
+    last_verified: 2026-12-20
+
+  - slug: nist-sp-800-61r3
+    name: "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management"
+    category: Frameworks and standards
+    summary: Guidance that places incident response inside overall cybersecurity risk management, organized around the CSF 2.0 functions rather than a stand-alone incident life cycle.
+    issuing_authority: National Institute of Standards and Technology (NIST)
+    jurisdiction: United States (federal guidance; voluntary elsewhere)
+    doc_type: guidance
+    publication_date: "2025-04-03"
+    revision_date: null
+    effective_date: null
+    legal_status: "Final and current (April 2025). It superseded SP 800-61 Rev. 2 (2012). Confirmed on NIST CSRC on 2026-12-20."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+    versions:
+      - {label: SP 800-61 (original), date: "2004-01", change_summary: "First computer security incident handling guide."}
+      - {label: Rev. 1, date: "2008-03", change_summary: "Updated incident handling guidance."}
+      - {label: Rev. 2, date: "2012-08-06", change_summary: "Defined the widely used four-phase incident response life cycle (preparation; detection and analysis; containment, eradication and recovery; post-incident activity)."}
+      - {label: Rev. 3, date: "2025-04-03", change_summary: "Reframed incident response around CSF 2.0 Functions, Categories and Subcategories and broadened the roles involved beyond the incident response team."}
+    details:
+      scope: Preparing for incidents, reducing their number and impact, and improving detection, response and recovery, with recommendations mapped to CSF 2.0 outcomes.
+      applicability: Voluntary for private organizations; used by federal agencies and widely referenced in incident response plans, playbooks and contracts.
+      relevant_controls: [incident-response-plan, incident-communications, forensic-readiness, incident-reporting, centralized-logging, security-monitoring, post-incident-review]
+    sources: [nist-sp-800-61]
+    related: ["org:nist", "regulation:nist-csf-2", "regulation:circia", "course:incident-response-for-it", "reliability:incident-management", "control:incident-response-plan"]
+    last_verified: 2026-12-20
+
+  - slug: nist-sp-800-171r3
+    name: "NIST SP 800-171 Rev. 3: Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations"
+    category: Frameworks and standards
+    summary: Security requirements for protecting Controlled Unclassified Information (CUI) when it is held by contractors and other nonfederal organizations.
+    issuing_authority: National Institute of Standards and Technology (NIST)
+    jurisdiction: United States (applied through federal contracts)
+    doc_type: voluntary_standard
+    publication_date: "2024-05-14"
+    revision_date: null
+    effective_date: null
+    legal_status: "Rev. 3 is NIST's current final version (14 May 2024). For defense contracts, DoD class deviations to DFARS 252.204-7012 and the CMMC rule (32 CFR part 170) still reference Rev. 2; DoD has said it will adopt Rev. 3 through future rulemaking. Which revision applies depends on the contract."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/171/r3/final"
+    versions:
+      - {label: SP 800-171 (original), date: "2015-06", change_summary: "First set of CUI requirements for nonfederal systems."}
+      - {label: Rev. 2, date: "2020-02", change_summary: "Editorial and minor updates; basis for DFARS 252.204-7012 assessments and CMMC Level 2."}
+      - {label: Rev. 3, date: "2024-05-14", change_summary: "Aligned requirements more closely with SP 800-53 Rev. 5, added organization-defined parameters and reorganized the requirement families; total requirement count reduced."}
+    details:
+      scope: Confidentiality protection of CUI in nonfederal systems, covering access control, audit, configuration management, identification and authentication, incident response, media protection, supply chain risk management and other families.
+      applicability: Applies when a federal contract or agreement requires it, most prominently defense contracts under DFARS 252.204-7012 and CMMC. Many IT service providers, cloud providers and software firms serving government customers must meet it.
+      relevant_controls: [multi-factor-authentication, least-privilege, encryption-at-rest, encryption-in-transit, centralized-logging, incident-reporting, secure-configuration, supply-chain-risk-management]
+    sources: [nist-sp-800-171, dod-cmmc]
+    related: ["org:nist", "regulation:cmmc", "regulation:nist-sp-800-53r5", "control:data-classification"]
+    last_verified: 2026-12-20
+
+  - slug: nist-ai-rmf
+    name: NIST AI Risk Management Framework (AI RMF 1.0)
+    category: Frameworks and standards
+    summary: A voluntary framework for managing risks of AI systems across their life cycle, organized around four functions (Govern, Map, Measure, Manage) and characteristics of trustworthy AI.
+    issuing_authority: National Institute of Standards and Technology (NIST)
+    jurisdiction: United States (voluntary; used internationally)
+    doc_type: voluntary_standard
+    publication_date: "2023-01-26"
+    revision_date: "2024-07-26"
+    effective_date: null
+    legal_status: "AI RMF 1.0 remains the current final framework. On 9 December 2026 NIST released an initial public draft of an update, renamed the Super Intelligence Risk Management Framework (SI RMF 2.0), with comments due before 8 February 2027; the draft is described as backward-compatible. Draft only; final content not known."
+    official_url: "https://www.nist.gov/itl/ai-risk-management-framework"
+    versions:
+      - {label: AI RMF 1.0 (NIST AI 100-1), date: "2023-01-26", change_summary: "Initial framework with Govern, Map, Measure and Manage functions, plus a companion Playbook."}
+      - {label: Generative AI Profile (NIST AI 600-1), date: "2024-07-26", change_summary: "Cross-sector profile describing risks specific to or worsened by generative AI and suggested actions."}
+      - {label: SI RMF 2.0 initial public draft, date: "2026-12-09", change_summary: "Draft update and rename of the framework, open for comment until 8 February 2027. Draft only."}
+    details:
+      scope: Risk management for organizations that design, develop, deploy or use AI systems, including governance, context mapping, measurement and risk treatment.
+      applicability: Voluntary. Used by AI developers, AI infrastructure providers and enterprises adopting AI to structure AI governance and to map to obligations such as the EU AI Act.
+      relevant_controls: [cyber-risk-management, risk-assessment, data-classification, third-party-risk-management, anomaly-detection, executive-accountability]
+    sources: [nist-ai-rmf, nist-ai-rmf-page]
+    related: ["org:nist", "segment:ai-infrastructure", "threat:ai-system-threats", "regulation:eu-ai-act", "component:ai-evaluation-and-governance-tooling", "technology:generative-ai", "course:ai-infrastructure-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: cisa-cpg
+    name: CISA Cross-Sector Cybersecurity Performance Goals (CPGs)
+    category: Programs and guidance
+    summary: A short, prioritized set of voluntary cybersecurity practices that CISA recommends to every critical infrastructure owner and operator, chosen for high impact on common threats.
+    issuing_authority: Cybersecurity and Infrastructure Security Agency (CISA)
+    jurisdiction: United States (voluntary)
+    doc_type: guidance
+    publication_date: "2022-10-27"
+    revision_date: "2025"
+    effective_date: null
+    legal_status: "Current version is CPGs 2.0, released by CISA in December 2025. It aligns with NIST CSF 2.0, adds governance, third-party risk, zero trust and incident communication goals, and consolidates the earlier separate IT and OT goals. Voluntary."
+    official_url: "https://www.cisa.gov/cpg"
+    versions:
+      - {label: CPGs 1.0, date: "2022-10-27", change_summary: "First cross-sector baseline of voluntary goals, developed under a 2021 national security memorandum."}
+      - {label: CPGs 1.0.1, date: "2023-03-21", change_summary: "Reorganized goals to align with NIST CSF functions and made minor content updates."}
+      - {label: CPGs 2.0, date: "2025", change_summary: "Released December 2025. Added a governance component and goals on third-party risk, zero trust and incident communication; consolidated IT and OT goals and removed duplicative goals."}
+    details:
+      scope: Baseline practices such as account security, device security, data security, governance and training, vulnerability management, supply chain and incident response, each with cost, impact and complexity indicators.
+      applicability: Voluntary for all critical infrastructure sectors, including IT companies, managed service providers and small organizations that need a prioritized starting point.
+      relevant_controls: [multi-factor-authentication, asset-inventory, patch-management, vulnerability-management, immutable-backups, security-awareness-training, incident-response-plan, third-party-risk-management, executive-accountability, centralized-logging]
+    sources: [cisa-cpg]
+    related: ["org:cisa", "regulation:nist-csf-2", "sector:information-technology", "course:nist-csf-2-for-it"]
+    last_verified: 2026-12-20
+
+  - slug: cisa-secure-by-design
+    name: CISA Secure by Design initiative and pledge
+    category: Programs and guidance
+    summary: A CISA-led initiative urging technology manufacturers to take ownership of customer security outcomes, build security in by default and be transparent about vulnerabilities. Software makers can sign a voluntary pledge to pursue specific goals.
+    issuing_authority: Cybersecurity and Infrastructure Security Agency (CISA), with domestic and international partner agencies
+    jurisdiction: United States and partner countries (voluntary)
+    doc_type: program
+    publication_date: "2023-04-13"
+    revision_date: "2024-05-08"
+    effective_date: null
+    legal_status: "Active and voluntary. CISA continues to accept new pledge signatories and states that it neither enforces nor verifies adherence. Current signatory counts should be checked on CISA's pledge page."
+    official_url: "https://www.cisa.gov/securebydesign"
+    versions:
+      - {label: Initial joint guidance, date: "2023-04-13", change_summary: "CISA and partner agencies published principles and approaches for security-by-design and security-by-default."}
+      - {label: Updated joint guidance, date: "2023-10-25", change_summary: "Expanded guidance with additional international partners and more detail on the three core principles."}
+      - {label: Secure by Design Pledge, date: "2024-05-08", change_summary: "Voluntary pledge for enterprise software manufacturers covering goals such as MFA adoption, eliminating default passwords, reducing vulnerability classes, security patches, vulnerability disclosure policies, CVE transparency and evidence of intrusions."}
+    details:
+      scope: Manufacturer practices across design, development, defaults, vulnerability disclosure and customer-facing security features, with guidance on memory-safe languages and eliminating classes of vulnerabilities.
+      applicability: Voluntary. Aimed at software and hardware manufacturers; customers can use the principles in procurement questions.
+      relevant_controls: [secure-software-development, multi-factor-authentication, secure-configuration, vulnerability-disclosure-program, centralized-logging, vulnerability-management]
+    sources: [cisa-secure-by-design, cisa-secure-by-design-pledge]
+    related: ["org:cisa", "regulation:nist-sp-800-218", "regulation:eu-cyber-resilience-act", "technology:memory-safe-languages", "technology:passkeys", "threat:unpatched-vulnerabilities", "segment:software-engineering"]
+    last_verified: 2026-12-20
+
+  - slug: cisa-bod-22-01
+    name: "CISA Binding Operational Directive 22-01: Reducing the Significant Risk of Known Exploited Vulnerabilities"
+    category: Federal cybersecurity directives
+    summary: Requires U.S. federal civilian agencies to fix vulnerabilities listed in CISA's Known Exploited Vulnerabilities (KEV) catalog within set deadlines. The KEV catalog is public and widely used by others to prioritize patching.
+    issuing_authority: Cybersecurity and Infrastructure Security Agency (CISA)
+    jurisdiction: United States (federal civilian executive branch agencies)
+    doc_type: regulation
+    publication_date: "2021-11-03"
+    revision_date: null
+    effective_date: "2021-11-03"
+    legal_status: "In effect for federal civilian executive branch agencies; CISA continued adding entries to the KEV catalog through December 2026 and no rescission or replacement was found as of 2026-12-20. Not binding on private or state and local organizations, which CISA encourages to use the catalog voluntarily."
+    official_url: "https://www.cisa.gov/binding-operational-directive-22-01"
+    versions:
+      - {label: BOD 22-01, date: "2021-11-03", change_summary: "Established the KEV catalog and remediation deadlines for agencies, together with reporting requirements."}
+    details:
+      scope: Remediation of catalogued, actively exploited vulnerabilities on federal information systems, including internet-facing and internal assets, software and hardware, on-premises and cloud.
+      applicability: Binding on federal civilian agencies. Technology vendors whose products appear in the catalog are affected indirectly through customer demand for patches; many enterprises use KEV as a prioritization input.
+      relevant_controls: [vulnerability-management, patch-management, asset-inventory, software-inventory, threat-intelligence]
+    sources: [cisa-bod-22-01, cisa-kev]
+    related: ["org:cisa", "threat:unpatched-vulnerabilities", "control:vulnerability-management", "regulation:fisma"]
+    last_verified: 2026-12-20
+
+  - slug: circia
+    name: Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA)
+    category: Federal cybersecurity law
+    summary: A federal law directing CISA to issue regulations requiring covered critical infrastructure entities to report substantial cyber incidents within 72 hours and ransom payments within 24 hours. The reporting duties start only when CISA's final rule takes effect.
+    issuing_authority: U.S. Congress (implemented by CISA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2022-03-15"
+    revision_date: "2024-04-04"
+    effective_date: null
+    legal_status: "Statute in force; implementing rule not final. CISA published a proposed rule on 4 April 2024 and held town halls in June 2026. CISA's page states that organizations are not yet required to submit CIRCIA reports. Law-firm reporting indicates a draft final rule went to OMB's Office of Information and Regulatory Affairs in October 2026; a Federal Register search on 2026-12-20 found no final rule published."
+    official_url: "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia"
+    versions:
+      - {label: CIRCIA enacted, date: "2022-03-15", change_summary: "Enacted as part of the Consolidated Appropriations Act, 2022; required CISA to develop reporting regulations."}
+      - {label: Notice of proposed rulemaking, date: "2024-04-04", change_summary: "Proposed definitions of covered entities and covered incidents, report contents and procedures; comment period closed 3 July 2024."}
+      - {label: Town hall meetings, date: "2026-06-15", change_summary: "CISA held town halls (15 to 18 June 2026) to gather further input on scope and burden before finalizing."}
+    details:
+      scope: Reporting of covered cyber incidents and ransom payments by covered entities across critical infrastructure sectors, plus supplemental reports, data preservation and CISA's use and protection of reported information.
+      applicability: Depends on the final rule's definition of covered entities, which is not yet settled. The proposed rule would have covered many IT sector entities, such as those providing IT products or services to the federal government or key software and cloud services. Check the final text when published.
+      relevant_controls: [incident-reporting, incident-response-plan, incident-communications, forensic-readiness, centralized-logging]
+    sources: [cisa-circia, fr-circia-nprm, fr-api]
+    related: ["org:cisa", "regulation:nist-sp-800-61r3", "regulation:sec-cyber-disclosure-rule", "threat:ransomware", "control:incident-reporting", "sector:information-technology"]
+    last_verified: 2026-12-20
+
+  - slug: fedramp
+    name: Federal Risk and Authorization Management Program (FedRAMP)
+    category: Federal cybersecurity programs
+    summary: The U.S. government program that standardizes security assessment and authorization of cloud services used by federal agencies, so that one authorization can be reused across agencies.
+    issuing_authority: U.S. General Services Administration (GSA) FedRAMP Program Management Office, under OMB policy
+    jurisdiction: United States (federal agencies and their cloud service providers)
+    doc_type: program
+    publication_date: "2011-12-08"
+    revision_date: "2025"
+    effective_date: null
+    legal_status: "Active and codified by the FedRAMP Authorization Act (December 2022). FedRAMP is moving to the FedRAMP 20x certification approach: fedramp.gov lists 20x Phase 4 as the active phase (October 2026 into mid-2027) and estimates July 2027 as the point at which new Rev5-based certifications stop being accepted. Check fedramp.gov for current paths."
+    official_url: "https://www.fedramp.gov/"
+    versions:
+      - {label: OMB FedRAMP policy memorandum, date: "2011-12-08", change_summary: "Established FedRAMP as a government-wide approach to cloud security assessment."}
+      - {label: FedRAMP Authorization Act, date: "2022-12-23", change_summary: "Codified FedRAMP in law as part of the FY2023 National Defense Authorization Act."}
+      - {label: OMB M-24-15, date: "2024-07-25", change_summary: "Updated FedRAMP policy to scale the program and emphasize automation and reuse."}
+      - {label: FedRAMP 20x, date: "2025", change_summary: "Announced March 2025. Phased move to automation-driven, outcome-based certifications; Phase 1 completed September 2025, Phase 2 (Moderate pilot) November 2025 to March 2026, Phase 3 April to September 2026, Phase 4 active from October 2026."}
+    details:
+      scope: Security assessment, authorization and continuous monitoring of cloud service offerings used by federal agencies, using baselines derived from NIST SP 800-53 and the newer 20x key security indicators.
+      applicability: Required for cloud services used by federal agencies that hold federal information. Relevant to SaaS, PaaS and IaaS providers selling to government.
+      relevant_controls: [cloud-security-posture-management, centralized-logging, vulnerability-management, secure-configuration, incident-reporting, change-management-control, third-party-risk-management]
+    sources: [fedramp, fedramp-20x]
+    related: ["regulation:nist-sp-800-53r5", "regulation:fisma", "segment:cloud-computing", "component:infrastructure-as-a-service", "component:software-as-a-service", "ontology:cloud-provider", "course:cloud-computing-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: eo-14028
+    name: "Executive Order 14028: Improving the Nation's Cybersecurity"
+    category: Federal cybersecurity policy
+    summary: A 2021 presidential order that directed federal action on threat information sharing, modernizing federal cybersecurity (including zero trust and cloud), software supply chain security, a Cyber Safety Review Board, a standard incident response playbook, and logging.
+    issuing_authority: President of the United States
+    jurisdiction: United States (federal executive branch)
+    doc_type: regulation
+    publication_date: "2021-05-17"
+    revision_date: "2025-06-11"
+    effective_date: "2021-05-12"
+    legal_status: "In effect; no revocation was found as of 2026-12-20. EO 14144 (January 2025) built on it, and EO 14306 (June 2025) substantially amended EO 14144 and removed EO 14144's passage describing EO 14028's threat-sharing direction, but did not amend EO 14028's own text. Several derived policies have since changed; for example, OMB M-22-18, issued under section 4, was rescinded in January 2026."
+    official_url: "https://www.federalregister.gov/documents/2021/05/17/2021-10460/improving-the-nations-cybersecurity"
+    versions:
+      - {label: EO 14028 signed, date: "2021-05-12", change_summary: "Original order; published in the Federal Register 17 May 2021."}
+      - {label: EO 14144 (related order), date: "2025-01-17", change_summary: "Strengthening and Promoting Innovation in the Nation's Cybersecurity; built on EO 14028 with further directives on software attestation, cloud, identity and other topics."}
+      - {label: EO 14306 (amends EO 14144), date: "2025-06-11", change_summary: "Signed 6 June 2025; amended EO 14144 and EO 13694, removing many directives and deadlines, including the requirement to put CISA attestation requirements into the FAR."}
+      - {label: OMB M-26-05 (derived policy change), date: "2026-01-23", change_summary: "Rescinded OMB M-22-18 and M-23-16, which had implemented the EO 14028 secure software attestation approach."}
+    details:
+      scope: Federal civilian agency cybersecurity, federal procurement of software and IT services, information sharing between government and service providers, and incident response coordination.
+      applicability: Binds federal agencies. IT companies are affected through procurement conditions and agency implementation; check current implementing memoranda and contract clauses rather than the order alone.
+      relevant_controls: [zero-trust-access, multi-factor-authentication, encryption-at-rest, encryption-in-transit, centralized-logging, endpoint-detection-and-response, secure-software-development, incident-reporting]
+    sources: [whitehouse-eo-14028, fr-eo-14144, fr-eo-14306, omb-m-26-05, fr-api]
+    related: ["regulation:omb-m-22-18", "regulation:nist-sp-800-218", "regulation:nist-sp-800-207", "regulation:fedramp", "incident:solarwinds-orion-2020", "org:cisa", "org:nist"]
+    last_verified: 2026-12-20
+
+  - slug: omb-m-22-18
+    name: "OMB M-22-18: Enhancing the Security of the Software Supply Chain through Secure Software Development Practices (rescinded)"
+    category: Federal cybersecurity policy
+    summary: A 2022 OMB memorandum that required federal agencies to obtain self-attestations from software producers that they followed secure development practices aligned with NIST guidance. It was rescinded in January 2026.
+    issuing_authority: Office of Management and Budget (OMB)
+    jurisdiction: United States (federal agencies)
+    doc_type: guidance
+    publication_date: "2022-09-14"
+    revision_date: "2023-06-09"
+    effective_date: "2022-09-14"
+    legal_status: "Rescinded. OMB M-26-05 (23 January 2026) rescinded M-22-18 and its update M-23-16 and replaced the uniform attestation requirement with an agency-led, risk-based approach; agencies may still choose to use the Common Form and SBOMs. Kept here for historical context."
+    official_url: "https://www.whitehouse.gov/wp-content/uploads/2022/09/M-22-18.pdf"
+    versions:
+      - {label: M-22-18, date: "2022-09-14", change_summary: "Required agencies to obtain producer self-attestations of conformance with NIST secure development guidance; permitted agencies to request SBOMs and other artifacts."}
+      - {label: M-23-16, date: "2023-06-09", change_summary: "Updated timelines and clarified scope; established use of the CISA secure software development attestation Common Form."}
+      - {label: Rescinded by M-26-05, date: "2026-01-23", change_summary: "OMB rescinded M-22-18 and M-23-16 in favor of agency-specific, risk-based software and hardware security decisions."}
+    details:
+      scope: Software used by federal agencies, including firmware, operating systems, applications and services, developed or significantly modified after the memo's effective date.
+      applicability: No longer in effect. Relevant historically and because some agencies may continue to request attestations or SBOMs under their own risk-based policies.
+      relevant_controls: [secure-software-development, software-inventory, supply-chain-risk-management, dependency-management, code-signing]
+    sources: [omb-m-22-18, omb-m-26-05]
+    related: ["regulation:eo-14028", "regulation:nist-sp-800-218", "component:software-bill-of-materials", "threat:software-supply-chain-compromise", "course:software-supply-chain-security"]
+    last_verified: 2026-12-20
+
+  - slug: chips-and-science-act
+    name: CHIPS and Science Act of 2022
+    category: Industrial policy law
+    summary: A federal law that funded incentives for semiconductor manufacturing, research and workforce in the United States, created an investment tax credit for semiconductor manufacturing and authorized broader science and technology programs.
+    issuing_authority: U.S. Congress (implemented mainly by the Department of Commerce and the Treasury)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2022-08-09"
+    revision_date: "2025-07-04"
+    effective_date: "2022-08-09"
+    legal_status: "In force (Public Law 117-167). The section 48D advanced manufacturing investment credit was raised from 25% to 35% for property placed in service after 2025 by 2025 tax legislation; it still applies only to projects that begin construction before 1 January 2027, and extension bills were pending but not confirmed enacted as of 2026-12-20. Program administration has changed since 2025; check the Commerce Department's CHIPS pages for current award status."
+    official_url: "https://www.nist.gov/chips"
+    versions:
+      - {label: CHIPS and Science Act enacted, date: "2022-08-09", change_summary: "Appropriated CHIPS for America funds for manufacturing incentives and R&D, created the section 48D credit and authorized science programs."}
+      - {label: Section 48D credit increase, date: "2025-07-04", change_summary: "2025 budget reconciliation law increased the credit rate to 35% for property placed in service after 31 December 2025; construction start deadline unchanged."}
+    details:
+      scope: Semiconductor manufacturing incentives, research and development programs (including the National Semiconductor Technology Center and advanced packaging programs), workforce initiatives and a semiconductor manufacturing investment tax credit.
+      applicability: Relevant to semiconductor fabricators, equipment makers, packaging firms and recipients of CHIPS awards, which carry conditions set in individual award agreements.
+      relevant_controls: [supply-chain-risk-management, risk-assessment]
+    sources: [nist-chips, congress-gov]
+    related: ["segment:semiconductors", "facility:semiconductor-fab", "facility:assembly-and-test-facility", "component:wafer-fabrication", "component:advanced-packaging", "org:semi", "org:nist", "course:semiconductors-101"]
+    last_verified: 2026-12-20
+
+  - slug: fisma
+    name: Federal Information Security Modernization Act of 2014 (FISMA)
+    category: Federal cybersecurity law
+    summary: The core U.S. law requiring federal agencies to run risk-based information security programs, with NIST setting standards, OMB overseeing policy and CISA supporting operations.
+    issuing_authority: U.S. Congress (implemented by OMB, NIST and CISA)
+    jurisdiction: United States (federal agencies and systems operated on their behalf)
+    doc_type: law
+    publication_date: "2014-12-18"
+    revision_date: null
+    effective_date: "2014-12-18"
+    legal_status: "In force (Public Law 113-283), which updated the 2002 Federal Information Security Management Act. Reform bills were reported by congressional committees in 2024, but no enacted amendment was found as of 2026-12-20; status not fully re-verified on congress.gov."
+    official_url: "https://www.cisa.gov/topics/cyber-threats-and-advisories/federal-information-security-modernization-act"
+    versions:
+      - {label: Federal Information Security Management Act of 2002, date: "2002-12-17", change_summary: "Title III of the E-Government Act; established agency information security program requirements and NIST's standards role."}
+      - {label: Federal Information Security Modernization Act of 2014, date: "2014-12-18", change_summary: "Clarified OMB and DHS roles, emphasized continuous monitoring and updated incident notification to Congress."}
+    details:
+      scope: Information security programs for federal agencies and contractors operating federal information systems, including risk assessment, security controls, continuous monitoring, incident response and annual reporting.
+      applicability: Applies to federal agencies and flows down to IT contractors and cloud providers that operate systems or process information on agencies' behalf.
+      relevant_controls: [cyber-risk-management, risk-assessment, security-policies, security-monitoring, incident-reporting, asset-inventory, security-awareness-training]
+    sources: [congress-gov, nist-sp-800-53]
+    related: ["regulation:nist-sp-800-53r5", "regulation:fedramp", "regulation:cisa-bod-22-01", "org:nist", "org:cisa"]
+    last_verified: 2026-12-20
+
+  - slug: sec-cyber-disclosure-rule
+    name: "SEC Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure rule"
+    category: Securities regulation
+    summary: An SEC rule requiring U.S. public companies to disclose material cybersecurity incidents on Form 8-K (Item 1.05) and to describe cyber risk management, strategy and governance in annual reports (Regulation S-K Item 106).
+    issuing_authority: U.S. Securities and Exchange Commission (SEC)
+    jurisdiction: United States (SEC registrants, including foreign private issuers via Forms 6-K and 20-F)
+    doc_type: regulation
+    publication_date: "2023-08-04"
+    revision_date: null
+    effective_date: "2023-09-05"
+    legal_status: "In force. Industry petitions and April 2026 comment letters in the SEC's Regulation S-K review urged rescinding or narrowing Item 1.05 and Item 106, but a Federal Register search on 2026-12-20 found no final SEC action rescinding them."
+    official_url: "https://www.sec.gov/rules-regulations/2023/07/s7-09-22"
+    versions:
+      - {label: Proposed rule, date: "2022-03-09", change_summary: "Proposed incident disclosure and risk management, strategy and governance disclosures."}
+      - {label: Final rule adopted, date: "2023-07-26", change_summary: "Adopted Form 8-K Item 1.05 (four business days after a materiality determination, with a national-security delay mechanism) and Regulation S-K Item 106; published 4 August 2023, effective 5 September 2023."}
+      - {label: Compliance dates, date: "2023-12-18", change_summary: "Item 1.05 disclosures required from 18 December 2023 (smaller reporting companies from 15 June 2024); annual Item 106 disclosures for fiscal years ending on or after 15 December 2023."}
+    details:
+      scope: Public company disclosure of material cybersecurity incidents and of processes for assessing, identifying and managing cyber risk, board oversight and management's role.
+      applicability: Applies to SEC registrants, which include many IT sector companies. Private companies are affected indirectly when they are suppliers whose incidents may be material to a public customer.
+      relevant_controls: [incident-reporting, incident-communications, executive-accountability, cyber-risk-management, third-party-risk-management]
+    sources: [sec-cyber-rule, fr-sec-cyber-rule, fr-api]
+    related: ["regulation:circia", "control:incident-reporting", "control:executive-accountability", "threat:data-breaches", "course:it-regulatory-landscape"]
+    last_verified: 2026-12-20
+
+  - slug: nis2-directive
+    name: "NIS2 Directive (Directive (EU) 2022/2555)"
+    category: European Union law
+    summary: An EU directive setting cybersecurity risk management and incident reporting obligations for essential and important entities across many sectors, including digital infrastructure, ICT service management and digital providers.
+    issuing_authority: European Parliament and Council of the European Union
+    jurisdiction: European Union (through national transposition laws)
+    doc_type: law
+    publication_date: "2022-12-27"
+    revision_date: null
+    effective_date: "2023-01-16"
+    legal_status: "In force; Member States had to transpose it by 17 October 2024. Transposition remains incomplete: the Commission sent reasoned opinions to 19 Member States in May 2025 and on 8 July 2026 referred Ireland, Spain, France and the Netherlands to the Court of Justice. Obligations apply through each country's national law, so check the relevant national transposition."
+    official_url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj"
+    versions:
+      - {label: NIS Directive (EU) 2016/1148, date: "2016-07-06", change_summary: "First EU-wide cybersecurity directive for operators of essential services and digital service providers; repealed by NIS2."}
+      - {label: NIS2 adopted, date: "2022-12-14", change_summary: "Expanded sector scope, introduced essential and important entity categories, management accountability, supply chain security and staged incident reporting."}
+      - {label: Transposition deadline, date: "2024-10-17", change_summary: "Member States required to adopt national measures; applied from 18 October 2024."}
+      - {label: Court referral of four Member States, date: "2026-07-08", change_summary: "Commission referred Ireland, Spain, France and the Netherlands to the Court of Justice for failing to notify full transposition."}
+    details:
+      scope: Cybersecurity risk management measures, management body accountability, supply chain security, incident notification (early warning, notification and final report) and supervision for entities in listed sectors, including DNS providers, TLD registries, cloud and data center providers, content delivery networks, managed service and security service providers.
+      applicability: Applies to medium and large entities in covered sectors operating in the EU, and to some entities regardless of size (for example certain DNS and TLD services). Non-EU providers offering covered services in the EU may need to designate a representative.
+      relevant_controls: [cyber-risk-management, executive-accountability, supply-chain-risk-management, incident-reporting, incident-response-plan, multi-factor-authentication, encryption-in-transit, disaster-recovery, security-awareness-training]
+    sources: [eu-nis2-text, ec-nis2-transposition, ec-nis2-cjeu-referral, eur-lex]
+    related: ["regulation:eu-cyber-resilience-act", "regulation:eu-ai-act", "component:domain-name-system", "component:content-delivery-networks", "facility:hyperscale-data-center", "category:managed-service-providers", "course:it-regulatory-landscape"]
+    last_verified: 2026-12-20
+
+  - slug: eu-ai-act
+    name: "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)"
+    category: European Union law
+    summary: An EU regulation that sets risk-based rules for AI systems, banning some practices, imposing requirements on high-risk systems and setting obligations for general-purpose AI models.
+    issuing_authority: European Parliament and Council of the European Union
+    jurisdiction: European Union (directly applicable)
+    doc_type: regulation
+    publication_date: "2024-07-12"
+    revision_date: "2026-07-24"
+    effective_date: "2024-08-01"
+    legal_status: "In force with phased application. Prohibitions and AI literacy duties applied from 2 February 2025 and general-purpose AI model obligations from 2 August 2025. The Digital Omnibus on AI (Regulation (EU) 2026/1744, in force 27 July 2026) postponed high-risk obligations; secondary summaries report new dates of 2 December 2027 for Annex III systems and 2 August 2028 for systems in Annex I products. Confirm exact dates in the consolidated text on EUR-Lex."
+    official_url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    versions:
+      - {label: AI Act published, date: "2024-07-12", change_summary: "Published in the Official Journal; entered into force 1 August 2024."}
+      - {label: Prohibitions and AI literacy apply, date: "2025-02-02", change_summary: "Bans on unacceptable-risk practices and AI literacy obligations started to apply."}
+      - {label: General-purpose AI obligations apply, date: "2025-08-02", change_summary: "Obligations for providers of general-purpose AI models and governance provisions started to apply."}
+      - {label: Digital Omnibus on AI (Regulation (EU) 2026/1744), date: "2026-07-24", change_summary: "Adopted 8 July 2026, published 24 July 2026, in force 27 July 2026; postponed high-risk application dates and made other targeted amendments."}
+    details:
+      scope: Placing on the market, putting into service and use of AI systems in the EU, with tiers for prohibited practices, high-risk systems, transparency obligations and general-purpose AI models.
+      applicability: Applies to providers, deployers, importers and distributors of AI systems in the EU market, including non-EU providers. AI infrastructure and platform providers are affected mainly through general-purpose model obligations and downstream customer requirements.
+      relevant_controls: [cyber-risk-management, risk-assessment, data-classification, centralized-logging, incident-reporting, executive-accountability]
+    sources: [eu-ai-act-text, eu-ai-omnibus-text, eur-lex]
+    related: ["regulation:nist-ai-rmf", "segment:ai-infrastructure", "technology:generative-ai", "technology:ai-agents", "threat:ai-system-threats", "category:ai-platform-providers", "course:ai-infrastructure-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: eu-cyber-resilience-act
+    name: "EU Cyber Resilience Act (Regulation (EU) 2024/2847)"
+    category: European Union law
+    summary: An EU regulation setting cybersecurity requirements for hardware and software products with digital elements placed on the EU market, including secure design, vulnerability handling, security updates and reporting of actively exploited vulnerabilities.
+    issuing_authority: European Parliament and Council of the European Union
+    jurisdiction: European Union (directly applicable)
+    doc_type: regulation
+    publication_date: "2024-11-20"
+    revision_date: null
+    effective_date: "2024-12-10"
+    legal_status: "In force with phased application. Manufacturer reporting of actively exploited vulnerabilities and severe incidents through ENISA's Single Reporting Platform has applied since 11 September 2026; provisions on conformity assessment bodies applied from 11 June 2026; the main product obligations apply from 11 December 2027."
+    official_url: "https://eur-lex.europa.eu/eli/reg/2024/2847/oj"
+    versions:
+      - {label: CRA published, date: "2024-11-20", change_summary: "Published in the Official Journal; entered into force 10 December 2024."}
+      - {label: Conformity assessment body provisions apply, date: "2026-06-11", change_summary: "Rules on notification of conformity assessment bodies started to apply."}
+      - {label: Reporting obligations apply, date: "2026-09-11", change_summary: "Manufacturers must report actively exploited vulnerabilities and severe incidents (early warning within 24 hours, notification within 72 hours, final report later)."}
+      - {label: Main obligations apply, date: "2027-12-11", change_summary: "Essential cybersecurity requirements, conformity assessment and CE marking obligations apply."}
+    details:
+      scope: Products with digital elements, meaning hardware and software and their remote data processing, with exclusions for some products covered by sector-specific EU law. Defines default, important and critical product classes with different conformity routes, plus obligations for open-source software stewards.
+      applicability: Applies to manufacturers, importers and distributors of products with digital elements made available in the EU, including non-EU manufacturers. Reporting applies to products already on the market.
+      relevant_controls: [secure-software-development, vulnerability-management, vulnerability-disclosure-program, incident-reporting, software-inventory, secure-configuration, patch-management]
+    sources: [eu-cra-text, ec-cra-reporting, eur-lex]
+    related: ["regulation:nis2-directive", "regulation:cisa-secure-by-design", "component:software-bill-of-materials", "component:open-source-dependencies", "threat:unpatched-vulnerabilities", "category:software-publishers", "guidance:open-source-sustainability"]
+    last_verified: 2026-12-20
+
+  - slug: iso-27001
+    name: "ISO/IEC 27001: Information security management systems — Requirements"
+    category: Frameworks and standards
+    summary: An international standard specifying requirements for establishing, running and continually improving an information security management system (ISMS). Organizations can be independently certified against it.
+    issuing_authority: International Organization for Standardization (ISO) and International Electrotechnical Commission (IEC), through ISO/IEC JTC 1/SC 27
+    jurisdiction: International (voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2022-10-25"
+    revision_date: "2024-02-23"
+    effective_date: null
+    legal_status: "Current edition ISO/IEC 27001:2022, amended by Amd 1:2024 (climate action changes). The transition period for certificates against the 2013 edition ended in October 2025. Voluntary; often required by customers or contracts."
+    official_url: "https://www.iso.org/standard/27001"
+    versions:
+      - {label: ISO/IEC 27001:2005, date: "2005-10", change_summary: "First edition, derived from BS 7799-2."}
+      - {label: ISO/IEC 27001:2013, date: "2013-10", change_summary: "Aligned with the ISO high-level structure for management systems; Annex A with 114 controls."}
+      - {label: ISO/IEC 27001:2022, date: "2022-10-25", change_summary: "Annex A realigned with ISO/IEC 27002:2022 into four themes and 93 controls, including new controls such as threat intelligence and cloud services security."}
+      - {label: Amd 1:2024, date: "2024-02-23", change_summary: "Climate action amendment asking organizations to consider whether climate change is a relevant issue for the management system."}
+    details:
+      scope: Requirements for an ISMS (context, leadership, planning, support, operation, performance evaluation and improvement) with a reference set of information security controls in Annex A.
+      applicability: Voluntary. Widely used by cloud providers, SaaS companies, data center operators and IT service firms to demonstrate security governance to customers.
+      relevant_controls: [cyber-risk-management, security-policies, risk-assessment, asset-inventory, roles-and-responsibilities, third-party-risk-management]
+    sources: [iso-27001]
+    related: ["org:iso-iec-jtc1", "regulation:soc-2", "regulation:csa-ccm", "regulation:nist-csf-2", "regulation:iso-22301"]
+    last_verified: 2026-12-20
+
+  - slug: iso-22301
+    name: "ISO 22301: Security and resilience — Business continuity management systems — Requirements"
+    category: Frameworks and standards
+    summary: An international standard specifying requirements for a business continuity management system that helps organizations prepare for, respond to and recover from disruptions.
+    issuing_authority: International Organization for Standardization (ISO), Technical Committee ISO/TC 292
+    jurisdiction: International (voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2019-10-30"
+    revision_date: "2024-02"
+    effective_date: null
+    legal_status: "Current edition ISO 22301:2019 with Amd 1:2024 (climate action changes). Voluntary; certification available. Status checked through ISO and national standards body listings on 2026-12-20."
+    official_url: "https://www.iso.org/standard/75106.html"
+    versions:
+      - {label: ISO 22301:2012, date: "2012-05", change_summary: "First edition, replacing national standards such as BS 25999-2."}
+      - {label: ISO 22301:2019, date: "2019-10-30", change_summary: "Second edition; streamlined requirements and clarified business continuity strategies and solutions."}
+      - {label: Amd 1:2024, date: "2024-02", change_summary: "Climate action amendment adding consideration of climate change as a potentially relevant issue."}
+    details:
+      scope: Requirements for planning, establishing, operating, monitoring and improving a business continuity management system, including business impact analysis, risk assessment, continuity strategies, plans and exercising.
+      applicability: Voluntary. Used by data center operators, cloud and managed service providers and IT departments to structure continuity and recovery programs.
+      relevant_controls: [disaster-recovery, backup-restore-testing, resilience-testing, incident-response-plan, risk-assessment]
+    sources: [iso-22301]
+    related: ["regulation:iso-27001", "guidance:business-continuity-planning", "guidance:recovery-objectives", "control:disaster-recovery", "course:databases-and-data-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: soc-2
+    name: SOC 2 (System and Organization Controls) reporting framework
+    category: Assurance frameworks
+    summary: An attestation report in which an independent CPA firm examines a service organization's controls relevant to security, availability, processing integrity, confidentiality and privacy, using the AICPA Trust Services Criteria.
+    issuing_authority: American Institute of Certified Public Accountants (AICPA)
+    jurisdiction: United States (used internationally; voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2017"
+    revision_date: "2022"
+    effective_date: null
+    legal_status: "The 2017 Trust Services Criteria with revised points of focus (2022) remain the current criteria as of 2026-12-20; a further revision has been reported as under development but was not confirmed from an AICPA primary source. Voluntary; frequently required by customers."
+    official_url: "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+    versions:
+      - {label: 2017 Trust Services Criteria, date: "2017", change_summary: "Restructured criteria aligned with the COSO 2013 internal control framework."}
+      - {label: Revised points of focus, date: "2022", change_summary: "Updated non-mandatory points of focus (for example on secure development and privacy) without changing the criteria."}
+    details:
+      scope: Controls at a service organization relevant to the Trust Services Categories selected for the examination; Type 1 reports cover design at a point in time and Type 2 reports cover operating effectiveness over a period.
+      applicability: Voluntary. Common for SaaS, cloud, data center and managed service providers whose customers need assurance over outsourced services.
+      relevant_controls: [security-policies, change-management-control, centralized-logging, least-privilege, third-party-risk-management, disaster-recovery, incident-response-plan]
+    sources: [aicpa-soc2]
+    related: ["regulation:iso-27001", "regulation:csa-ccm", "category:cloud-and-hosting-providers", "control:third-party-risk-management"]
+    last_verified: 2026-12-20
+
+  - slug: pci-dss
+    name: Payment Card Industry Data Security Standard (PCI DSS)
+    category: Industry standards
+    summary: A security standard for organizations that store, process or transmit payment card data, maintained by the PCI Security Standards Council and enforced through card brand and acquirer contracts.
+    issuing_authority: PCI Security Standards Council
+    jurisdiction: International (contractual)
+    doc_type: voluntary_standard
+    publication_date: "2022-03-31"
+    revision_date: "2024-06-11"
+    effective_date: "2024-03-31"
+    legal_status: "PCI DSS v4.0.1 (June 2024) is the only active version; requirements that were future-dated became mandatory on 31 March 2025. The Council ran a request-for-comments on v4.0.1 in mid-2026; no successor version was confirmed as of 2026-12-20. Compliance is a contractual obligation rather than law."
+    official_url: "https://www.pcisecuritystandards.org/"
+    versions:
+      - {label: PCI DSS 1.0, date: "2004-12", change_summary: "First unified standard combining card brand security programs."}
+      - {label: PCI DSS 3.2.1, date: "2018-05", change_summary: "Minor revision; retired 31 March 2024."}
+      - {label: PCI DSS 4.0, date: "2022-03-31", change_summary: "Major revision adding a customized approach, expanded MFA and authentication requirements and future-dated requirements; retired 31 December 2024."}
+      - {label: PCI DSS 4.0.1, date: "2024-06-11", change_summary: "Limited revision clarifying guidance and correcting errors without adding new requirements."}
+    details:
+      scope: Security of cardholder data environments, covering network security controls, secure configurations, data protection, vulnerability management, access control, logging and monitoring, testing and security policies.
+      applicability: Applies to merchants, payment processors and service providers that handle cardholder data, including cloud, hosting and managed service providers that support them.
+      relevant_controls: [network-segmentation, encryption-at-rest, encryption-in-transit, multi-factor-authentication, centralized-logging, vulnerability-management, secure-configuration, security-policies]
+    sources: [pci-ssc]
+    related: ["threat:data-breaches", "control:encryption-at-rest", "control:network-segmentation", "category:cloud-and-hosting-providers"]
+    last_verified: 2026-12-20
+
+  - slug: cmmc
+    name: Cybersecurity Maturity Model Certification (CMMC) Program
+    category: Federal procurement requirements
+    summary: A U.S. Department of Defense program that verifies whether defense contractors protect Federal Contract Information and Controlled Unclassified Information, using three levels and self-assessments or independent assessments.
+    issuing_authority: U.S. Department of Defense (styled Department of War since 2025)
+    jurisdiction: United States (defense contracts)
+    doc_type: regulation
+    publication_date: "2024-10-15"
+    revision_date: "2025-09-10"
+    effective_date: "2024-12-16"
+    legal_status: "In force. The program rule (32 CFR part 170) took effect 16 December 2024 and the DFARS contract rule (48 CFR, DFARS Case 2019-D041) on 10 November 2025, starting Phase 1 (self-assessments). On 13 July 2026 DoD suspended Phase 2, which was due to require third-party (C3PAO) Level 2 assessments from 10 November 2026, pending a reform review; Level 1 and Level 2 self-assessments continue. The outcome of the review was not verified as of 2026-12-20."
+    official_url: "https://dodcio.defense.gov/CMMC/"
+    versions:
+      - {label: CMMC 1.0, date: "2020-01-31", change_summary: "Original five-level model; implemented through an interim DFARS rule in 2020 and later replaced."}
+      - {label: CMMC 2.0 announced, date: "2021-11-04", change_summary: "Streamlined to three levels aligned with FAR 52.204-21, NIST SP 800-171 and selected SP 800-172 requirements."}
+      - {label: Program rule (32 CFR part 170), date: "2024-10-15", change_summary: "Final rule establishing CMMC levels, assessment types and the assessment ecosystem; effective 16 December 2024."}
+      - {label: DFARS contract rule, date: "2025-09-10", change_summary: "Final rule adding CMMC clauses to defense solicitations and contracts; effective 10 November 2025 with phased rollout."}
+      - {label: Phase 2 suspended, date: "2026-07-13", change_summary: "DoD suspended Phase 2 milestones and barred new C3PAO and Level 3 designations during a reform review; self-assessments continue."}
+    details:
+      scope: Cybersecurity requirements and assessments for contractors and subcontractors handling Federal Contract Information (Level 1) or Controlled Unclassified Information (Levels 2 and 3), including affirmations by senior officials.
+      applicability: Applies when a defense solicitation or contract specifies a CMMC level. IT service providers, cloud providers and software firms in the defense supply chain may be in scope, including through flow-down to subcontractors.
+      relevant_controls: [multi-factor-authentication, least-privilege, centralized-logging, incident-reporting, secure-configuration, encryption-at-rest, supply-chain-risk-management, executive-accountability]
+    sources: [dod-cmmc, fr-cmmc-program-rule, fr-cmmc-dfars-rule, ecfr-32-cfr-170, dod-cmmc-phase2-suspension, fr-api]
+    related: ["regulation:nist-sp-800-171r3", "regulation:nist-sp-800-53r5", "sector:defense-industrial-base", "control:supply-chain-risk-management"]
+    last_verified: 2026-12-20
+
+  - slug: csa-ccm
+    name: Cloud Security Alliance Cloud Controls Matrix (CCM)
+    category: Frameworks and standards
+    summary: A cloud-specific control framework that lists security controls across domains and shows which party (provider or customer) is typically responsible, with mappings to other standards.
+    issuing_authority: Cloud Security Alliance (CSA)
+    jurisdiction: International (voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2021-01-21"
+    revision_date: "2026-01-27"
+    effective_date: null
+    legal_status: "Current version CCM v4.1, released January 2026 (17 domains, 207 controls), with a transition period from v4.0 for CSA STAR assessments. Voluntary."
+    official_url: "https://cloudsecurityalliance.org/research/cloud-controls-matrix"
+    versions:
+      - {label: CCM v3.0.1, date: "2014", change_summary: "Widely used earlier version with mappings to other frameworks."}
+      - {label: CCM v4.0, date: "2021-01-21", change_summary: "Restructured into 17 domains, added a logging and monitoring domain and many new controls; companion CAIQ v4 questionnaire."}
+      - {label: CCM v4.1, date: "2026-01-27", change_summary: "Updated controls (17 domains, 207 controls) with updated CAIQ, implementation and auditing guidelines."}
+    details:
+      scope: Cloud security controls across domains such as identity and access management, data security, application security, logging and monitoring, supply chain and infrastructure security, with shared-responsibility guidance.
+      applicability: Voluntary. Used by cloud providers for CSA STAR self-assessments and certifications, and by customers for due diligence.
+      relevant_controls: [cloud-security-posture-management, encryption-at-rest, key-management, least-privilege, centralized-logging, third-party-risk-management, api-security]
+    sources: [csa-ccm]
+    related: ["org:cloud-security-alliance", "ontology:shared-responsibility", "segment:cloud-computing", "regulation:iso-27001", "regulation:soc-2", "threat:cloud-misconfiguration"]
+    last_verified: 2026-12-20
+
+  - slug: togaf
+    name: The TOGAF Standard (10th Edition)
+    category: Architecture frameworks
+    summary: A widely used enterprise architecture framework whose Architecture Development Method (ADM) guides how organizations plan, design and govern their business, data, application and technology architectures.
+    issuing_authority: The Open Group
+    jurisdiction: International (voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2022-04-25"
+    revision_date: null
+    effective_date: null
+    legal_status: "The 10th Edition (launched April 2022, with later updates and corrigenda) is current; no new edition was found as of 2026-12-20. Voluntary; commercial use requires a license from The Open Group."
+    official_url: "https://www.opengroup.org/togaf"
+    versions:
+      - {label: TOGAF 9.1, date: "2011", change_summary: "Earlier edition widely used for certification."}
+      - {label: TOGAF 9.2, date: "2018", change_summary: "Updated content metamodel and guidance."}
+      - {label: TOGAF Standard 10th Edition, date: "2022-04-25", change_summary: "Restructured into a modular fundamental content set and series guides for easier, more flexible use."}
+    details:
+      scope: Enterprise architecture method (ADM), content framework, governance, capability planning and series guides covering topics such as business architecture and security architecture.
+      applicability: Voluntary. Used by enterprise architects in IT organizations and consulting firms to structure architecture work and governance.
+      relevant_controls: [cyber-risk-management, asset-inventory, change-management-control]
+    sources: [the-open-group-togaf]
+    related: ["org:the-open-group", "segment:enterprise-architecture", "component:architecture-frameworks", "component:business-capability-maps", "course:enterprise-architecture-essentials"]
+    last_verified: 2026-12-20

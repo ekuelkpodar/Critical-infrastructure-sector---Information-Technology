@@ -1,0 +1,451 @@
+{
+ "contract": "ci-intelligence-indicators",
+ "contract_version": "0.1",
+ "source_system": "it-intelligence-atlas",
+ "tenant_ref": "TENANT",
+ "generated_at": "2026-12-20T20:50:23+00:00",
+ "data_label": "imported",
+ "records": [
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-it-series.employment.naics-334",
+   "value": 1010800.0,
+   "unit": "count",
+   "as_of": "2026-11-12T00:00:00+00:00",
+   "source_ref": "Current Employment Statistics (https://www.bls.gov/ces/) dataset bls-it-series version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-it-series.employment.naics-3344",
+   "value": 378800.0,
+   "unit": "count",
+   "as_of": "2026-11-12T00:00:00+00:00",
+   "source_ref": "Current Employment Statistics (https://www.bls.gov/ces/) dataset bls-it-series version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-it-series.employment.naics-51",
+   "value": 2739000.0,
+   "unit": "count",
+   "as_of": "2026-11-12T00:00:00+00:00",
+   "source_ref": "Current Employment Statistics (https://www.bls.gov/ces/) dataset bls-it-series version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-it-series.employment.naics-5132",
+   "value": 655900.0,
+   "unit": "count",
+   "as_of": "2026-10-12T00:00:00+00:00",
+   "source_ref": "Current Employment Statistics (https://www.bls.gov/ces/) dataset bls-it-series version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-it-series.employment.naics-518",
+   "value": 453800.0,
+   "unit": "count",
+   "as_of": "2026-11-12T00:00:00+00:00",
+   "source_ref": "Current Employment Statistics (https://www.bls.gov/ces/) dataset bls-it-series version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-it-series.employment.naics-5415",
+   "value": 2351100.0,
+   "unit": "count",
+   "as_of": "2026-11-12T00:00:00+00:00",
+   "source_ref": "Current Employment Statistics (https://www.bls.gov/ces/) dataset bls-it-series version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-11-3021",
+   "value": 670570.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1211",
+   "value": 519530.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1212",
+   "value": 190650.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1221",
+   "value": 37200.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1231",
+   "value": 146190.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1232",
+   "value": 717190.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1241",
+   "value": 179740.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1242",
+   "value": 69990.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1243",
+   "value": 67140.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1244",
+   "value": 314340.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1251",
+   "value": 92230.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1252",
+   "value": 1687890.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1253",
+   "value": 186740.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1254",
+   "value": 70190.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-1255",
+   "value": 113330.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-15-2051",
+   "value": 262440.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "bls-oews-it-occupations.occupational-employment.soc-17-2061",
+   "value": 76660.0,
+   "unit": "count",
+   "as_of": "2025-05-12T00:00:00+00:00",
+   "source_ref": "Occupational Employment and Wage Statistics (https://www.bls.gov/oes/) dataset bls-oews-it-occupations version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.employment.naics-334",
+   "value": 815444.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.employment.naics-3341",
+   "value": 31508.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.employment.naics-3342",
+   "value": 73884.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.employment.naics-3344",
+   "value": 279841.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.employment.naics-334413",
+   "value": 116831.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.employment.naics-511210",
+   "value": 1011187.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.employment.naics-518210",
+   "value": 629527.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.employment.naics-519130",
+   "value": 369320.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.employment.naics-5415",
+   "value": 2050626.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.employment.naics-541511",
+   "value": 1012250.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.employment.naics-541512",
+   "value": 766160.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.employment.naics-541513",
+   "value": 103562.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.employment.naics-541519",
+   "value": 168654.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.establishments.naics-334",
+   "value": 11262.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.establishments.naics-3341",
+   "value": 557.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.establishments.naics-3342",
+   "value": 1138.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.establishments.naics-3344",
+   "value": 3686.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.establishments.naics-334413",
+   "value": 822.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.establishments.naics-511210",
+   "value": 18425.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.establishments.naics-518210",
+   "value": 18544.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.establishments.naics-519130",
+   "value": 9763.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.establishments.naics-5415",
+   "value": 145813.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.establishments.naics-541511",
+   "value": 68051.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.establishments.naics-541512",
+   "value": 58113.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.establishments.naics-541513",
+   "value": 6374.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  },
+  {
+   "sector_id": "information-technology",
+   "indicator": "census-cbp-it.establishments.naics-541519",
+   "value": 13275.0,
+   "unit": "count",
+   "as_of": "2023-03-12T00:00:00+00:00",
+   "source_ref": "County Business Patterns (https://www.census.gov/programs-surveys/cbp.html) dataset census-cbp-it version 2026-12-20",
+   "evidence_status": "observed"
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+# Source registry for the Information Technology Intelligence Atlas (Sector 13).
+# Every statistic and every content record cites one or more of these slugs. Content files may add
+# further sources in their own `sources:` block. access_method records how the platform reaches the source.
+sources:
+  - {slug: census-cbp, name: County Business Patterns, publisher: U.S. Census Bureau, url: "https://www.census.gov/programs-surveys/cbp.html", license: U.S. Government work (public domain), access_method: bulk_download, notes: "State and U.S. complete files downloaded from www2.census.gov/programs-surveys/cbp/datasets/ (verified reachable without a key on 2026-12-20)."}
+  - {slug: census-naics, name: North American Industry Classification System (2022), publisher: U.S. Census Bureau, url: "https://www.census.gov/naics/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: census-api, name: Census Data API, publisher: U.S. Census Bureau, url: "https://www.census.gov/data/developers.html", license: U.S. Government work (public domain), access_method: api_key_required, notes: "Keyless requests are redirected to a missing-key page (verified 2026-12-20). Not used by the default pipeline."}
+  - {slug: census-trade, name: U.S. International Trade Data, publisher: U.S. Census Bureau, url: "https://www.census.gov/foreign-trade/index.html", license: U.S. Government work (public domain), access_method: api_key_required}
+  - {slug: bls-ppi, name: Producer Price Index, publisher: U.S. Bureau of Labor Statistics, url: "https://www.bls.gov/ppi/", license: U.S. Government work (public domain), access_method: api, notes: "BLS Public Data API v1 (no key; 10-year window, 25 series per query, small daily query budget per address)."}
+  - {slug: bls-ces, name: Current Employment Statistics, publisher: U.S. Bureau of Labor Statistics, url: "https://www.bls.gov/ces/", license: U.S. Government work (public domain), access_method: api}
+  - {slug: bls-oews, name: Occupational Employment and Wage Statistics, publisher: U.S. Bureau of Labor Statistics, url: "https://www.bls.gov/oes/", license: U.S. Government work (public domain), access_method: api, notes: "National cross-industry OEWS series (prefix OEUN) retrieved through the BLS Public Data API v1."}
+  - {slug: bls-soc, name: Standard Occupational Classification (2018), publisher: U.S. Bureau of Labor Statistics, url: "https://www.bls.gov/soc/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: bls-ooh, name: Occupational Outlook Handbook, publisher: U.S. Bureau of Labor Statistics, url: "https://www.bls.gov/ooh/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: bea-io, name: Input-Output Accounts, publisher: U.S. Bureau of Economic Analysis, url: "https://www.bea.gov/data/industries/input-output-accounts-data", license: U.S. Government work (public domain), access_method: api_key_required}
+  - {slug: bea-digital-economy, name: U.S. Digital Economy satellite account, publisher: U.S. Bureau of Economic Analysis, url: "https://www.bea.gov/data/special-topics/digital-economy", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-it-sector, name: Information Technology Sector, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/information-technology-sector", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-sectors, name: Critical Infrastructure Sectors, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-cpg, name: Cross-Sector Cybersecurity Performance Goals, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-secure-by-design, name: Secure by Design, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/securebydesign", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-kev, name: Known Exploited Vulnerabilities Catalog, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-stopransomware, name: StopRansomware Guide, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/stopransomware", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-zero-trust, name: Zero Trust Maturity Model, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/zero-trust-maturity-model", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-circia, name: Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA), publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-csrb, name: Cyber Safety Review Board, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/resources-tools/groups/cyber-safety-review-board-csrb", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-csf-2, name: Cybersecurity Framework 2.0, publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/cyberframework", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-53, name: "SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-ssdf, name: "SP 800-218, Secure Software Development Framework", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/218/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-161, name: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-207, name: "SP 800-207, Zero Trust Architecture", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/207/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-145, name: "SP 800-145, The NIST Definition of Cloud Computing", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/145/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-500-292, name: "SP 500-292, NIST Cloud Computing Reference Architecture", publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/publications/nist-cloud-computing-reference-architecture", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-61, name: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-171, name: "SP 800-171 Rev. 3, Protecting Controlled Unclassified Information", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/171/r3/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-34, name: "SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-88, name: "SP 800-88 Rev. 1, Guidelines for Media Sanitization", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/88/r1/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-ai-rmf, name: AI Risk Management Framework 1.0, publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/itl/ai-risk-management-framework", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-pqc, name: Post-Quantum Cryptography project, publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/projects/post-quantum-cryptography", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-nice, name: NICE Workforce Framework for Cybersecurity, publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-chips, name: CHIPS for America, publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/chips", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fedramp, name: FedRAMP, publisher: U.S. General Services Administration, url: "https://www.fedramp.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: sec-cyber-rule, name: "Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure (final rule)", publisher: U.S. Securities and Exchange Commission, url: "https://www.sec.gov/rules-regulations/2023/07/s7-09-22", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: eur-lex, name: EUR-Lex, publisher: Publications Office of the European Union, url: "https://eur-lex.europa.eu/", license: "EU legal texts; reuse permitted with attribution", access_method: manual}
+  - {slug: mitre-attack, name: MITRE ATT&CK (defensive knowledge base), publisher: The MITRE Corporation, url: "https://attack.mitre.org/", license: MITRE ATT&CK terms of use, access_method: manual}
+  - {slug: mitre-cwe, name: Common Weakness Enumeration, publisher: The MITRE Corporation, url: "https://cwe.mitre.org/", license: CWE terms of use, access_method: manual}
+  - {slug: owasp, name: OWASP Foundation projects, publisher: OWASP Foundation, url: "https://owasp.org/", license: "CC BY-SA (varies by project)", access_method: manual}
+  - {slug: openssf, name: Open Source Security Foundation resources, publisher: OpenSSF (Linux Foundation), url: "https://openssf.org/", license: Varies by resource, access_method: manual}
+  - {slug: slsa, name: Supply-chain Levels for Software Artifacts (SLSA), publisher: OpenSSF, url: "https://slsa.dev/", license: Community Specification License 1.0, access_method: manual}
+  - {slug: cyclonedx, name: CycloneDX specification, publisher: OWASP Foundation / Ecma International (ECMA-424), url: "https://cyclonedx.org/", license: Apache-2.0, access_method: manual}
+  - {slug: spdx, name: SPDX specification, publisher: Linux Foundation (ISO/IEC 5962), url: "https://spdx.dev/", license: Community Specification License 1.0, access_method: manual}
+  - {slug: ietf-rfc, name: IETF RFC series, publisher: Internet Engineering Task Force, url: "https://www.rfc-editor.org/", license: IETF Trust legal provisions, access_method: manual}
+  - {slug: icann, name: ICANN, publisher: Internet Corporation for Assigned Names and Numbers, url: "https://www.icann.org/", license: Website terms of use, access_method: manual}
+  - {slug: manrs, name: Mutually Agreed Norms for Routing Security (MANRS), publisher: Global Cyber Alliance, url: "https://manrs.org/", license: Website terms of use, access_method: manual}
+  - {slug: sre-book, name: "Site Reliability Engineering (book, free online edition)", publisher: Google / O'Reilly Media, url: "https://sre.google/sre-book/table-of-contents/", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: uptime-institute, name: Uptime Institute Tier Standard, publisher: Uptime Institute, url: "https://uptimeinstitute.com/tiers", license: Copyrighted standard (summarised only), access_method: manual}
+  - {slug: the-open-group-togaf, name: TOGAF Standard, publisher: The Open Group, url: "https://www.opengroup.org/togaf", license: Copyrighted standard (summarised only), access_method: manual}
+  - {slug: csa-ccm, name: Cloud Controls Matrix, publisher: Cloud Security Alliance, url: "https://cloudsecurityalliance.org/research/cloud-controls-matrix", license: CSA terms of use (summarised only), access_method: manual}
+  - {slug: iso-27001, name: ISO/IEC 27001, publisher: ISO/IEC, url: "https://www.iso.org/standard/27001", license: Copyrighted standard (summarised only), access_method: manual}
+  - {slug: iso-22301, name: ISO 22301, publisher: ISO, url: "https://www.iso.org/standard/75106.html", license: Copyrighted standard (summarised only), access_method: manual}
+  - {slug: aicpa-soc2, name: SOC 2 (System and Organization Controls), publisher: AICPA & CIMA, url: "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: pci-ssc, name: PCI Data Security Standard, publisher: PCI Security Standards Council, url: "https://www.pcisecuritystandards.org/", license: Copyrighted standard (summarised only), access_method: manual}
+  - {slug: dod-cmmc, name: Cybersecurity Maturity Model Certification (CMMC), publisher: U.S. Department of Defense, url: "https://dodcio.defense.gov/CMMC/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: semi, name: SEMI (industry association), publisher: SEMI, url: "https://www.semi.org/", license: Website terms of use, access_method: manual}
+  - {slug: usgs-nmic, name: National Minerals Information Center (Mineral Commodity Summaries), publisher: U.S. Geological Survey, url: "https://www.usgs.gov/centers/national-minerals-information-center", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: doe-data-centers, name: Data center energy resources, publisher: U.S. Department of Energy, url: "https://www.energy.gov/eere/buildings/data-centers-and-servers", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: whitehouse-eo-14028, name: "Executive Order 14028, Improving the Nation's Cybersecurity", publisher: Federal Register, url: "https://www.federalregister.gov/documents/2021/05/17/2021-10460/improving-the-nations-cybersecurity", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: omb-m-22-18, name: "OMB M-22-18, Enhancing the Security of the Software Supply Chain through Secure Software Development Practices", publisher: Office of Management and Budget, url: "https://www.whitehouse.gov/wp-content/uploads/2022/09/M-22-18.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: congress-gov, name: Congress.gov, publisher: Library of Congress, url: "https://www.congress.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: gao, name: U.S. Government Accountability Office reports, publisher: U.S. Government Accountability Office, url: "https://www.gao.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: openalex, name: OpenAlex, publisher: OurResearch, url: "https://openalex.org/", license: CC0, access_method: api, notes: "Keyless requests share a small daily budget per IP address; set ATLAS_OPENALEX_API_KEY for reliable use."}
+  - {slug: us-atlas, name: "us-atlas (U.S. Census Bureau cartographic boundary files, pre-built TopoJSON)", publisher: Mike Bostock / U.S. Census Bureau, url: "https://github.com/topojson/us-atlas", license: ISC (data public domain), access_method: bulk_download}
+  - {slug: applied-insight-editorial, name: Applied Insight editorial content, publisher: Applied Insight, url: "", license: Educational content written for this platform, access_method: manual, notes: "Explanatory text written for the Atlas. Not a statistical source."}
+  - {slug: applied-insight-synthetic, name: Applied Insight synthetic data, publisher: Applied Insight, url: "", license: Fictional data, access_method: generated, notes: "Fictional networks, services and parameters used only by the Simulation Laboratory and service blueprints."}
+
+datasets:
+  - slug: census-cbp-it
+    source: census-cbp
+    name: County Business Patterns - IT industries by state
+    description: Establishments, mid-March employment and annual payroll for computer and electronic product manufacturing (NAICS 334), software publishers, computing infrastructure and data processing (NAICS 518), web search portals and other information services (NAICS 519) and computer systems design (NAICS 5415), for the United States and each state.
+    methodology: "Extracted from the CBP state and U.S. complete files (all legal forms of organization, all establishment sizes). Payroll is converted from thousands of dollars to dollars. Each industry keeps the code of the NAICS vintage the file was published on; codes from different vintages are never merged into one series."
+    limitations: "CBP covers establishments with paid employees and excludes most government activity and self-employed people. Since 2017 CBP withholds cells with fewer than three establishments and infuses noise into employment and payroll; noise flags are preserved. Missing state/industry rows are stored as suppressed, never as zero. The 2022 NAICS revision moved software publishers from 511210 to 513210 and redefined 518 and 519, so 2017/2022 and 2023 values for those codes are not a continuous series."
+    coverage: "United States and states; reference years 2017, 2022 and 2023"
+    update_frequency: Annual
+  - slug: bls-it-series
+    source: bls-ces
+    name: BLS employment and price series for IT industries
+    description: Current Employment Statistics employment and Producer Price Indexes for information-technology industries.
+    methodology: "Retrieved from the BLS Public Data API v1. Monthly values are stored unmodified with BLS footnote codes; preliminary values are flagged. CES employment in thousands is converted to persons."
+    limitations: "Index values are relative to each series' base period and are not comparable in level across series. Recent months are preliminary and subject to revision. CES employment is a sample-based estimate."
+    coverage: "United States; most recent ten years, monthly"
+    update_frequency: Monthly
+  - slug: bls-oews-it-occupations
+    source: bls-oews
+    name: OEWS national estimates for computer and IT occupations
+    description: National employment, annual mean wage and annual median wage for computer and IT occupations across all industries.
+    methodology: "Retrieved from the BLS Public Data API v1 using national cross-industry OEWS series (OEUN0000000000000 + SOC code + data type). Values stored as published, with the estimate year."
+    limitations: "OEWS estimates are survey based and cover wage and salary workers, not the self-employed. Occupational coding changed in 2018 and 2021; compare years with care. Employment counts people in the occupation in every industry, not only in the IT sector."
+    coverage: "United States, all industries; latest annual estimates available through the API"
+    update_frequency: Annual
+  - slug: openalex-it-sector-works
+    source: openalex
+    name: OpenAlex research metadata snapshot
+    description: Bibliographic metadata for highly cited works matching IT-infrastructure resilience and security queries.
+    methodology: "Retrieved from the OpenAlex works API with fixed search queries; stored with query text and retrieval date."
+    limitations: "Search relevance is automated; inclusion does not imply endorsement or quality review. Citation counts change over time."
+    coverage: Global scholarly literature
+    update_frequency: On demand
+  - slug: us-states-geometry
+    source: us-atlas
+    name: U.S. state boundaries (generalised 1:10m)
+    description: State polygons used for choropleth maps.
+    methodology: "Converted from us-atlas TopoJSON to GeoJSON at build time."
+    limitations: "Generalised boundaries for thematic mapping only."
+    coverage: 50 states and District of Columbia
+    update_frequency: Static
+
+metrics:
+  - {slug: establishments, name: Establishments, unit: establishments, domain: economic, definition: "Number of single physical locations where business is conducted or services or industrial operations are performed. A company may operate many establishments.", methodology: "Counted by the source program for the stated reference year.", limitations: "Economic Census and County Business Patterns counts differ; never mix them in one trend."}
+  - {slug: employment, name: Employment, unit: employees, domain: economic, definition: "Paid employees. In CBP this is employment during the pay period including March 12; in CES it is a monthly sample-based estimate.", methodology: "As published by the source.", limitations: "CBP values may include noise infusion (see noise flag). CES values in thousands are converted to persons."}
+  - {slug: annual-payroll, name: Annual payroll, unit: USD, domain: economic, definition: "Total annual wages, salaries, bonuses and other compensation paid to employees.", methodology: "CBP publishes thousands of dollars; stored in dollars.", limitations: "Nominal dollars of the reference year. May include noise infusion."}
+  - {slug: producer-price-index, name: Producer price index, unit: index, domain: economic, definition: "Measure of average change over time in selling prices received by domestic producers.", methodology: "BLS PPI industry series, not seasonally adjusted.", limitations: "Index base differs by series; compare changes, not levels."}
+  - {slug: occupational-employment, name: Occupational employment, unit: employees, domain: workforce, definition: "Estimated number of wage and salary workers employed in the occupation, across all industries.", methodology: "BLS OEWS national cross-industry estimate.", limitations: "Excludes the self-employed. Survey estimate with sampling error."}
+  - {slug: annual-mean-wage, name: Annual mean wage, unit: USD, domain: workforce, definition: "Estimated total annual wages of the occupation divided by its employment.", methodology: "BLS OEWS national cross-industry estimate.", limitations: "Nominal dollars of the estimate year. Wages above the OEWS top-code are not reported exactly."}
+  - {slug: annual-median-wage, name: Annual median wage, unit: USD, domain: workforce, definition: "Annual wage at which half of workers in the occupation earn more and half earn less.", methodology: "BLS OEWS national cross-industry estimate.", limitations: "Nominal dollars of the estimate year. Wages above the OEWS top-code are not reported exactly."}

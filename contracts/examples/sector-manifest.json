@@ -1,0 +1,382 @@
+{
+ "contract": "sector-manifest",
+ "contract_version": "1.0.0",
+ "producer": {
+  "system": "applied-insight/it-intelligence-atlas",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "sector": {
+  "slug": "information-technology",
+  "number": 13,
+  "name": "Information Technology"
+ },
+ "generated_at": "2026-12-20T20:50:23+00:00",
+ "data_label": "public",
+ "records": [
+  {
+   "sector": {
+    "slug": "information-technology",
+    "number": 13,
+    "name": "Information Technology",
+    "srma": "Cybersecurity and Infrastructure Security Agency (DHS)",
+    "description": "The Information Technology Sector produces and provides the hardware, software, services and systems that the economy, government and every other critical infrastructure sector depend on, and the Internet-based functions (naming, routing, identity, hosting, content delivery) that connect them. Computer and electronic product manufacturing (NAICS 334), software publishers (513210), computing infrastructure and data processing (518), other information services (519) and computer systems design (5415) are its main statistical footprint, but the critical infrastructure sector is a set of functions and is broader than any group of industry codes.",
+    "classification_roots": [
+     "334",
+     "513",
+     "518",
+     "519",
+     "5415"
+    ]
+   },
+   "application": {
+    "name": "Information Technology Intelligence Atlas",
+    "publisher": "Applied Insight",
+    "version": "0.1.0"
+   },
+   "api": {
+    "base_path": "/api/v1",
+    "openapi": "/api/openapi.json",
+    "contracts": "/api/v1/contracts"
+   },
+   "modules": [
+    {
+     "route": "/overview",
+     "title": "National Overview",
+     "group": "explore"
+    },
+    {
+     "route": "/ecosystem",
+     "title": "Technology Ecosystem",
+     "group": "explore"
+    },
+    {
+     "route": "/atlas",
+     "title": "Geographic Atlas",
+     "group": "explore"
+    },
+    {
+     "route": "/graph",
+     "title": "Knowledge Graph",
+     "group": "explore"
+    },
+    {
+     "route": "/cross-sector",
+     "title": "Cross-Sector Dependencies",
+     "group": "explore"
+    },
+    {
+     "route": "/industries",
+     "title": "Industries (NAICS)",
+     "group": "industry"
+    },
+    {
+     "route": "/segments/hardware",
+     "title": "Computer Hardware",
+     "group": "industry"
+    },
+    {
+     "route": "/segments/semiconductors",
+     "title": "Semiconductors",
+     "group": "industry"
+    },
+    {
+     "route": "/segments/cloud-computing",
+     "title": "Cloud Computing",
+     "group": "industry"
+    },
+    {
+     "route": "/segments/software-engineering",
+     "title": "Software Engineering",
+     "group": "industry"
+    },
+    {
+     "route": "/segments/digital-infrastructure",
+     "title": "Digital Infrastructure",
+     "group": "industry"
+    },
+    {
+     "route": "/segments/databases",
+     "title": "Databases and Data Platforms",
+     "group": "industry"
+    },
+    {
+     "route": "/segments/ai-infrastructure",
+     "title": "AI Infrastructure",
+     "group": "industry"
+    },
+    {
+     "route": "/segments/enterprise-architecture",
+     "title": "Enterprise Architecture",
+     "group": "industry"
+    },
+    {
+     "route": "/catalog",
+     "title": "Technology Catalog",
+     "group": "industry"
+    },
+    {
+     "route": "/facilities",
+     "title": "Facility Taxonomy",
+     "group": "industry"
+    },
+    {
+     "route": "/organizations",
+     "title": "Organizations",
+     "group": "industry"
+    },
+    {
+     "route": "/supply-chain",
+     "title": "Supply Chain",
+     "group": "intelligence"
+    },
+    {
+     "route": "/critical-inputs",
+     "title": "Critical Inputs",
+     "group": "intelligence"
+    },
+    {
+     "route": "/statistics",
+     "title": "Statistics Explorer",
+     "group": "intelligence"
+    },
+    {
+     "route": "/economy",
+     "title": "Technology Economics",
+     "group": "intelligence"
+    },
+    {
+     "route": "/workforce",
+     "title": "Workforce Intelligence",
+     "group": "intelligence"
+    },
+    {
+     "route": "/services",
+     "title": "Service Visualizations",
+     "group": "architecture"
+    },
+    {
+     "route": "/ontologies",
+     "title": "Cloud Ontologies",
+     "group": "architecture"
+    },
+    {
+     "route": "/cyber",
+     "title": "Threat Intelligence",
+     "group": "security"
+    },
+    {
+     "route": "/cyber-defense",
+     "title": "Cyber Defense Center",
+     "group": "security"
+    },
+    {
+     "route": "/physical-security",
+     "title": "Physical Security",
+     "group": "security"
+    },
+    {
+     "route": "/reliability",
+     "title": "Reliability Engineering",
+     "group": "security"
+    },
+    {
+     "route": "/incidents",
+     "title": "Incident Intelligence",
+     "group": "security"
+    },
+    {
+     "route": "/regulations",
+     "title": "Regulatory Intelligence",
+     "group": "security"
+    },
+    {
+     "route": "/emergency",
+     "title": "Emergency Preparedness",
+     "group": "security"
+    },
+    {
+     "route": "/resilience",
+     "title": "Resilience Intelligence",
+     "group": "security"
+    },
+    {
+     "route": "/simulation",
+     "title": "Simulation Laboratory",
+     "group": "research"
+    },
+    {
+     "route": "/research",
+     "title": "Research Intelligence",
+     "group": "research"
+    },
+    {
+     "route": "/emerging-tech",
+     "title": "Emerging Technologies",
+     "group": "research"
+    },
+    {
+     "route": "/academy",
+     "title": "Learning Academy",
+     "group": "learn"
+    },
+    {
+     "route": "/reports",
+     "title": "Reports and Sharing",
+     "group": "learn"
+    },
+    {
+     "route": "/integrations",
+     "title": "Integrations and Contracts",
+     "group": "data"
+    },
+    {
+     "route": "/data",
+     "title": "Data and Methodology",
+     "group": "data"
+    }
+   ],
+   "datasets": [
+    {
+     "slug": "bls-it-series",
+     "name": "BLS employment and price series for IT industries",
+     "source": "bls-ces",
+     "loaded": true,
+     "latest_version": "2026-12-20"
+    },
+    {
+     "slug": "bls-oews-it-occupations",
+     "name": "OEWS national estimates for computer and IT occupations",
+     "source": "bls-oews",
+     "loaded": true,
+     "latest_version": "2026-12-20"
+    },
+    {
+     "slug": "census-cbp-it",
+     "name": "County Business Patterns - IT industries by state",
+     "source": "census-cbp",
+     "loaded": true,
+     "latest_version": "2026-12-20"
+    },
+    {
+     "slug": "openalex-it-sector-works",
+     "name": "OpenAlex research metadata snapshot",
+     "source": "openalex",
+     "loaded": true,
+     "latest_version": "2026-12-20"
+    },
+    {
+     "slug": "us-states-geometry",
+     "name": "U.S. state boundaries (generalised 1:10m)",
+     "source": "us-atlas",
+     "loaded": false,
+     "latest_version": null
+    }
+   ],
+   "metrics": [
+    {
+     "slug": "annual-mean-wage",
+     "name": "Annual mean wage",
+     "unit": "USD",
+     "domain": "workforce"
+    },
+    {
+     "slug": "annual-median-wage",
+     "name": "Annual median wage",
+     "unit": "USD",
+     "domain": "workforce"
+    },
+    {
+     "slug": "annual-payroll",
+     "name": "Annual payroll",
+     "unit": "USD",
+     "domain": "economic"
+    },
+    {
+     "slug": "employment",
+     "name": "Employment",
+     "unit": "employees",
+     "domain": "economic"
+    },
+    {
+     "slug": "establishments",
+     "name": "Establishments",
+     "unit": "establishments",
+     "domain": "economic"
+    },
+    {
+     "slug": "occupational-employment",
+     "name": "Occupational employment",
+     "unit": "employees",
+     "domain": "workforce"
+    },
+    {
+     "slug": "producer-price-index",
+     "name": "Producer price index",
+     "unit": "index",
+     "domain": "economic"
+    }
+   ],
+   "contracts": [
+    {
+     "id": "sector-manifest",
+     "version": "1.0.0",
+     "path": "/api/v1/contracts/sector-manifest"
+    },
+    {
+     "id": "observations",
+     "version": "1.0.0",
+     "path": "/api/v1/contracts/observations"
+    },
+    {
+     "id": "knowledge-graph",
+     "version": "1.0.0",
+     "path": "/api/v1/contracts/knowledge-graph"
+    },
+    {
+     "id": "cloud-ontology",
+     "version": "1.0.0",
+     "path": "/api/v1/contracts/cloud-ontology"
+    },
+    {
+     "id": "service-networks",
+     "version": "1.0.0",
+     "path": "/api/v1/contracts/service-networks"
+    },
+    {
+     "id": "acip-ci-intelligence-indicators",
+     "version": "0.1",
+     "path": "/api/v1/contracts/acip-ci-intelligence-indicators"
+    },
+    {
+     "id": "aegis-framework-catalog",
+     "version": "1",
+     "path": "/api/v1/contracts/aegis-framework-catalog"
+    },
+    {
+     "id": "nde-network-upload",
+     "version": "1.0.0",
+     "path": "/api/v1/contracts/nde-network-upload"
+    }
+   ],
+   "shared_views": [
+    "production_statistics",
+    "economic_indicators",
+    "trade_statistics",
+    "environmental_statistics",
+    "workforce_statistics"
+   ],
+   "disclosure": {
+    "finest_geography": "state",
+    "public_statuses": [
+     "published"
+    ],
+    "public_classifications": [
+     "public_educational",
+     "public_statistical",
+     "synthetic"
+    ]
+   }
+  }
+ ]
+}

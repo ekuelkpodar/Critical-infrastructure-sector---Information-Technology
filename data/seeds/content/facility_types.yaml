@@ -1,0 +1,246 @@
+# Educational profiles of generic facility TYPES in the Information Technology Sector.
+# Nothing here describes a real site. No names, locations, layouts, capacities, network details or
+# security postures of any real facility are included, by design. The `regulations` lists name
+# frameworks that commonly apply to or guide the type; applicability to any one site depends on its
+# owner, customers and jurisdiction.
+table: facility_types
+items:
+  - slug: hyperscale-data-center
+    name: Hyperscale data centres
+    category: Data centres
+    summary: Very large data centre campuses built and operated by a single organisation, usually a cloud or internet service provider, to run its own services at massive scale.
+    details:
+      purpose: Provide the computing, storage and networking capacity behind large cloud platforms and internet services, using standardised designs that can be replicated and scaled quickly.
+      economic_role: Hyperscale facilities host the shared infrastructure that many businesses, governments and other sectors rent through cloud services. Their construction and operation draws on electrical, construction, equipment and IT supply chains, and they are often grouped into regions and availability zones.
+      service_categories: [Infrastructure, platform and software cloud services, Large-scale storage and content, Internet services such as search and messaging, AI training and inference]
+      resource_requirements: [Large and reliable electricity supply with grid interconnection, Cooling systems and often water, Diverse long-haul fibre connectivity, Large land parcels and building shells, Server, storage and network equipment in volume, Skilled operations and construction workforce]
+      workforce_roles: [Data centre technicians, Electrical and mechanical facility engineers, Network engineers, Site reliability engineers, Security officers and physical security managers, Capacity planners, Environmental health and safety staff]
+      operational_functions: [Power distribution and backup, Cooling and environmental control, Equipment installation and decommissioning, Hardware repair and replacement, Network operations, Physical security, Media sanitisation and destruction]
+      environmental_considerations: Energy use, water use for cooling, backup generator emissions and electronic waste are the main environmental topics. Operators report on efficiency metrics, procure lower-carbon electricity and design for reduced water use where climate allows.
+      reliability_practices: [Redundant power and cooling paths, Distribution of workloads across availability zones, Capacity planning for power and space, Staged rollout of software and configuration changes, Regular generator and failover testing, Incident management with post-incident reviews]
+      cybersecurity_requirements: [Maintain accurate inventories of hardware and firmware, Restrict and log administrative and physical access, Separate building management systems from production networks, Verify firmware and hardware supply chain integrity, Sanitise or destroy storage media before it leaves the site, Monitor for anomalous activity across infrastructure]
+      regulations: [nist-csf-2, nist-sp-800-53r5, fedramp, iso-27001, iso-22301, soc-2, csa-ccm, pci-dss, nist-sp-800-161r1]
+      sustainability_opportunities: [Power usage effectiveness improvements, Lower-carbon and carbon-free electricity procurement, Heat reuse, Reduced-water and closed-loop cooling, Hardware refurbishment and component reuse]
+    sources: [cisa-it-sector, doe-data-centers, uptime-institute, nist-sp-800-88, applied-insight-editorial]
+    related: ["segment:cloud-computing", "category:data-center-operators", "category:cloud-and-hosting-providers", "BELONGS_TO industry:518210", "DEPENDS_ON_CATEGORY material:electricity", "DEPENDS_ON_CATEGORY material:cooling-water", "guidance:data-center-physical-security", "guidance:emergency-power-and-cooling", "reliability:multi-region-architecture", "GUIDED_BY regulation:nist-csf-2", "REGULATED_BY regulation:fedramp", "ontology:availability-zone", "facility:ai-compute-facility"]
+    last_verified: 2026-12-20
+
+  - slug: colocation-data-center
+    name: Colocation data centres
+    category: Data centres
+    summary: Data centres that lease space, power, cooling and network interconnection to many separate customers, who install and run their own equipment.
+    details:
+      purpose: Give organisations professionally operated facilities and access to many networks without building their own data centres.
+      economic_role: Colocation facilities are meeting points where enterprises, cloud providers, network carriers and content providers place equipment side by side and interconnect directly, so they often act as hubs in the wider digital ecosystem.
+      service_categories: [Rack, cage and suite leasing, Power and cooling services, Cross-connects and interconnection, Remote hands support, Carrier-neutral network access]
+      resource_requirements: [Reliable grid electricity and backup generation, Cooling capacity, Diverse fibre routes and carrier presence, Physical security systems and staffing, Operations staff available at all hours]
+      workforce_roles: [Facility operations engineers, Data centre technicians, Customer support and remote hands staff, Physical security staff, Interconnection and network specialists, Account and compliance managers]
+      operational_functions: [Customer onboarding and access provisioning, Power and cooling management, Cross-connect installation, Visitor and contractor management, Maintenance coordination with tenants, Compliance audits and reporting]
+      environmental_considerations: Operators manage energy efficiency, refrigerants, generator emissions and water use, and increasingly offer customers renewable energy options and reporting on their share of facility impacts.
+      reliability_practices: [Redundant power and cooling with concurrent maintainability, Documented maintenance windows communicated to tenants, Generator and UPS testing, Change control for shared infrastructure, Incident communication to affected tenants]
+      cybersecurity_requirements: [Strong identity verification and logging for physical access, Separation of each tenant's space and connections, Protection of building management and access control systems, Clear shared responsibility agreements with tenants, Secure handling of customer equipment and media]
+      regulations: [nist-csf-2, iso-27001, iso-22301, soc-2, pci-dss, cisa-cpg]
+      sustainability_opportunities: [Efficient cooling and airflow management, Renewable energy procurement for tenants, Heat reuse with neighbouring buildings, Transparent sustainability reporting to customers]
+    sources: [cisa-it-sector, uptime-institute, doe-data-centers, applied-insight-editorial]
+    related: ["category:data-center-operators", "segment:cloud-computing", "segment:digital-infrastructure", "BELONGS_TO industry:518210", "facility:internet-exchange-point", "guidance:physical-access-control", "guidance:visitor-and-contractor-management", "PROTECTED_BY control:third-party-risk-management", "GUIDED_BY regulation:soc-2", "material:lithium-ion-batteries"]
+    last_verified: 2026-12-20
+
+  - slug: edge-data-center
+    name: Edge data centres
+    category: Data centres
+    summary: Small data centres placed close to users or devices so that applications can respond quickly and process data locally.
+    details:
+      purpose: Reduce latency and network traffic by running computing near where data is created or consumed, such as in cities, at mobile network sites or at industrial locations.
+      economic_role: Edge sites support content delivery, real-time applications, mobile networks and local data processing. Many are unstaffed and managed remotely as part of a larger distributed fleet.
+      service_categories: [Content caching and delivery, Low-latency application hosting, Mobile network functions, Local AI inference, Industrial data processing]
+      resource_requirements: [Compact power and cooling systems, Reliable local network connectivity, Remote monitoring and management tools, Ruggedised or space-efficient equipment, Field service support]
+      workforce_roles: [Field technicians, Remote operations engineers, Network engineers, Fleet and configuration managers]
+      operational_functions: [Remote monitoring of power and environment, Automated deployment and configuration, Periodic field maintenance, Local failover to other sites, Secure equipment replacement and disposal]
+      environmental_considerations: Many small sites add up to a meaningful footprint. Efficient equipment, free-air cooling where appropriate and responsible disposal of batteries and electronics are the main considerations.
+      reliability_practices: [Design for failure of individual sites with traffic redirected elsewhere, Remote out-of-band management, Automated configuration and health checks, Spare equipment pools for rapid replacement]
+      cybersecurity_requirements: [Tamper-resistant enclosures and physical intrusion detection, Secure boot and hardware roots of trust, Encryption of locally stored data, Zero trust access for remote management, Centralised logging from every site]
+      regulations: [nist-csf-2, nist-sp-800-207, iso-27001, cisa-cpg]
+      sustainability_opportunities: [Efficient compact cooling, Sharing sites with telecommunications infrastructure, Reduced backhaul traffic, Battery recycling programmes]
+    sources: [cisa-it-sector, nist-sp-800-207, applied-insight-editorial]
+    related: ["technology:edge-computing", "segment:digital-infrastructure", "category:data-center-operators", "component:content-delivery-networks", "PROTECTED_BY control:zero-trust-access", "component:trusted-platform-modules", "guidance:geographic-diversity", "material:lithium-ion-batteries", "DEPENDS_ON_CATEGORY sector:communications"]
+    last_verified: 2026-12-20
+
+  - slug: enterprise-data-center
+    name: Enterprise data centres
+    category: Data centres
+    summary: Data centres owned and operated by a single organisation, such as a bank, hospital system, university or government agency, to run its own IT systems.
+    details:
+      purpose: Host an organisation's own applications and data on premises, often for reasons of control, legacy systems, latency, regulation or cost.
+      economic_role: Enterprise facilities remain common alongside cloud services, frequently in hybrid arrangements. They support core business systems in every sector of the economy.
+      service_categories: [Core business applications, Databases and records systems, Private cloud and virtualisation platforms, Backup and disaster recovery, Specialised or regulated workloads]
+      resource_requirements: [Reliable power with backup generation, Cooling, Network connectivity to offices and cloud providers, Equipment refresh budgets, In-house or contracted facilities staff]
+      workforce_roles: [Systems administrators, Network administrators, Database administrators, Facilities engineers, IT managers, Information security analysts]
+      operational_functions: [Server and storage operations, Backup and recovery, Patching and configuration management, Capacity planning, Equipment lifecycle management, Physical access control]
+      environmental_considerations: Older enterprise facilities are often less efficient than modern purpose-built sites. Consolidation, virtualisation and migration of suitable workloads can reduce energy use and hardware waste.
+      reliability_practices: [Documented recovery objectives for critical systems, Secondary sites or cloud-based disaster recovery, Regular backup restore tests, Change management, Monitoring and alerting]
+      cybersecurity_requirements: [Network segmentation between business, management and backup networks, Privileged access management, Timely patching and secure configuration, Immutable or offline backups, Logging and monitoring, Incident response planning]
+      regulations: [nist-csf-2, nist-sp-800-53r5, fisma, nist-sp-800-171r3, iso-27001, iso-22301, pci-dss, soc-2, cmmc]
+      sustainability_opportunities: [Server consolidation and virtualisation, Cooling upgrades, Migration of suitable workloads to more efficient facilities, Responsible equipment reuse and recycling]
+    sources: [cisa-it-sector, nist-csf-2, nist-sp-800-34, applied-insight-editorial]
+    related: ["segment:enterprise-architecture", "segment:databases", "category:data-center-operators", "BELONGS_TO industry:541513", "PROTECTED_BY control:network-segmentation", "PROTECTED_BY control:immutable-backups", "guidance:recovery-objectives", "guidance:business-continuity-planning", "role:network-and-computer-systems-administrators", "REGULATED_BY regulation:fisma"]
+    last_verified: 2026-12-20
+
+  - slug: internet-exchange-point
+    name: Internet exchange points
+    category: Network facilities
+    summary: Shared switching facilities where many independent networks connect to exchange traffic directly with each other, rather than through third-party transit providers.
+    details:
+      purpose: Let networks interconnect efficiently in one place, keeping local traffic local and improving speed, cost and resilience.
+      economic_role: Exchange points are hubs of the internet's interconnection ecosystem. They are often run by neutral non-profit associations or companies and housed in colocation facilities.
+      service_categories: [Public peering switching fabric, Route server services, Private interconnection support, Community and technical coordination]
+      resource_requirements: [Space and power in one or more data centres, High-capacity switching equipment, Diverse fibre connections, Skilled network engineers]
+      workforce_roles: [Network engineers, Network operations staff, Member relations staff, Peering coordinators]
+      operational_functions: [Member onboarding and port provisioning, Route server operation, Traffic monitoring, Maintenance coordination with members, Participation in operator communities]
+      environmental_considerations: Exchange points have modest direct footprints but reduce the distance traffic travels. Their environmental impact is mostly that of the host facilities.
+      reliability_practices: [Redundant switching platforms across multiple sites, Route server filtering, Careful change management for the shared fabric, Communication of maintenance to members]
+      cybersecurity_requirements: [Route filtering and route origin validation at route servers, Protection against traffic loops and spoofing on the fabric, Secure management networks, Coordination with members during incidents]
+      regulations: [nist-csf-2, cisa-cpg]
+      sustainability_opportunities: [Hosting in efficient facilities, Keeping traffic local to reduce long-haul transport]
+    sources: [manrs, ietf-rfc, cisa-it-sector, applied-insight-editorial]
+    related: ["segment:digital-infrastructure", "component:bgp-routing", "category:internet-infrastructure-operators", "PROTECTED_BY control:routing-security", "threat:routing-and-dns-hijacking", "facility:colocation-data-center", "role:computer-network-architects", "DEPENDS_ON_CATEGORY sector:communications"]
+    last_verified: 2026-12-20
+
+  - slug: cable-landing-station
+    name: Cable landing stations
+    category: Network facilities
+    summary: Coastal buildings where submarine fibre optic cables come ashore, receive power and connect to terrestrial networks.
+    details:
+      purpose: Terminate undersea cables, supply power to their repeaters and hand traffic over to land-based networks and data centres.
+      economic_role: Submarine cables carry the great majority of intercontinental internet traffic, and landing stations are the points where that capacity joins national networks. They link the IT Sector closely to the Communications Sector.
+      service_categories: [Cable termination and power feeding, Interconnection to terrestrial backbones, Monitoring of cable systems]
+      resource_requirements: [Reliable power and backup generation, Protected beach and shore-end routes, Diverse terrestrial fibre routes inland, Specialised transmission equipment and staff]
+      workforce_roles: [Transmission engineers, Facility technicians, Network operations staff, Marine and permitting specialists]
+      operational_functions: [Power feed equipment operation, Optical transmission monitoring, Coordination of repairs with cable ships and other operators, Physical security]
+      environmental_considerations: Shore-end works must protect coastal and marine habitats and are subject to permitting. Stations themselves are modest in size.
+      reliability_practices: [Diverse landing points and inland routes, Redundant power feed equipment, Coordinated repair planning, Monitoring for cable faults]
+      cybersecurity_requirements: [Protection of network management systems, Strong physical security and access control, Supply chain assurance for transmission equipment, Incident coordination with partners and authorities]
+      regulations: [nist-csf-2, cisa-cpg]
+      sustainability_opportunities: [Efficient power equipment, Shared infrastructure between cable systems]
+    sources: [cisa-it-sector, applied-insight-editorial]
+    related: ["segment:digital-infrastructure", "component:submarine-cables", "category:internet-infrastructure-operators", "guidance:geographic-diversity", "guidance:data-center-physical-security", "DEPENDS_ON_CATEGORY sector:communications", "DEPENDS_ON_CATEGORY material:electricity"]
+    last_verified: 2026-12-20
+
+  - slug: semiconductor-fab
+    name: Semiconductor fabrication plants (fabs)
+    category: Manufacturing
+    summary: Highly specialised factories that build integrated circuits on silicon wafers in ultra-clean environments, using hundreds of precise processing steps.
+    details:
+      purpose: Manufacture chips by repeatedly depositing, patterning, etching and modifying thin layers of material on wafers until complete circuits are formed.
+      economic_role: Fabs are among the most capital-intensive factories in the world. Their output feeds computers, networks, vehicles, medical devices and defence systems, so fab capacity is treated as strategically important and supported by public programmes such as the CHIPS and Science Act.
+      service_categories: [Leading-edge logic, Mature-node logic and microcontrollers, Memory, Analog, mixed-signal and power devices, Foundry services for external designers]
+      resource_requirements: [Very stable and large electricity supply, Ultrapure water, Specialty gases and electronic-grade chemicals, Silicon wafers, Advanced process tools, Cleanroom construction, Highly skilled engineers and technicians]
+      workforce_roles: [Process engineers, Equipment technicians, Yield and quality engineers, Facilities and utilities engineers, Environmental health and safety specialists, Manufacturing IT and automation staff]
+      operational_functions: [Wafer processing, Photolithography, Metrology and inspection, Equipment maintenance, Chemical and gas delivery, Wastewater treatment, Manufacturing execution and automation]
+      environmental_considerations: Fabs use significant energy and water and handle hazardous chemicals and gases, including some with high global warming potential. They operate abatement systems, wastewater treatment and chemical safety programmes under environmental and safety permits.
+      reliability_practices: [Uninterruptible power for critical tools, Redundant utility systems, Preventive equipment maintenance, Statistical process control, Business continuity planning for supply disruptions]
+      cybersecurity_requirements: [Segment manufacturing equipment networks from business networks, Control vendor remote access to tools, Protect intellectual property such as designs and process recipes, Scan media and equipment before connection, Maintain recovery plans for manufacturing systems]
+      regulations: [chips-and-science-act, nist-csf-2, nist-sp-800-171r3, iso-27001, nist-sp-800-161r1]
+      sustainability_opportunities: [Water recycling and reclaim, Abatement of high global warming potential gases, Energy-efficient tools and facilities, Chemical recovery and reuse]
+    sources: [nist-chips, semi, cisa-it-sector, applied-insight-editorial]
+    related: ["segment:semiconductors", "category:semiconductor-fabrication", "BELONGS_TO industry:334413", "component:wafer-fabrication", "component:photolithography", "DEPENDS_ON_CATEGORY material:silicon-wafers", "DEPENDS_ON_CATEGORY material:specialty-chemicals-and-photoresists", "DEPENDS_ON_CATEGORY material:neon-and-noble-gases", "DEPENDS_ON_CATEGORY material:helium", "DEPENDS_ON_CATEGORY material:cooling-water", "DEPENDS_ON_CATEGORY material:electricity", "REGULATED_BY regulation:chips-and-science-act", "DEPENDS_ON_CATEGORY sector:chemical", "facility:assembly-and-test-facility"]
+    last_verified: 2026-12-20
+
+  - slug: assembly-and-test-facility
+    name: Semiconductor assembly and test facilities
+    category: Manufacturing
+    summary: Plants that test finished wafers, cut them into individual chips, package them and test them again before shipment. Advanced packaging is performed here or in specialised lines.
+    details:
+      purpose: Turn processed wafers into packaged, tested chips that can be mounted on circuit boards, including advanced packages that combine several dies.
+      economic_role: Assembly and test, often called back-end manufacturing, is essential for every chip. Advanced packaging has become a major source of performance gains, increasing the strategic importance of these facilities.
+      service_categories: [Wafer probe testing, Dicing and die attach, Wire bonding and flip-chip packaging, Advanced and multi-die packaging, Final test and burn-in]
+      resource_requirements: [Packaging substrates and materials, Test equipment and handlers, Stable power, Cleanroom or controlled environments, Skilled technicians]
+      workforce_roles: [Packaging engineers, Test engineers, Equipment technicians, Quality engineers, Production operators]
+      operational_functions: [Incoming wafer inspection, Probe testing, Packaging, Final test, Traceability and labelling, Shipping]
+      environmental_considerations: Facilities manage chemical use, energy, and waste from packaging materials, and track materials of concern in packages.
+      reliability_practices: [Statistical process control, Traceability for every unit, Preventive maintenance, Qualified alternate production lines]
+      cybersecurity_requirements: [Protect test programs and product data, Maintain traceability records against counterfeit insertion, Segment equipment networks, Control remote access by equipment vendors]
+      regulations: [chips-and-science-act, nist-csf-2, nist-sp-800-161r1, iso-27001]
+      sustainability_opportunities: [Energy-efficient test equipment, Material reduction in packaging, Recycling of precious metals and scrap]
+    sources: [nist-chips, semi, applied-insight-editorial]
+    related: ["segment:semiconductors", "category:semiconductor-fabrication", "BELONGS_TO industry:334413", "component:advanced-packaging", "technology:chiplets", "facility:semiconductor-fab", "guidance:hardware-chain-of-custody", "REGULATED_BY regulation:chips-and-science-act"]
+    last_verified: 2026-12-20
+
+  - slug: electronics-assembly-plant
+    name: Electronics assembly plants
+    category: Manufacturing
+    summary: Factories that mount components onto printed circuit boards and assemble complete servers, network devices and computers.
+    details:
+      purpose: Assemble circuit boards and finished systems, load firmware, and test products before shipping to customers.
+      economic_role: Electronics assembly connects component suppliers to branded system makers and large buyers. Contract manufacturers often build products for many brands, giving them a central role in hardware supply chains.
+      service_categories: [Surface-mount board assembly, System integration and rack-level assembly, Firmware loading and configuration, Functional testing and burn-in, Repair and refurbishment]
+      resource_requirements: [Components and boards, Assembly and test equipment, Electricity, Skilled operators and technicians, Logistics capacity]
+      workforce_roles: [Manufacturing engineers, Test engineers, Production operators, Quality inspectors, Supply chain planners, Manufacturing IT staff]
+      operational_functions: [Component receiving and inspection, Board assembly, System build, Firmware provisioning, Testing, Packaging and shipping]
+      environmental_considerations: Plants manage solder and chemical use, energy, packaging waste and compliance with restrictions on hazardous substances in electronics.
+      reliability_practices: [Multi-sourcing of components where possible, Traceability of parts and serial numbers, Test coverage for each build, Business continuity planning for supply disruptions]
+      cybersecurity_requirements: [Protect firmware images and signing keys, Verify firmware integrity at provisioning, Detect counterfeit components, Maintain chain-of-custody records, Segment factory networks]
+      regulations: [nist-csf-2, nist-sp-800-161r1, nist-sp-800-171r3, cmmc, iso-27001]
+      sustainability_opportunities: [Design for repair and recycling, Reduced packaging, Energy-efficient production, Take-back and refurbishment programmes]
+    sources: [nist-sp-800-161, cisa-it-sector, applied-insight-editorial]
+    related: ["segment:hardware", "category:electronics-manufacturing", "category:computer-hardware-makers", "BELONGS_TO industry:334418", "component:firmware-uefi", "threat:firmware-and-hardware-threats", "PROTECTED_BY control:code-signing", "guidance:hardware-chain-of-custody", "DEPENDS_ON_CATEGORY material:copper", "DEPENDS_ON_CATEGORY material:tantalum"]
+    last_verified: 2026-12-20
+
+  - slug: network-operations-center
+    name: Network operations centres
+    category: Operations centres
+    summary: Staffed control rooms where engineers monitor and manage networks and services around the clock, responding to outages and performance problems.
+    details:
+      purpose: Keep networks and IT services available by monitoring health, coordinating maintenance and leading the response to service incidents.
+      economic_role: Every large network operator, cloud provider and many enterprises and managed service providers run operations centres. They are the place where outages are detected and recovery is coordinated.
+      service_categories: [Network and service monitoring, Incident management, Change and maintenance coordination, Customer and partner communication]
+      resource_requirements: [Monitoring and observability platforms, Redundant communications, Reliable power and workspace, Trained staff on rotating shifts, Documented runbooks]
+      workforce_roles: [Network operations engineers, Site reliability engineers, Incident managers, Network and computer systems administrators, Communications coordinators]
+      operational_functions: [Alert triage, Incident response coordination, Maintenance scheduling, Escalation to engineering teams, Status communication, Post-incident review]
+      environmental_considerations: Operations centres have modest footprints; their main considerations are energy use of displays and equipment and support for remote or distributed operations.
+      reliability_practices: [Clear incident management roles, Runbooks and automation, Service level objectives, Blameless post-incident reviews, Backup operations locations]
+      cybersecurity_requirements: [Out-of-band management access, Multi-factor authentication for operator tools, Least-privilege access to network devices, Logging of administrative actions, Coordination with security operations]
+      regulations: [nist-csf-2, nist-sp-800-61r3, iso-22301, iso-27001]
+      sustainability_opportunities: [Remote and distributed operations, Efficient equipment and facilities]
+    sources: [sre-book, nist-sp-800-61, cisa-it-sector, applied-insight-editorial]
+    related: ["reliability:incident-management", "reliability:observability", "reliability:runbooks-and-automation", "facility:security-operations-center", "category:managed-service-providers", "role:network-and-computer-systems-administrators", "role:computer-network-support-specialists", "guidance:workforce-continuity", "PROTECTED_BY control:multi-factor-authentication"]
+    last_verified: 2026-12-20
+
+  - slug: security-operations-center
+    name: Security operations centres
+    category: Operations centres
+    summary: Teams and facilities dedicated to detecting, investigating and responding to cybersecurity threats against an organisation or its customers.
+    details:
+      purpose: Continuously monitor systems for signs of attack or misuse, investigate alerts and coordinate the response to cyber incidents.
+      economic_role: Security operations may be run in-house, by managed security providers or in hybrid models. They are central to how organisations meet incident detection and reporting expectations.
+      service_categories: [Security monitoring and alert triage, Threat hunting, Incident response coordination, Threat intelligence, Vulnerability and exposure tracking]
+      resource_requirements: [Centralised logging and analytics platforms, Endpoint and network detection tools, Threat intelligence feeds, Trained analysts on rotating shifts, Documented playbooks]
+      workforce_roles: [Information security analysts, Incident responders, Threat intelligence analysts, Detection engineers, Security operations managers]
+      operational_functions: [Log collection and correlation, Alert triage and investigation, Containment coordination, Evidence preservation, Incident reporting, Lessons-learned reviews]
+      environmental_considerations: Footprints are modest; log storage and analytics workloads drive most of the energy use, typically in data centres or the cloud.
+      reliability_practices: [Redundant log pipelines, Playbook testing and exercises, Shift handover procedures, Backup operating locations]
+      cybersecurity_requirements: [Protect the security tools themselves with strong access control, Keep logs tamper-evident and retained according to policy, Separate administrative accounts, Maintain forensic readiness, Follow defined incident reporting procedures]
+      regulations: [nist-csf-2, nist-sp-800-61r3, circia, sec-cyber-disclosure-rule, omb-m-22-18, iso-27001]
+      sustainability_opportunities: [Efficient log retention policies, Use of efficient analytics infrastructure]
+    sources: [nist-sp-800-61, nist-csf-2, cisa-circia, mitre-attack, applied-insight-editorial]
+    related: ["category:cybersecurity-providers", "control:security-monitoring", "control:centralized-logging", "control:endpoint-detection-and-response", "control:incident-response-plan", "control:forensic-readiness", "control:incident-reporting", "REGULATED_BY regulation:circia", "GUIDED_BY regulation:nist-sp-800-61r3", "role:information-security-analysts", "facility:network-operations-center", "course:incident-response-for-it"]
+    last_verified: 2026-12-20
+
+  - slug: ai-compute-facility
+    name: AI compute facilities
+    category: Data centres
+    summary: Data centres or data centre halls designed for dense clusters of AI accelerators, with very high power and cooling capacity and specialised networking.
+    details:
+      purpose: Host large clusters of accelerators linked by high-speed interconnects to train and run AI models efficiently.
+      economic_role: AI compute facilities supply the capacity behind generative AI and other machine learning services. Their power needs make grid connections, energy procurement and siting major planning issues.
+      service_categories: [Large-scale model training, High-volume inference, Research computing, Accelerator capacity offered as a cloud service]
+      resource_requirements: [Very large and reliable electricity supply, Liquid cooling infrastructure, High-bandwidth low-latency cluster networking, Accelerators and high-bandwidth memory, Specialised operations staff]
+      workforce_roles: [Data centre technicians, Electrical and mechanical engineers, High-performance computing engineers, Network engineers, Machine learning infrastructure engineers, Physical security staff]
+      operational_functions: [Cluster deployment and burn-in, Power and liquid cooling operation, Job scheduling and capacity management, Hardware failure detection and replacement, Model and data access control]
+      environmental_considerations: Energy demand is the dominant consideration, followed by cooling water and electronic waste. Operators pursue efficiency, lower-carbon power, heat reuse and liquid cooling that can reduce water use in some designs.
+      reliability_practices: [Checkpointing of long-running training jobs, Rapid detection and isolation of failed hardware, Redundant power and cooling, Capacity planning aligned with grid timelines]
+      cybersecurity_requirements: [Protect model weights and training data with strong access control, Isolate tenants and workloads, Verify accelerator firmware integrity, Log access to models and datasets, Apply AI-specific risk management practices]
+      regulations: [nist-ai-rmf, nist-csf-2, eu-ai-act, iso-27001, soc-2, fedramp]
+      sustainability_opportunities: [Liquid cooling and heat reuse, Carbon-free electricity procurement, Scheduling flexible workloads when clean power is available, Hardware reuse across model generations]
+    sources: [doe-data-centers, nist-ai-rmf, uptime-institute, applied-insight-editorial]
+    related: ["segment:ai-infrastructure", "category:ai-platform-providers", "category:data-center-operators", "component:ai-training-clusters", "component:gpu-accelerators", "component:high-speed-interconnects", "technology:liquid-cooling", "DEPENDS_ON_CATEGORY material:electricity", "DEPENDS_ON_CATEGORY material:cooling-water", "GUIDED_BY regulation:nist-ai-rmf", "threat:ai-system-threats", "facility:hyperscale-data-center", "DEPENDS_ON_CATEGORY sector:energy"]
+    last_verified: 2026-12-20

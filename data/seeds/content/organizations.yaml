@@ -1,0 +1,548 @@
+table: organizations
+# Public-interest organizations that shape the Information Technology Sector: government agencies,
+# standards bodies, non-profits, an ISAC, foundations and an Internet number registry. Profiles describe
+# missions and public resources only. No financial figures, headcounts, rankings or commentary on any
+# organization's own security posture. Websites were checked as reachable on 2026-12-20 (some hosts
+# return HTTP 403 to automated clients but resolve and serve normally in a browser). `parent` is set only
+# where the parent is itself in this list and the relationship is certain.
+sources:
+  - {slug: org-nist, name: National Institute of Standards and Technology, publisher: NIST, url: "https://www.nist.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: org-cisa, name: Cybersecurity and Infrastructure Security Agency, publisher: CISA, url: "https://www.cisa.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: org-it-isac, name: "IT-ISAC: About", publisher: Information Technology Information Sharing and Analysis Center, url: "https://www.it-isac.org/about", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-ietf, name: Internet Engineering Task Force, publisher: IETF, url: "https://www.ietf.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-w3c, name: World Wide Web Consortium, publisher: W3C, url: "https://www.w3.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-ieee, name: IEEE and IEEE Standards Association, publisher: IEEE, url: "https://www.ieee.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-jtc1, name: "ISO/IEC JTC 1, Information technology", publisher: ISO/IEC JTC 1, url: "https://jtc1info.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-linux-foundation, name: The Linux Foundation, publisher: The Linux Foundation, url: "https://www.linuxfoundation.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-cncf, name: Cloud Native Computing Foundation, publisher: CNCF, url: "https://www.cncf.io/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-asf, name: The Apache Software Foundation, publisher: ASF, url: "https://www.apache.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-csa, name: Cloud Security Alliance, publisher: CSA, url: "https://cloudsecurityalliance.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-first, name: "FIRST: About", publisher: "Forum of Incident Response and Security Teams, Inc.", url: "https://www.first.org/about/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-mitre, name: MITRE, publisher: The MITRE Corporation, url: "https://www.mitre.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-arin, name: American Registry for Internet Numbers, publisher: ARIN, url: "https://www.arin.net/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-jedec, name: JEDEC Solid State Technology Association, publisher: JEDEC, url: "https://www.jedec.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-open-group, name: "The Open Group: About us", publisher: The Open Group, url: "https://www.opengroup.org/about-us", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-oasis, name: "OASIS Open: About", publisher: OASIS Open, url: "https://www.oasis-open.org/org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: org-dmtf, name: DMTF, publisher: DMTF, url: "https://www.dmtf.org/", license: Facts summarised; no content reproduced, access_method: manual}
+items:
+  - slug: nist
+    name: National Institute of Standards and Technology (NIST)
+    category: Government agencies
+    summary: A U.S. Department of Commerce agency that develops measurement science, standards and guidelines. For the IT sector it publishes the Cybersecurity Framework, the SP 800 series, cryptographic standards and AI risk guidance, and runs CHIPS for America programs.
+    website: "https://www.nist.gov/"
+    hq_country: United States
+    org_type: government_agency
+    details:
+      mission: Promote U.S. innovation and industrial competitiveness by advancing measurement science, standards and technology.
+      industry_categories: [semiconductor-design, semiconductor-fabrication, cloud-and-hosting-providers, cybersecurity-providers, software-publishers, ai-platform-providers]
+      focus_areas:
+        - Cybersecurity frameworks and federal security standards (FIPS and SP 800 series)
+        - Cryptography, including post-quantum cryptography standards
+        - Software supply chain and secure development guidance
+        - AI risk management and evaluation
+        - Cybersecurity workforce (NICE Framework)
+        - Semiconductor research and manufacturing programs
+      public_resources:
+        - Cybersecurity Framework 2.0 and quick-start guides
+        - Computer Security Resource Center (csrc.nist.gov) publications and drafts
+        - National Vulnerability Database
+        - NICE Workforce Framework for Cybersecurity components
+        - AI Risk Management Framework and profiles
+      role_in_sector_resilience: Supplies much of the shared vocabulary and control baselines that IT companies, regulators and customers use, so that security and resilience expectations can be compared across organizations and sectors.
+    sources: [org-nist, nist-csf-2, nist-pqc, nist-nice]
+    related: ["regulation:nist-csf-2", "regulation:nist-sp-800-53r5", "regulation:nist-sp-800-218", "regulation:nist-ai-rmf", "regulation:chips-and-science-act", "technology:post-quantum-cryptography", "course:nist-csf-2-for-it"]
+    last_verified: 2026-12-20
+
+  - slug: cisa
+    name: Cybersecurity and Infrastructure Security Agency (CISA)
+    category: Government agencies
+    summary: The U.S. Department of Homeland Security agency that leads national efforts to reduce risk to cyber and physical infrastructure. CISA is the Sector Risk Management Agency for the Information Technology Sector.
+    website: "https://www.cisa.gov/"
+    hq_country: United States
+    org_type: government_agency
+    details:
+      mission: Lead the national effort to understand, manage and reduce risk to the cyber and physical infrastructure that Americans rely on.
+      industry_categories: [software-publishers, cloud-and-hosting-providers, managed-service-providers, cybersecurity-providers, internet-infrastructure-operators, it-services-and-consulting]
+      focus_areas:
+        - Sector risk management for the IT Sector and coordination with the IT Sector Coordinating Council
+        - Vulnerability coordination and the Known Exploited Vulnerabilities catalog
+        - Federal civilian network defense and binding operational directives
+        - Secure by Design outreach to technology manufacturers
+        - Incident reporting (CIRCIA rulemaking) and incident response support
+      public_resources:
+        - Cross-Sector Cybersecurity Performance Goals
+        - Known Exploited Vulnerabilities catalog
+        - Cybersecurity advisories and StopRansomware guidance
+        - Zero Trust Maturity Model
+        - Secure by Design guidance and pledge
+      role_in_sector_resilience: Acts as the federal partner for IT sector owners and operators, shares threat and vulnerability information, and sets baseline expectations through voluntary goals and federal directives.
+    sources: [org-cisa, cisa-it-sector, cisa-kev, cisa-cpg]
+    related: ["sector:information-technology", "regulation:cisa-cpg", "regulation:cisa-secure-by-design", "regulation:cisa-bod-22-01", "regulation:circia", "org:it-isac", "guidance:public-private-coordination"]
+    last_verified: 2026-12-20
+
+  - slug: it-isac
+    name: Information Technology Information Sharing and Analysis Center (IT-ISAC)
+    category: Information sharing organizations
+    summary: A member-driven information sharing and analysis center, founded in 2000, through which technology companies exchange threat information and security practices.
+    website: "https://www.it-isac.org/"
+    hq_country: United States
+    org_type: isac
+    details:
+      mission: Collaborate to protect the information infrastructure that supports the global economy by building a community of companies that share actionable threat information and security practices.
+      industry_categories: [software-publishers, computer-hardware-makers, cybersecurity-providers, it-services-and-consulting, semiconductor-design]
+      focus_areas:
+        - Threat information sharing among member companies
+        - Analysis of threats to technology companies and the products they make
+        - Communities for related critical infrastructure segments (its membership also spans food and agriculture and elections)
+        - Coordination with government partners
+      public_resources:
+        - Public website with community descriptions and news
+      role_in_sector_resilience: Gives technology companies a trusted channel to share indicators and lessons quickly, which helps members detect and respond to campaigns that target many organizations at once.
+    sources: [org-it-isac]
+    related: ["org:cisa", "control:threat-intelligence", "threat:advanced-persistent-threats", "guidance:public-private-coordination", "sector:information-technology"]
+    last_verified: 2026-12-20
+
+  - slug: icann
+    name: Internet Corporation for Assigned Names and Numbers (ICANN)
+    category: Internet governance
+    summary: A not-for-profit, multistakeholder organization that coordinates the Internet's unique identifiers, including the domain name system root zone, top-level domain policy and, through its affiliate, the IANA functions.
+    website: "https://www.icann.org/"
+    hq_country: United States
+    org_type: nonprofit
+    details:
+      mission: Help ensure a stable, secure and unified global Internet by coordinating the systems of unique identifiers.
+      industry_categories: [internet-infrastructure-operators]
+      focus_areas:
+        - Domain name policy developed through multistakeholder processes
+        - Coordination of the DNS root zone and IANA functions
+        - DNS security and stability, including DNSSEC key management for the root
+        - Accreditation and contracts for generic top-level domain registries and registrars
+      public_resources:
+        - Policy development documents and public comment proceedings
+        - Security and Stability Advisory Committee (SSAC) reports
+        - DNS abuse and security resources
+      role_in_sector_resilience: Coordinates the identifier systems that almost every Internet service depends on, so its processes for root zone management and DNSSEC are central to the stability of name resolution.
+    sources: [icann]
+    related: ["component:domain-name-system", "component:ip-address-registries", "service:dns-resolution-path", "threat:routing-and-dns-hijacking", "control:dns-security", "org:arin", "org:ietf"]
+    last_verified: 2026-12-20
+
+  - slug: ietf
+    name: Internet Engineering Task Force (IETF)
+    category: Standards bodies
+    summary: An open, volunteer-driven standards organization that develops the core technical standards of the Internet, published as Requests for Comments (RFCs). It has no formal membership and works through open mailing lists and meetings.
+    website: "https://www.ietf.org/"
+    hq_country: null
+    org_type: standards_body
+    details:
+      mission: Make the Internet work better by producing high-quality, relevant technical documents that influence how people design, use and manage the Internet.
+      industry_categories: [internet-infrastructure-operators, software-publishers, cloud-and-hosting-providers, open-source-communities]
+      focus_areas:
+        - Internet protocols such as IP, TCP, QUIC, HTTP, DNS, BGP and TLS
+        - Routing security (for example RPKI) and DNS security (DNSSEC)
+        - Email authentication standards
+        - Network time, transport and operations
+      public_resources:
+        - RFC series (freely available)
+        - Working group documents, drafts and mailing list archives
+      role_in_sector_resilience: Maintains the protocols that interconnect the world's networks, including the security extensions that make routing, naming and transport harder to attack.
+    sources: [org-ietf, ietf-rfc]
+    related: ["component:bgp-routing", "component:domain-name-system", "component:email-infrastructure", "component:network-time-synchronization", "control:routing-security", "control:email-security", "course:how-the-internet-works"]
+    last_verified: 2026-12-20
+
+  - slug: w3c
+    name: World Wide Web Consortium (W3C)
+    category: Standards bodies
+    summary: An international public-interest organization that develops open standards for the web, such as CSS, accessibility guidelines and web authentication.
+    website: "https://www.w3.org/"
+    hq_country: United States
+    org_type: standards_body
+    details:
+      mission: Lead the web to its full potential by developing open standards that ensure its long-term growth.
+      industry_categories: [software-publishers, open-source-communities, cloud-and-hosting-providers]
+      focus_areas:
+        - Web platform standards and browser interoperability
+        - Web Content Accessibility Guidelines (WCAG)
+        - Web Authentication (WebAuthn), used for passkeys
+        - Data and semantic web standards (RDF, OWL, SKOS)
+      public_resources:
+        - Published recommendations and drafts
+        - Accessibility guidance and tutorials
+      role_in_sector_resilience: Its standards underpin interoperable web applications and phishing-resistant authentication, and its semantic web standards are the basis for ontologies such as those used in this Atlas.
+    sources: [org-w3c]
+    related: ["technology:passkeys", "control:multi-factor-authentication", "ontology:cloud-computing-concept", "service:web-request-path", "course:cloud-ontologies-and-knowledge-graphs"]
+    last_verified: 2026-12-20
+
+  - slug: ieee
+    name: IEEE (Institute of Electrical and Electronics Engineers)
+    category: Standards bodies
+    summary: A professional association for engineering and technology whose Standards Association develops many standards used in computing and networking, including the IEEE 802 family behind Ethernet and Wi-Fi.
+    website: "https://www.ieee.org/"
+    hq_country: United States
+    org_type: standards_body
+    details:
+      mission: Advance technology for the benefit of humanity through publications, conferences, standards and professional activities.
+      industry_categories: [computer-hardware-makers, semiconductor-design, electronics-manufacturing, internet-infrastructure-operators]
+      focus_areas:
+        - Networking standards (IEEE 802 family, including Ethernet and wireless LAN)
+        - Precision time protocol (IEEE 1588)
+        - Floating-point arithmetic (IEEE 754)
+        - Professional education and publications
+      public_resources:
+        - Standards catalog (some standards available at no cost)
+        - Digital library of publications
+      role_in_sector_resilience: Defines physical and link-layer standards that let hardware from many manufacturers interoperate, which supports competition and supplier diversity in networks and data centers.
+    sources: [org-ieee]
+    related: ["component:network-switches-routers", "component:network-time-synchronization", "component:high-speed-interconnects", "segment:hardware", "role:computer-hardware-engineers"]
+    last_verified: 2026-12-20
+
+  - slug: iso-iec-jtc1
+    name: "ISO/IEC JTC 1 (Joint Technical Committee 1, Information technology)"
+    category: Standards bodies
+    summary: A joint committee of the International Organization for Standardization and the International Electrotechnical Commission that develops international IT standards, including the ISO/IEC 27000 information security series through subcommittee SC 27.
+    website: "https://jtc1info.org/"
+    hq_country: Switzerland
+    org_type: standards_body
+    details:
+      mission: Develop, maintain and promote international standards in the field of information and communication technology.
+      industry_categories: [software-publishers, cloud-and-hosting-providers, it-services-and-consulting, ai-platform-providers, cybersecurity-providers]
+      focus_areas:
+        - Information security, cybersecurity and privacy (SC 27)
+        - Cloud computing and distributed platforms (SC 38)
+        - Artificial intelligence (SC 42)
+        - Software and systems engineering (SC 7)
+        - IT service management and IT governance (SC 40)
+      public_resources:
+        - Committee information and published standards listings
+        - Some freely available standards through ISO's public standards list
+      role_in_sector_resilience: Produces internationally recognized management system and technical standards that let organizations demonstrate security and quality to customers in many countries with one set of requirements.
+    sources: [org-jtc1, iso-27001]
+    related: ["regulation:iso-27001", "regulation:iso-22301", "component:it-service-management", "segment:enterprise-architecture"]
+    last_verified: 2026-12-20
+
+  - slug: linux-foundation
+    name: The Linux Foundation
+    category: Open-source foundations
+    summary: A non-profit that hosts the Linux kernel project and hundreds of other open-source projects and foundations, providing neutral governance, infrastructure and events.
+    website: "https://www.linuxfoundation.org/"
+    hq_country: United States
+    org_type: foundation
+    details:
+      mission: Support the creation of sustainable open-source ecosystems by providing neutral governance, financial and legal support, infrastructure and community services.
+      industry_categories: [open-source-communities, software-publishers, cloud-and-hosting-providers, ai-platform-providers]
+      focus_areas:
+        - Hosting of the Linux kernel and many umbrella foundations
+        - Open-source security (through OpenSSF)
+        - Cloud native computing (through CNCF)
+        - Software bill of materials (the SPDX specification)
+        - Training and certification
+      public_resources:
+        - Open-source project repositories and governance documents
+        - Research reports on open-source ecosystems
+        - Free and paid training courses
+      role_in_sector_resilience: Provides a neutral home and governance for widely used open-source software, which helps projects outlast individual maintainers and companies.
+    sources: [org-linux-foundation, spdx]
+    related: ["org:openssf", "org:cncf", "component:open-source-dependencies", "component:software-bill-of-materials", "guidance:open-source-sustainability", "category:open-source-communities"]
+    last_verified: 2026-12-20
+
+  - slug: openssf
+    name: Open Source Security Foundation (OpenSSF)
+    category: Open-source foundations
+    summary: A cross-industry foundation hosted by the Linux Foundation that works to improve the security of open-source software through tools, best practices and education.
+    website: "https://openssf.org/"
+    hq_country: United States
+    org_type: foundation
+    parent: linux-foundation
+    details:
+      mission: Make it easier to sustainably secure the development, maintenance and consumption of open-source software.
+      industry_categories: [open-source-communities, software-publishers, cybersecurity-providers]
+      focus_areas:
+        - Supply-chain integrity (SLSA framework) and artifact signing (Sigstore)
+        - Security scorecards and best-practice badges for projects
+        - Vulnerability disclosure guidance for maintainers
+        - Secure development education
+      public_resources:
+        - SLSA specification
+        - OpenSSF Scorecard
+        - Concise guides and free secure development courses
+      role_in_sector_resilience: Helps the many organizations that depend on open-source components assess and raise the security of shared dependencies.
+    sources: [org-linux-foundation, openssf, slsa]
+    related: ["org:linux-foundation", "threat:software-supply-chain-compromise", "control:dependency-management", "control:code-signing", "incident:xz-utils-backdoor-2024", "course:software-supply-chain-security"]
+    last_verified: 2026-12-20
+
+  - slug: cncf
+    name: Cloud Native Computing Foundation (CNCF)
+    category: Open-source foundations
+    summary: A foundation hosted by the Linux Foundation that is the vendor-neutral home of Kubernetes and many other cloud native open-source projects.
+    website: "https://www.cncf.io/"
+    hq_country: United States
+    org_type: foundation
+    parent: linux-foundation
+    details:
+      mission: Make cloud native computing ubiquitous by fostering and sustaining an ecosystem of open-source, vendor-neutral projects.
+      industry_categories: [open-source-communities, cloud-and-hosting-providers, software-publishers]
+      focus_areas:
+        - Kubernetes and container orchestration
+        - Observability projects (for example OpenTelemetry and Prometheus)
+        - Service mesh, networking and policy projects
+        - Project maturity levels (sandbox, incubating, graduated)
+      public_resources:
+        - Cloud native landscape and project documentation
+        - Security audits and whitepapers published for hosted projects
+        - Kubernetes certification programs
+      role_in_sector_resilience: Provides governance and shared security processes for infrastructure software that many cloud platforms and enterprises run in production.
+    sources: [org-cncf]
+    related: ["org:linux-foundation", "component:kubernetes", "component:containers", "component:observability-tooling", "service:cloud-native-platform", "reliability:observability"]
+    last_verified: 2026-12-20
+
+  - slug: apache-software-foundation
+    name: The Apache Software Foundation (ASF)
+    category: Open-source foundations
+    summary: A volunteer-run non-profit that provides governance and infrastructure for a large portfolio of open-source projects, including widely used web, data and logging software.
+    website: "https://www.apache.org/"
+    hq_country: United States
+    org_type: foundation
+    details:
+      mission: Provide software for the public good through community-led, vendor-neutral open-source development.
+      industry_categories: [open-source-communities, software-publishers, cloud-and-hosting-providers]
+      focus_areas:
+        - Community-led project governance ("The Apache Way")
+        - Data platforms and stream processing projects
+        - Web servers and libraries
+        - Project security team and vulnerability handling process
+      public_resources:
+        - Project source code and documentation
+        - Security advisories for Apache projects
+      role_in_sector_resilience: Hosts components embedded in a large share of enterprise software, so its vulnerability handling directly affects how quickly the wider ecosystem can respond to flaws.
+    sources: [org-asf]
+    related: ["incident:log4shell-2021", "component:open-source-dependencies", "component:stream-processing", "guidance:open-source-sustainability", "category:open-source-communities"]
+    last_verified: 2026-12-20
+
+  - slug: cloud-security-alliance
+    name: Cloud Security Alliance (CSA)
+    category: Non-profit organizations
+    summary: A non-profit that develops best practices, research and certification programs for secure cloud computing, including the Cloud Controls Matrix and the STAR registry.
+    website: "https://cloudsecurityalliance.org/"
+    hq_country: United States
+    org_type: nonprofit
+    details:
+      mission: Define and raise awareness of best practices to help ensure a secure cloud computing environment.
+      industry_categories: [cloud-and-hosting-providers, cybersecurity-providers, ai-platform-providers]
+      focus_areas:
+        - Cloud Controls Matrix and Consensus Assessments Initiative Questionnaire
+        - Security, Trust, Assurance and Risk (STAR) registry
+        - Cloud and AI security research
+        - Training and certificates
+      public_resources:
+        - Cloud Controls Matrix and CAIQ
+        - STAR registry of provider assessments
+        - Research papers and guidance
+      role_in_sector_resilience: Gives cloud providers and customers a common control set and a public registry for sharing assessments, which reduces duplicated due diligence.
+    sources: [org-csa, csa-ccm]
+    related: ["regulation:csa-ccm", "ontology:shared-responsibility", "threat:cloud-misconfiguration", "control:cloud-security-posture-management", "segment:cloud-computing"]
+    last_verified: 2026-12-20
+
+  - slug: first
+    name: Forum of Incident Response and Security Teams (FIRST)
+    category: Non-profit organizations
+    summary: A global forum that brings together incident response and product security teams to exchange information and cooperate, and that maintains widely used standards such as CVSS, EPSS and the Traffic Light Protocol.
+    website: "https://www.first.org/"
+    hq_country: United States
+    org_type: nonprofit
+    details:
+      mission: Foster cooperation and information exchange among incident response and security teams worldwide.
+      industry_categories: [cybersecurity-providers, software-publishers, cloud-and-hosting-providers]
+      focus_areas:
+        - Common Vulnerability Scoring System (CVSS)
+        - Exploit Prediction Scoring System (EPSS)
+        - Traffic Light Protocol (TLP) for information sharing
+        - PSIRT and CSIRT services frameworks
+        - Special interest groups and conferences
+      public_resources:
+        - CVSS specification and calculators
+        - EPSS data
+        - TLP definitions
+        - PSIRT Services Framework
+      role_in_sector_resilience: Provides shared scoring and sharing conventions that let responders and vendors communicate severity and handling rules consistently during incidents.
+    sources: [org-first]
+    related: ["control:vulnerability-management", "control:incident-communications", "control:vulnerability-disclosure-program", "facility:security-operations-center", "course:incident-response-for-it"]
+    last_verified: 2026-12-20
+
+  - slug: mitre
+    name: The MITRE Corporation
+    category: Non-profit organizations
+    summary: A not-for-profit organization that operates federally funded research and development centers and maintains public cybersecurity knowledge bases such as ATT&CK, CWE and, under government sponsorship, the CVE Program.
+    website: "https://www.mitre.org/"
+    hq_country: United States
+    org_type: nonprofit
+    details:
+      mission: Solve problems for a safer world through objective research and engineering in the public interest.
+      industry_categories: [cybersecurity-providers, software-publishers, it-services-and-consulting]
+      focus_areas:
+        - Adversary behavior knowledge base (MITRE ATT&CK)
+        - Common Weakness Enumeration (CWE)
+        - Support to the CVE Program
+        - Defensive frameworks such as D3FEND and ATLAS for AI systems
+      public_resources:
+        - ATT&CK matrices and data
+        - CWE list and Top 25 weakness rankings
+        - CVE records (cve.org)
+      role_in_sector_resilience: Maintains common identifiers and taxonomies for vulnerabilities, weaknesses and adversary techniques, which let tools, vendors and defenders refer to the same issues.
+    sources: [org-mitre, mitre-attack, mitre-cwe]
+    related: ["control:threat-intelligence", "control:vulnerability-management", "threat:advanced-persistent-threats", "threat:ai-system-threats", "control:secure-software-development"]
+    last_verified: 2026-12-20
+
+  - slug: arin
+    name: American Registry for Internet Numbers (ARIN)
+    category: Internet registries
+    summary: The non-profit regional Internet registry that allocates IP addresses and autonomous system numbers in Canada, the United States and parts of the Caribbean, and supports routing security services such as RPKI.
+    website: "https://www.arin.net/"
+    hq_country: United States
+    org_type: registry
+    details:
+      mission: Manage and distribute Internet number resources for its service region and support the operation and growth of the Internet through community-developed policy.
+      industry_categories: [internet-infrastructure-operators, cloud-and-hosting-providers, data-center-operators]
+      focus_areas:
+        - IPv4 and IPv6 address and autonomous system number registration
+        - Registration data (Whois and RDAP)
+        - Resource Public Key Infrastructure (RPKI) for route origin validation
+        - Community policy development
+      public_resources:
+        - RDAP and Whois registration data services
+        - RPKI services and documentation
+        - Number resource policy manual
+      role_in_sector_resilience: Keeps authoritative records of who holds Internet number resources and offers the cryptographic route authorizations that help networks reject hijacked routes.
+    sources: [org-arin, manrs]
+    related: ["component:ip-address-registries", "component:bgp-routing", "control:routing-security", "threat:routing-and-dns-hijacking", "org:icann"]
+    last_verified: 2026-12-20
+
+  - slug: jedec
+    name: JEDEC Solid State Technology Association
+    category: Standards bodies
+    summary: An independent semiconductor engineering standards organization that publishes open standards for memory and other microelectronics, including the DDR and LPDDR DRAM and high-bandwidth memory families.
+    website: "https://www.jedec.org/"
+    hq_country: United States
+    org_type: standards_body
+    details:
+      mission: Develop open standards and publications for the microelectronics industry.
+      industry_categories: [semiconductor-design, semiconductor-fabrication, computer-hardware-makers, electronics-manufacturing]
+      focus_areas:
+        - DRAM standards (DDR, LPDDR, GDDR, HBM)
+        - Flash memory and solid state storage interfaces
+        - Packaging, reliability and quality standards
+      public_resources:
+        - Standards documents (many free with registration)
+      role_in_sector_resilience: Common memory and packaging standards allow servers and devices to source parts from multiple suppliers, which reduces single-supplier dependence.
+    sources: [org-jedec]
+    related: ["component:memory-dram", "component:memory-chips", "component:advanced-packaging", "segment:semiconductors", "component:gpu-accelerators"]
+    last_verified: 2026-12-20
+
+  - slug: semi
+    name: SEMI
+    category: Industry associations
+    summary: A global industry association for the electronics design and manufacturing supply chain, best known for SEMI Standards for semiconductor equipment and materials and for industry events.
+    website: "https://www.semi.org/"
+    hq_country: United States
+    org_type: industry_association
+    details:
+      mission: Advance the global electronics design and manufacturing supply chain through standards, advocacy, workforce development and collaboration.
+      industry_categories: [semiconductor-fabrication, electronics-manufacturing, semiconductor-design]
+      focus_areas:
+        - SEMI Standards for equipment, materials and factory automation, including equipment cybersecurity
+        - Workforce development
+        - Public policy advocacy, including semiconductor tax policy
+        - Supply chain and sustainability initiatives
+      public_resources:
+        - Standards catalog
+        - Industry news and policy statements
+      role_in_sector_resilience: Coordinates standards and information across the equipment and materials supply chain that semiconductor fabs depend on.
+    sources: [semi]
+    related: ["segment:semiconductors", "facility:semiconductor-fab", "component:wafer-fabrication", "regulation:chips-and-science-act", "material:specialty-chemicals-and-photoresists"]
+    last_verified: 2026-12-20
+
+  - slug: the-open-group
+    name: The Open Group
+    category: Standards bodies
+    summary: A global technology consortium that develops vendor-neutral standards and certifications, including the TOGAF Standard for enterprise architecture and the ArchiMate modeling language.
+    website: "https://www.opengroup.org/"
+    hq_country: null
+    org_type: standards_body
+    details:
+      mission: Enable the achievement of business objectives through technology standards and open initiatives developed collaboratively by members.
+      industry_categories: [it-services-and-consulting, software-publishers]
+      focus_areas:
+        - Enterprise architecture (TOGAF Standard)
+        - Architecture modeling (ArchiMate)
+        - Open Agile Architecture and digital practices
+        - Certification of products and people
+      public_resources:
+        - Standards library (some free for evaluation and non-commercial use)
+        - Certification registers
+      role_in_sector_resilience: Its architecture standards give organizations a shared method for mapping capabilities, systems and dependencies, which supports planning for change and continuity.
+    sources: [org-open-group, the-open-group-togaf]
+    related: ["regulation:togaf", "segment:enterprise-architecture", "component:architecture-frameworks", "course:enterprise-architecture-essentials"]
+    last_verified: 2026-12-20
+
+  - slug: oasis-open
+    name: OASIS Open
+    category: Standards bodies
+    summary: A not-for-profit consortium that develops open standards and open-source projects, including SAML for single sign-on and cyber threat intelligence and security advisory formats.
+    website: "https://www.oasis-open.org/"
+    hq_country: United States
+    org_type: standards_body
+    details:
+      mission: Advance the fair, transparent development of open-source software and standards.
+      industry_categories: [software-publishers, cybersecurity-providers, it-services-and-consulting]
+      focus_areas:
+        - Identity federation (SAML)
+        - Threat intelligence exchange (STIX and TAXII)
+        - Machine-readable security advisories (CSAF)
+        - Data and document standards (for example OData and UBL)
+      public_resources:
+        - Published standards and technical committee work products
+      role_in_sector_resilience: Its identity and threat-sharing standards let organizations federate access and exchange security information between different products.
+    sources: [org-oasis]
+    related: ["service:identity-federation", "component:identity-and-access-management", "control:threat-intelligence", "control:vulnerability-disclosure-program"]
+    last_verified: 2026-12-20
+
+  - slug: dmtf
+    name: DMTF
+    category: Standards bodies
+    summary: A standards organization that develops open manageability standards for servers, data centers and cloud infrastructure, such as the Redfish management API and the SPDM device security protocol.
+    website: "https://www.dmtf.org/"
+    hq_country: United States
+    org_type: standards_body
+    details:
+      mission: Create open manageability standards that span diverse emerging and traditional IT infrastructure, including cloud, virtualization, network, servers and storage.
+      industry_categories: [computer-hardware-makers, cloud-and-hosting-providers, data-center-operators]
+      focus_areas:
+        - Redfish standard for server and infrastructure management
+        - Security Protocol and Data Model (SPDM) for device attestation and authentication
+        - Platform management components
+      public_resources:
+        - Published specifications and schemas
+      role_in_sector_resilience: Standard management and attestation interfaces help operators manage mixed hardware fleets and check firmware and device integrity at scale.
+    sources: [org-dmtf]
+    related: ["component:servers", "component:firmware-uefi", "threat:firmware-and-hardware-threats", "facility:hyperscale-data-center"]
+    last_verified: 2026-12-20
+
+  - slug: uptime-institute
+    name: Uptime Institute
+    category: Data center standards
+    summary: An advisory organization known for its Tier Classification System, which describes data center infrastructure topology and resilience levels, and for related certifications and research.
+    website: "https://uptimeinstitute.com/"
+    hq_country: United States
+    org_type: standards_body
+    details:
+      mission: Improve the performance, efficiency and reliability of business-critical infrastructure through standards, certification and research.
+      industry_categories: [data-center-operators, cloud-and-hosting-providers]
+      focus_areas:
+        - Tier Standard for data center topology (Tier I to Tier IV)
+        - Operational sustainability and management certifications
+        - Outage and resilience research
+      public_resources:
+        - Tier Standard overview documents
+        - Public research summaries
+      role_in_sector_resilience: Its tier definitions give operators and customers a common language for redundancy and maintainability of power and cooling.
+    sources: [uptime-institute]
+    related: ["facility:hyperscale-data-center", "facility:colocation-data-center", "facility:enterprise-data-center", "guidance:emergency-power-and-cooling", "reliability:redundancy-and-failover"]
+    last_verified: 2026-12-20
